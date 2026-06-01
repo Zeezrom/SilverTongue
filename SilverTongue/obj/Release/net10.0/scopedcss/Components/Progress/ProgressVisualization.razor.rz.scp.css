@@ -1,0 +1,90 @@
+/* Progress Visualization Component Styles
+   ========================================================================== */
+
+/* Timeline container - horizontal layout */
+.lesson-timeline[b-cabq3b51zz] {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-4) 0;
+    margin-top: var(--spacing-4);
+    border-top: 1px solid rgba(236, 201, 75, 0.2);
+}
+
+/* Individual timeline item */
+.timeline-item[b-cabq3b51zz] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-width: 80px;
+}
+
+/* Icon container with glow effect for current lesson */
+.timeline-icon[b-cabq3b51zz] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: rgba(45, 33, 64, 0.6);
+    border: 2px solid rgba(236, 201, 75, 0.3);
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+/* Glow effect for current lesson icon */
+.timeline-item:has(.mud-icon[style*="gold"]) .timeline-icon[b-cabq3b51zz] {
+    box-shadow: var(--shadow-glow-gold);
+    border-color: var(--gold-500);
+    background: rgba(236, 201, 75, 0.1);
+}
+
+/* Hover effect for timeline items */
+.timeline-item:hover .timeline-icon[b-cabq3b51zz] {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-glow-purple);
+}
+
+/* Progress bar customization */
+[b-cabq3b51zz] .mud-progress-linear {
+    height: 12px;
+    border-radius: var(--radius-md);
+    background: rgba(45, 33, 64, 0.4);
+}
+
+[b-cabq3b51zz] .mud-progress-linear .mud-progress-linear-bar {
+    background: linear-gradient(90deg,
+        var(--purple-500) 0%,
+        var(--purple-300) 50%,
+        var(--gold-500) 100%);
+    box-shadow: var(--shadow-glow-purple);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .timeline-icon[b-cabq3b51zz] {
+        transition: none;
+    }
+
+    .timeline-item:hover .timeline-icon[b-cabq3b51zz] {
+        transform: none;
+    }
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .lesson-timeline[b-cabq3b51zz] {
+        gap: var(--spacing-2);
+    }
+
+    .timeline-item[b-cabq3b51zz] {
+        min-width: 60px;
+    }
+
+    .timeline-icon[b-cabq3b51zz] {
+        width: 40px;
+        height: 40px;
+    }
+}

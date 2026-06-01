@@ -1,0 +1,4 @@
+C:\src\repos\github\SilverTongue\SilverTongue\bin\Release\net10.0\publish\wwwroot\index.html
+C:\src\repos\github\SilverTongue\SilverTongue\bin\Release\net10.0\publish\SilverTongue.runtimeconfig.json
+C:\src\repos\github\SilverTongue\SilverTongue\bin\Release\net10.0\publish\dotnet.js
+C:\src\repos\github\SilverTongue\SilverTongue\bin\Release\net10.0\publish\web.config

@@ -1,0 +1,38 @@
+.passage-reader[b-uifwz9ql99] {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.premortal-text[b-uifwz9ql99] {
+    padding: 1rem;
+    background: var(--surface);
+    border-left: 4px solid var(--gold-500);
+    border-radius: 4px;
+}
+
+.premortal-line[b-uifwz9ql99] {
+    margin-bottom: 0.5rem;
+}
+
+.premortal-line:last-child[b-uifwz9ql99] {
+    margin-bottom: 0;
+}
+
+.translation-text[b-uifwz9ql99] {
+    padding: 1rem;
+    background: var(--surface-variant);
+    border-left: 4px solid var(--text-secondary);
+    border-radius: 4px;
+}
+
+.translation-line[b-uifwz9ql99] {
+    margin-bottom: 0.5rem;
+}
+
+.translation-line:last-child[b-uifwz9ql99] {
+    margin-bottom: 0;
+}
+
+.gap-2[b-uifwz9ql99] {
+    gap: 0.5rem;
+}

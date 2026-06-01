@@ -1,0 +1,73 @@
+@page "/exercise-test"
+@using SilverTongue.Models
+@using SilverTongue.Data
+
+<MudContainer MaxWidth="MaxWidth.Medium">
+    <MudText Typo="Typo.h4" Class="mb-4" Style="color: var(--gold-500);">
+        Exercise Base Component Test
+    </MudText>
+
+    <ExerciseBase Exercise="@_testExercise"
+                  OnExerciseSubmitted="@HandleSubmission"
+                  OnHintRequested="@HandleHintRequest"
+                  OnExerciseSkipped="@HandleSkip" />
+
+    @if (_submissions.Any())
+    {
+        <MudPaper Elevation="2"
+                  Class="pa-4 mt-4"
+                  Style="background: rgba(45, 33, 64, 0.8); color: var(--text-on-dark); border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h6" Style="color: var(--gold-500);" Class="mb-3">
+                Submission Log:
+            </MudText>
+            @foreach (var sub in _submissions)
+            {
+                <MudText Typo="Typo.body2" Class="mb-1">
+                    Attempt @sub.AttemptNumber: @sub.UserAnswer -
+                    @(sub.IsCorrect ? "✓ Correct" : "✗ Incorrect")
+                    @if (sub.HintsUsed.Any())
+                    {
+                        <span> (Hints: @sub.HintsUsed.Count)</span>
+                    }
+                </MudText>
+            }
+        </MudPaper>
+    }
+</MudContainer>
+
+@code {
+    private Exercise _testExercise = new()
+    {
+        Id = 1,
+        LessonId = 1,
+        Type = ExerciseType.Translation,
+        Prompt = "Translate to Premortal: I remember the beginning",
+        CorrectAnswer = "E' sil'vekara thun'dal",
+        Hints = new()
+        {
+            "Start with E' (I)",
+            "Use sil'vekara (remember)",
+            "End with thun'dal (the beginning)"
+        },
+        Explanation = "E' is the pronoun 'I', sil'vekara means 'remember', and thun'dal means 'the beginning'."
+    };
+
+    private List<ExerciseSubmission> _submissions = new();
+
+    private async Task HandleSubmission(ExerciseSubmission submission)
+    {
+        _submissions.Add(submission);
+        Console.WriteLine($"Exercise submitted: {submission.UserAnswer} - {(submission.IsCorrect ? "Correct" : "Incorrect")}");
+        StateHasChanged();
+    }
+
+    private async Task HandleHintRequest(int hintIndex)
+    {
+        Console.WriteLine($"Hint requested: {_testExercise.Hints[hintIndex]}");
+    }
+
+    private async Task HandleSkip()
+    {
+        Console.WriteLine("Exercise skipped");
+    }
+}

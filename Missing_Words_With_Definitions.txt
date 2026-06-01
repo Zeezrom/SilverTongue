@@ -1,0 +1,412 @@
+MISSING PREMORTAL WORDS - COMPLETE DICTIONARY ENTRIES
+=====================================================
+
+These 170+ words need to be added to Appendix II of the Remembering Premortal guide.
+Each entry includes the word, meanings, and part of speech from VocabularyData.cs
+
+Format: Word - meanings (part of speech)
+
+=====================================================
+
+aamonaa - peace,, ,harmony,, ,calm,, ,tranquility,, ,serenity, },,Noun, Verb, Modifier,,,joy,, ,happiness,, ,delight,, ,gladness,, ,elation, },,Noun, Verb, Modifier,,, (Noun, Verb, Modifier
+Noun, Verb, Modifier)
+Aar'aa - air,, ,wind,, ,smell,, ,soul, },,Noun, Modifier,,,fire,, ,warmth,, ,heat, },, (Noun, Modifier)
+Aar'hae - breath,, ,breathing,, ,respiration,, ,life breath, },,Noun, Verb,,,brother,, ,male sibling, },,Noun,,, (Noun, Verb
+Noun)
+Aar'wite - cloud,, ,sky formation,, ,mist, },,Noun,,,season,, ,period,, ,cycle,, ,recurring time, },,Noun,,, (Noun
+Noun)
+Aed - help,, ,assist,, ,aid,, ,support,, ,lend a hand, },,Verb, Noun,,,try,, ,attempt,, ,endeavor,, ,make effort,, ,practice, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Aet - eight,, ,8,, ,octuple, },,Number, Modifier,,,nine,, ,9,, ,nonuple, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier)
+Aston - surprise,, ,astonishment,, ,amazement,, ,shocked, },,Noun, Verb, Modifier,,,confused,, ,confusion,, ,bewildered,, ,perplexed, },,Noun, Modifier,,, (Noun, Verb, Modifier
+Noun, Modifier)
+Baam - hand,, ,arm, },,Noun,,,leg,, ,foot, },,Noun,,,mouth,, ,oral, },,Noun, Modifier,,, (Noun
+Noun
+Noun, Modifier)
+Baam'naa - left,, ,left side,, ,left direction, },,Modifier, Noun,,,right,, ,right side,, ,right direction, },,Modifier, Noun,,, (Modifier, Noun
+Modifier, Noun)
+Baam'yaa - right,, ,right side,, ,right direction, },,Modifier, Noun,,,forward,, ,ahead,, ,onward,, ,in front direction, },,Modifier, Noun,,, (Modifier, Noun
+Modifier, Noun)
+Beltru - believe,, ,have faith in,, ,trust in truth of,, ,accept as true, },,Verb, Noun,,,hope,, ,wish for,, ,aspire,, ,desire outcome, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Beriii'ert - vegetable,, ,edible plant,, ,green food,, ,earth produce, },,Noun,,,meat,, ,animal flesh,, ,protein food, },,Noun,,, (Noun
+Noun)
+Berrii - fruit,, ,pulpy vegetable,, ,mushroom, },,Noun,,,dirt,, ,pollution,, ,garbage,, ,filth, },,Noun, Verb, Modifier, Interjection,,, (Noun
+Noun, Verb, Modifier, Interjection)
+Bik'bek - bird,, ,winged animal, },,Noun,,,fish,, ,sea creature, },,Noun,,,non-cute animal,, ,reptile,, ,amphibian, },,Noun,,, (Noun
+Noun
+Noun)
+Bonet - bone,, ,skeleton,, ,skeletal structure, },,Noun,,,blood,, ,life fluid,, ,vital essence, },,Noun,,, (Noun
+Noun)
+Bor - bottom,, ,lower part,, ,under,, ,below,, ,floor,, ,beneath, },,Noun, Modifier, Preposition,,,side,, ,hip,, ,next to,, ,in the accompaniment of,, ,with,, ,neighboring, },,Noun, Preposition,,, (Noun, Modifier, Preposition
+Noun, Preposition)
+Den - ten,, ,10,, ,decade, },,Number, Modifier,,,before,, ,earlier than,, ,prior to,, ,preceding, },,Preposition, Conjunction,,, (Number, Modifier
+Preposition, Conjunction)
+Digii - finger,, ,digit,, ,pointer, },,Noun,,,bone,, ,skeleton,, ,skeletal structure, },,Noun,,, (Noun
+Noun)
+Elem - magic,, ,mystic,, ,mystical,, ,mysterious, },,Noun, Modifier,,,feelings,, ,emotions,, ,heart, },,Noun, Verb,,, (Noun, Modifier
+Noun, Verb)
+Ert - land,, ,earth,, ,country,, ,outdoor area, },,Noun,,,moon, },,Noun,,, (Noun
+Noun)
+Falu - fall,, ,drop,, ,descend,, ,tumble, },,Verb, Noun,,,rise,, ,ascend,, ,go up,, ,elevate,, ,awaken, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Fatigu - tired,, ,weary,, ,exhausted,, ,fatigue, },,Noun, Modifier,,,hungry,, ,hunger,, ,appetite,, ,need for food, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Fiks - fix,, ,repair,, ,mend,, ,restore,, ,heal, },,Verb,,,find,, ,discover,, ,locate,, ,uncover,, ,come upon, },,Verb, Noun,,, (Verb
+Verb, Noun)
+Fiv - five,, ,5,, ,quintuple, },,Number, Modifier,,,six,, ,6,, ,sextuple,, ,the sacred six, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier)
+Fov - four,, ,4,, ,quadruple, },,Number, Modifier,,,five,, ,5,, ,quintuple, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier)
+Fur'hae - anger,, ,rage,, ,fury,, ,wrath, },,Noun, Verb, Modifier,,,fear,, ,afraid,, ,frightened,, ,terror, },,Noun, Verb, Modifier,,, (Noun, Verb, Modifier
+Noun, Verb, Modifier)
+Gruu - grow,, ,increase,, ,develop,, ,mature,, ,expand, },,Verb, Noun,,,fix,, ,repair,, ,mend,, ,restore,, ,heal, },,Verb,,, (Verb, Noun
+Verb)
+haa'kaa - joy,, ,happiness,, ,delight,, ,gladness,, ,elation, },,Noun, Verb, Modifier,,,early,, ,first,, ,beginning,, ,initial,, ,soon, },,Modifier, Noun,,, (Noun, Verb, Modifier
+Modifier, Noun)
+ha'et - feelings,, ,emotions,, ,heart, },,Noun, Verb,,, (Noun, Verb)
+Hek - to stay,, ,to wait,, ,to remain,, ,to keep, },,Verb, Modifier,,,to have,, ,to contain,, ,having, },,Verb, Noun,,, (Verb, Modifier
+Verb, Noun)
+Het - language,, ,talking,, ,speech,, ,communication, },,Noun, Verb, Modifier, Interjection,,, (Noun, Verb, Modifier, Interjection)
+Het'key - ask,, ,question,, ,inquire,, ,request information, },,Verb,,,answer,, ,respond,, ,reply,, ,give solution, },,Verb,,, (Verb
+Verb)
+Het'maa - prayer,, ,supplication,, ,communication with divine,, ,invocation, },,Noun, Verb,,,blessing,, ,divine favor,, ,benediction,, ,grace, },,Noun, Verb,,, (Noun, Verb
+Noun, Verb)
+Het'mem - story,, ,tale,, ,narrative,, ,account, },,Noun,,,history,, ,past events,, ,chronicle,, ,record of the past, },,Noun,,, (Noun
+Noun)
+Het'raast - answer,, ,respond,, ,reply,, ,give solution, },,Verb,,,write,, ,inscribe,, ,mark,, ,record in writing, },,Verb,,, (Verb
+Verb)
+Hir'nae - tomorrow,, ,the next day,, ,coming day, },,Noun, Modifier,,,before,, ,earlier than,, ,prior to,, ,preceding, },,Preposition, Conjunction,,, (Noun, Modifier
+Preposition, Conjunction)
+Hir'nevwae - become,, ,transform into,, ,evolve into,, ,grow to be, },,Verb,,,remember,, ,recall,, ,hold in memory,, ,not forget, },,Verb,,, (Verb
+Verb)
+Hir'ten - bring,, ,carry toward,, ,fetch,, ,convey here, },,Verb,,,carry,, ,transport,, ,bear,, ,convey while moving, },,Verb,,, (Verb
+Verb)
+Hopu - hope,, ,wish for,, ,aspire,, ,desire outcome, },,Verb, Noun,,,trust,, ,have confidence in,, ,rely on,, ,depend on, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Im'tae - picture,, ,image, },,Noun, Verb,,,food,, ,meal, },,Noun, Verb,,, (Noun, Verb
+Noun, Verb)
+Im'wok - write,, ,inscribe,, ,mark,, ,record in writing, },,Verb,,,mother,, ,female parent,, ,maternal figure, },,Noun,,, (Verb
+Noun)
+Inin - inside,, ,inner world,, ,center,, ,stomach, },,Noun, Modifier, Preposition,,,outside,, ,surface,, ,skin,, ,shell,, ,bark,, ,shape,, ,peel, },,Noun, Preposition,,,white thing,, ,lightness,, ,white,, ,light (color), },, (Noun, Modifier, Preposition
+Noun, Preposition)
+Innaar - energy,, ,strength,, ,power, },,Noun, Verb, Modifier,,,death, },,Noun, Verb, Modifier,,, (Noun, Verb, Modifier
+Noun, Verb, Modifier)
+Innaar'taebae - help,, ,assist,, ,aid,, ,lend strength,, ,support, },,Verb,,,begin,, ,start,, ,initiate,, ,commence,, ,set in motion, },,Verb,,, (Verb
+Verb)
+Kanet - sing,, ,chant,, ,vocalize melodically,, ,make song, },,Verb, Noun,,,laugh,, ,express mirth,, ,find amusing, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Kek'ek - fire,, ,warmth,, ,heat, },,Noun, Verb, Modifier,,, (Noun, Verb, Modifier)
+Kelos - who,, ,which person,, ,what being, },,Pronoun,,,or,, ,alternatively,, ,either, },,Conjunction,,, (Pronoun
+Conjunction)
+Kelu - where,, ,at what place,, ,in which location, },,Pronoun,,,when,, ,at what time,, ,at which moment, },,Pronoun,,, (Pronoun
+Pronoun)
+Keruu - why,, ,for what reason,, ,what purpose, },,Pronoun,,,how,, ,in what way,, ,by what method,, ,in what manner, },,Pronoun,,, (Pronoun
+Pronoun)
+Kesh - darkness,, ,shadows,, ,black,, ,dark, },,Noun, Verb, Modifier,,,plant,, ,leaf,, ,herb,, ,tree,, ,wood,, ,nature, },, (Noun, Verb, Modifier)
+Kesh'tiem - night,, ,nighttime,, ,dark period, },,Noun,,,lie,, ,falsehood,, ,untruth,, ,deception, },,Noun, Verb,,,nighttime,, ,night hours,, ,dark time, },,Noun,,,vegetable,, ,edible plant,, ,green food,, ,earth produce, },,Noun,,, (Noun
+Noun, Verb
+Noun
+Noun)
+Keti - when,, ,at what time,, ,at which moment, },,Pronoun,,,why,, ,for what reason,, ,what purpose, },,Pronoun,,, (Pronoun
+Pronoun)
+Kevo - how,, ,in what way,, ,by what method,, ,in what manner, },,Pronoun,,,who,, ,which person,, ,what being, },,Pronoun,,, (Pronoun
+Pronoun)
+Key'los - who,, ,what person,, ,which one, },,Question Word,,,become,, ,transform into,, ,evolve into,, ,grow to be, },,Verb,,, (Question Word
+Verb)
+Key'lue - where,, ,at what place,, ,in which location, },,Question Word,,,why,, ,for what reason,, ,what purpose, },,Question Word,,, (Question Word
+Question Word)
+Key'tiem - when,, ,at what time,, ,during which, },,Question Word, Conjunction,,,while,, ,during,, ,at the same time as,, ,throughout, },,Conjunction, Preposition,,, (Question Word, Conjunction
+Conjunction, Preposition)
+Key'vek - why,, ,for what reason,, ,what purpose, },,Question Word,,,how,, ,in what way,, ,by what means,, ,what method, },,Question Word,,, (Question Word
+Question Word)
+Key'wok - how,, ,in what way,, ,by what means,, ,what method, },,Question Word,,,who,, ,what person,, ,which one, },,Question Word,,, (Question Word
+Question Word)
+Khen - can,, ,is able to,, ,is allowed to,, ,may,, ,is possible,, ,to make possible,, ,to enable,, ,to allow,, ,to permit,, ,possibility,, ,ability,, ,power to do things,, ,permission, },,Verb, Noun,,,away,, ,absent,, ,missing,, ,absence, },,Noun, Verb, Modifier,,, (Verb, Noun
+Noun, Verb, Modifier)
+Kiki - affection,, ,love,, ,kis, },,Noun, Verb,,, (Noun, Verb)
+Kill'en - conflict,, ,disharmony,, ,competition,, ,fight,, ,war,, ,battle,, ,attack,, ,blow,, ,argument,, ,physical or verbal violence, },,Noun, Verb,,,fun,, ,playing,, ,game,, ,recreation,, ,art,, ,entertainment, },,Noun, Verb, Modifier,,, (Noun, Verb
+Noun, Verb, Modifier)
+Kol - color,, ,paint, },,Noun, Verb, Modifier,,,hole,, ,window,, ,door, },,Noun,,, (Noun, Verb, Modifier
+Noun)
+Kol'aar - blue,, ,blue color,, ,sky color, },,Noun, Modifier,,,green,, ,green color,, ,earth color, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Kol'ert - green,, ,green color,, ,earth color, },,Noun, Modifier,,,yellow,, ,yellow color,, ,sun color,, ,golden, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Kol'kek - red,, ,red color,, ,fire color, },,Noun, Modifier,,,blue,, ,blue color,, ,sky color, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Kol'kesh - black,, ,black color,, ,dark color, },,Noun, Modifier,,,white,, ,white color,, ,light color, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Kol'leet - yellow,, ,yellow color,, ,sun color,, ,golden, },,Noun, Modifier,,,black,, ,black color,, ,dark color, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Kol'naa - symbol,, ,sign,, ,emblem,, ,representative mark, },,Noun,,,gift,, ,present,, ,offering,, ,donation, },,Noun,,, (Noun
+Noun)
+Kol'rok - gray,, ,grey,, ,stone color,, ,ash color, },,Noun, Modifier,,,snow,, ,frozen water,, ,snowfall, },,Noun, Verb,,, (Noun, Modifier
+Noun, Verb)
+Kol'wite - white,, ,white color,, ,light color, },,Noun, Modifier,,,purple,, ,purple color,, ,deep color,, ,royal color, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Kol'wvae - purple,, ,purple color,, ,deep color,, ,royal color, },,Noun, Modifier,,,gray,, ,grey,, ,stone color,, ,ash color, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Kor - four,, ,4, },,Number, Modifier,,,five,, ,5, },,Number, Modifier,,,six,, ,6, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier
+Number, Modifier)
+Ku - or,, ,alternatively,, ,either,, ,otherwise, },,Conjunction,,,but,, ,however,, ,yet,, ,although,, ,in contrast, },,Conjunction,,, (Conjunction
+Conjunction)
+Kwest - ask,, ,request,, ,inquire,, ,question,, ,seek to know, },,Verb, Noun,,,answer,, ,reply,, ,respond,, ,give response, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Lafu - laugh,, ,express mirth,, ,find amusing, },,Verb, Noun,,,cry,, ,weep,, ,shed tears,, ,mourn, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Leet'risu - dawn,, ,sunrise,, ,morning,, ,daybreak, },,Noun,,,daytime,, ,daylight hours,, ,light time, },,Noun,,, (Noun
+Noun)
+Leet'tiem - daytime,, ,daylight hours,, ,light time, },,Noun,,,nighttime,, ,night hours,, ,dark time, },,Noun,,, (Noun
+Noun)
+Le'tiem - day,, ,daytime,, ,daylight period, },,Noun,,,night,, ,nighttime,, ,dark period, },,Noun,,, (Noun
+Noun)
+Lev - seven,, ,7, },,Number, Modifier,,,eight,, ,8, },,Number, Modifier,,,nine,, ,9, },,seven,, ,7,, ,septuple, },,Number, Modifier,,,eight,, ,8,, ,octuple, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier
+Number, Modifier
+Number, Modifier)
+Levet - leave,, ,depart,, ,go away from,, ,exit,, ,abandon, },,Verb, Noun,,,return,, ,come back,, ,go back,, ,return to origin, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Lik'wil - hungry,, ,hunger,, ,appetite,, ,need for food, },,Noun, Modifier,,,thirsty,, ,thirst,, ,need for water,, ,need for drink, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Lim - five,, ,5, },,Number, Modifier,,,six,, ,6, },,Number, Modifier,,,seven,, ,7, },, (Number, Modifier
+Number, Modifier)
+Lirmaa'towo - forward,, ,ahead,, ,onward,, ,in front direction, },,Modifier, Noun,,,backward,, ,behind,, ,rearward,, ,back direction, },,Modifier, Noun,,, (Modifier, Noun
+Modifier, Noun)
+Lue'siit - near,, ,close,, ,nearby,, ,in proximity, },,Modifier, Preposition,,,far,, ,distant,, ,remote,, ,away, },,Modifier, Preposition,,, (Modifier, Preposition
+Modifier, Preposition)
+Lue'vwr - far,, ,distant,, ,remote,, ,away, },,Modifier, Preposition,,,around,, ,surrounding,, ,encircling,, ,on all sides, },,Preposition, Modifier,,, (Modifier, Preposition
+Preposition, Modifier)
+Luset - lose,, ,misplace,, ,be unable to find,, ,forfeit, },,Verb,,,meet,, ,encounter,, ,come together,, ,gather with, },,Verb, Noun,,, (Verb
+Verb, Noun)
+Maa'en - but,, ,however,, ,yet,, ,although,, ,in contrast, },,Conjunction,,,although,, ,even though,, ,despite,, ,concession, },,Conjunction,,, (Conjunction
+Conjunction)
+Maalaam'lik - meat,, ,animal flesh,, ,protein food, },,Noun,,,soup,, ,stew,, ,cooked food,, ,hot meal,, ,broth, },,Noun,,, (Noun
+Noun)
+Maalaam'maa - son,, ,male child,, ,boy, },,Noun,,,daughter,, ,female child,, ,girl, },,Noun,,, (Noun
+Noun)
+Maalaam'naa - daughter,, ,female child,, ,girl, },,Noun,,,sibling,, ,brother or sister,, ,one of two children, },,Noun,,, (Noun
+Noun)
+Maa'maal - curse,, ,divine disfavor,, ,hex,, ,bane, },,Noun, Verb,,,sacred,, ,holy,, ,consecrated,, ,divine,, ,spiritually significant, },,Modifier, Noun,,, (Noun, Verb
+Modifier, Noun)
+Maa'raast - blessing,, ,divine favor,, ,benediction,, ,grace, },,Noun, Verb,,,curse,, ,divine disfavor,, ,hex,, ,bane, },,Noun, Verb,,, (Noun, Verb
+Noun, Verb)
+Maa'vik - sacred,, ,holy,, ,consecrated,, ,divine,, ,spiritually significant, },,Modifier, Noun,,,tradition,, ,ancestral practice,, ,time-honored custom,, ,heritage, },,Noun,,, (Modifier, Noun
+Noun)
+Mem'rii - remember,, ,recall,, ,recollect,, ,keep in mind,, ,commemorate, },,Verb, Noun,,,forget,, ,not remember,, ,lose memory of,, ,neglect, },,Verb,,, (Verb, Noun
+Verb)
+Miit - meet,, ,encounter,, ,come together,, ,gather with, },,Verb, Noun,,,leave,, ,depart,, ,go away from,, ,exit,, ,abandon, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Mil - thousand,, ,1000, },,Number, Modifier,,,remember,, ,recall,, ,recollect,, ,keep in mind,, ,commemorate, },,Verb, Noun,,, (Number, Modifier
+Verb, Noun)
+Naa't'taebae - teach,, ,instruct,, ,impart knowledge,, ,show how, },,Verb,,,learn,, ,acquire knowledge,, ,come to know,, ,study, },,Verb,,, (Verb
+Verb)
+Naa't'ten - learn,, ,acquire knowledge,, ,come to know,, ,study, },,Verb,,,help,, ,assist,, ,aid,, ,lend strength,, ,support, },,Verb,,, (Verb
+Verb)
+Nalue - lie,, ,falsehood,, ,untruth,, ,deception, },,Noun, Verb,,,justice,, ,fairness,, ,equity,, ,righteousness, },,Noun,,, (Noun, Verb
+Noun)
+Namem - forget,, ,not remember,, ,lose memory of,, ,neglect, },,Verb,,,teach,, ,instruct,, ,educate,, ,guide,, ,show the way, },,Verb, Noun,,, (Verb
+Verb, Noun)
+Navik - forgive,, ,pardon,, ,absolve,, ,let go of offense, },,Verb, Noun,,,pain,, ,suffering,, ,hurt,, ,ache,, ,agony, },,Noun, Verb,,, (Verb, Noun
+Noun, Verb)
+Nevwae'wok - change,, ,alter,, ,modify,, ,make different, },,Verb,,,teach,, ,instruct,, ,impart knowledge,, ,show how, },,Verb,,, (Verb
+Verb)
+Nien - nine,, ,9,, ,nonuple, },,Number, Modifier,,,ten,, ,10,, ,decade, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier)
+Nov - nine,, ,9, },,Number, Modifier,,,ten,, ,10, },,Number, Modifier,,,hundred,, ,100, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier
+Number, Modifier)
+Om - outside,, ,surface,, ,skin,, ,shell,, ,bark,, ,shape,, ,peel, },,Noun, Preposition,,,white thing,, ,lightness,, ,white,, ,light (color), },,Noun, Modifier,,,red, },,Modifier, Noun,,, (Noun, Preposition
+Noun, Modifier
+Modifier, Noun)
+Om'tel - around,, ,surrounding,, ,encircling,, ,on all sides, },,Preposition, Modifier,,,bring,, ,carry toward,, ,fetch,, ,convey here, },,Verb,,, (Preposition, Modifier
+Verb)
+Ot - eight,, ,8, },,Number, Modifier,,,nine,, ,9, },,Number, Modifier,,,ten,, ,10, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier
+Number, Modifier)
+Pensaa - to think,, ,thought,, ,to ponder,, ,to consider,, ,thinking, },,Verb, Noun,,,peace,, ,harmony,, ,calm,, ,tranquility,, ,serenity, },,Noun, Verb, Modifier,,, (Verb, Noun
+Noun, Verb, Modifier)
+Periuv - season,, ,period,, ,cycle,, ,recurring time, },,Noun,,,day,, ,daytime,, ,daylight period, },,Noun,,, (Noun
+Noun)
+Periuv'kek - summer,, ,hot season,, ,warm time,, ,fire season, },,Noun,,,winter,, ,cold season,, ,snow time,, ,ice season, },,Noun,,, (Noun
+Noun)
+Periuv'krii - winter,, ,cold season,, ,snow time,, ,ice season, },,Noun,,,dawn,, ,sunrise,, ,morning,, ,daybreak, },,Noun,,, (Noun
+Noun)
+prii - early,, ,first,, ,beginning,, ,initial,, ,soon, },,Modifier, Noun,,,now,, ,present,, ,current moment,, ,right now,, ,at this time, },,Modifier, Noun,,, (Modifier, Noun
+Modifier, Noun)
+Prii'vek - before,, ,earlier than,, ,prior to,, ,preceding, },,Preposition, Conjunction,,,after,, ,later than,, ,following,, ,subsequent to, },,Preposition, Conjunction,,, (Preposition, Conjunction
+Preposition, Conjunction)
+Prii'wok - begin,, ,start,, ,initiate,, ,commence,, ,set in motion, },,Verb,,,find,, ,discover,, ,locate,, ,come upon,, ,uncover, },,Verb,,, (Verb
+Verb)
+Priu - before,, ,earlier than,, ,prior to,, ,preceding, },,Preposition, Conjunction,,,after,, ,later than,, ,following,, ,subsequent to, },,Preposition, Conjunction,,, (Preposition, Conjunction
+Preposition, Conjunction)
+Promis - promise,, ,vow,, ,pledge,, ,commit to,, ,swear, },,Verb, Noun,,,grow,, ,increase,, ,develop,, ,mature,, ,expand, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Raam - leg,, ,foot, },,Noun,,,mouth,, ,oral, },,Noun, Modifier,,,body,, ,physical state, },,Noun,,, (Noun
+Noun, Modifier
+Noun)
+Raa'maa - parent,, ,mother,, ,father, },,Noun, Modifier,,,animal,, ,land mammal, },,Noun,,,bird,, ,winged animal, },,father,, ,male parent,, ,paternal figure, },,Noun,,,son,, ,male child,, ,boy, },,Noun,,, (Noun, Modifier
+Noun
+Noun
+Noun)
+Raa'naa - mother,, ,female parent,, ,maternal figure, },,Noun,,,father,, ,male parent,, ,paternal figure, },,Noun,,, (Noun
+Noun)
+Raast - good,, ,simplicity,, ,positivity, },,Noun, Verb, Modifier, Interjection,,, (Noun, Verb, Modifier, Interjection)
+Raast'vaa - justice,, ,fairness,, ,equity,, ,righteousness, },,Noun,,,purpose,, ,reason for being,, ,intention,, ,goal, },,Noun,,, (Noun
+Noun)
+Regret - sorry,, ,apology,, ,regret,, ,remorse, },,Noun, Verb, Interjection,,,forgive,, ,pardon,, ,absolve,, ,let go of offense, },,Verb, Noun,,, (Noun, Verb, Interjection
+Verb, Noun)
+Respaa - answer,, ,reply,, ,respond,, ,give response, },,Verb, Noun,,,believe,, ,have faith in,, ,trust in truth of,, ,accept as true, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Retuur - return,, ,come back,, ,go back,, ,return to origin, },,Verb, Noun,,,hold,, ,grasp,, ,grip,, ,clutch,, ,keep in hand, },,Verb,,, (Verb, Noun
+Verb)
+Risu - rise,, ,ascend,, ,go up,, ,elevate,, ,awaken, },,Verb, Noun,,,finger,, ,digit,, ,pointer, },,Noun,,, (Verb, Noun
+Noun)
+Risu'vik - jump,, ,leap,, ,bound,, ,spring up, },,Verb,,,three,, ,3,, ,triple, },,Number, Modifier,,, (Verb
+Number, Modifier)
+Rue'taebae - forget,, ,let go from memory,, ,cease to remember,, ,lose recollection, },,Verb,,,change,, ,alter,, ,modify,, ,make different, },,Verb,,, (Verb
+Verb)
+Rue'ten - remember,, ,recall,, ,hold in memory,, ,not forget, },,Verb,,,forget,, ,let go from memory,, ,cease to remember,, ,lose recollection, },,Verb,,, (Verb
+Verb)
+Saa - three,, ,3, },,Number, Modifier,,,four,, ,4, },,Number, Modifier,,,five,, ,5, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier
+Number, Modifier)
+Saavi - teach,, ,instruct,, ,educate,, ,guide,, ,show the way, },,Verb, Noun,,,help,, ,assist,, ,aid,, ,support,, ,lend a hand, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Saavi'naa - lesson,, ,teaching,, ,moral,, ,educational content, },,Noun,,,symbol,, ,sign,, ,emblem,, ,representative mark, },,Noun,,, (Noun
+Noun)
+Sek - six,, ,6, },,Number, Modifier,,,seven,, ,7, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier)
+Sen - hundred,, ,100, },,Number, Modifier,,,thousand,, ,1000, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier)
+Sib'maa - brother,, ,male sibling, },,Noun,,,sister,, ,female sibling, },,Noun,,, (Noun
+Noun)
+Sib'naa - sister,, ,female sibling, },,Noun,,,friend,, ,companion,, ,close associate, },,Noun,,, (Noun
+Noun)
+Si'en - if,, ,in case that,, ,supposing that,, ,provided that, },,Conjunction,,,until,, ,up to,, ,till,, ,by the time that, },,Preposition, Conjunction,,, (Conjunction
+Preposition, Conjunction)
+Siik - then,, ,therefore,, ,consequently,, ,as a result, },,Conjunction, Modifier,,,three,, ,3, },,Number, Modifier,,, (Conjunction, Modifier
+Number, Modifier)
+Siit - now,, ,present,, ,current moment,, ,right now,, ,at this time, },,Modifier, Noun,,,yesterday,, ,the day before,, ,past day, },,Noun, Modifier,,,now,, ,present moment,, ,currently,, ,at this time, },,Modifier, Noun,,,yesterday,, ,the previous day,, ,one day ago, },,Noun, Modifier,,, (Modifier, Noun
+Noun, Modifier
+Modifier, Noun
+Noun, Modifier)
+Si'key - if,, ,in case,, ,supposing that,, ,conditional, },,Conjunction,,,or,, ,alternatively,, ,either,, ,otherwise, },,Conjunction,,, (Conjunction
+Conjunction)
+Siks - six,, ,6,, ,sextuple,, ,the sacred six, },,Number, Modifier,,,seven,, ,7,, ,septuple, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier)
+Si'maa - although,, ,even though,, ,despite,, ,concession, },,Conjunction,,,where,, ,at what place,, ,in which location, },,Question Word,,, (Conjunction
+Question Word)
+Simaa'towo - backward,, ,behind,, ,rearward,, ,back direction, },,Modifier, Noun,,,between,, ,in the middle of,, ,among two, },,Preposition,,, (Modifier, Noun
+Preposition)
+Situ - sit,, ,be seated,, ,take a seat, },,Verb,,,stand,, ,be upright,, ,rise to standing, },,Verb,,, (Verb
+Verb)
+Stenu - stand,, ,be upright,, ,rise to standing, },,Verb,,,fall,, ,drop,, ,descend,, ,tumble, },,Verb, Noun,,, (Verb
+Verb, Noun)
+Taebae'raast - gift,, ,present,, ,offering,, ,donation, },,Noun,,,left,, ,left side,, ,left direction, },,Modifier, Noun,,, (Noun
+Modifier, Noun)
+Taebae'vik - push,, ,shove,, ,press forward,, ,force away, },,Verb,,,pull,, ,draw toward,, ,tug,, ,drag, },,Verb,,, (Verb
+Verb)
+Taebae'vwr - throw,, ,hurl,, ,cast,, ,toss, },,Verb,,,catch,, ,intercept,, ,grab from air,, ,seize, },,Verb,,, (Verb
+Verb)
+Tek - ten,, ,10, },,Number, Modifier,,,hundred,, ,100, },,Number, Modifier,,,thousand,, ,1000, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier
+Number, Modifier)
+Tekon - continue,, ,persist,, ,keep going,, ,carry on,, ,maintain, },,Verb,,,ask,, ,request,, ,inquire,, ,question,, ,seek to know, },,Verb, Noun,,, (Verb
+Verb, Noun)
+Tekuu - hold,, ,grasp,, ,grip,, ,clutch,, ,keep in hand, },,Verb,,,touch,, ,make contact with,, ,feel by touching, },,Verb, Noun,,, (Verb
+Verb, Noun)
+Tel'tiem - during,, ,while,, ,at the same time as,, ,throughout, },,Preposition, Conjunction,,,sometimes,, ,occasionally,, ,often,, ,frequency,, ,at times, },,Modifier, Noun,,,while,, ,during,, ,at the same time as,, ,throughout, },,Conjunction, Preposition,,,then,, ,next,, ,afterwards,, ,at that time, },,Conjunction, Modifier,,, (Preposition, Conjunction
+Modifier, Noun
+Conjunction, Preposition
+Conjunction, Modifier)
+Tel'tut - between,, ,in the middle of,, ,among two, },,Preposition,,,near,, ,close,, ,nearby,, ,in proximity, },,Modifier, Preposition,,, (Preposition
+Modifier, Preposition)
+Ten'aar - catch,, ,intercept,, ,grab from air,, ,seize, },,Verb,,,run,, ,sprint,, ,dash,, ,move quickly, },,Verb,,, (Verb
+Verb)
+Ten'towo - carry,, ,transport,, ,bear,, ,convey while moving, },,Verb,,,push,, ,shove,, ,press forward,, ,force away, },,Verb,,, (Verb
+Verb)
+Ten'vik - pull,, ,draw toward,, ,tug,, ,drag, },,Verb,,,throw,, ,hurl,, ,cast,, ,toss, },,Verb,,, (Verb
+Verb)
+Tiem'hir - tomorrow,, ,the next day,, ,one day hence, },,Noun, Modifier,,,because,, ,for the reason that,, ,since,, ,due to, },,Conjunction,,, (Noun, Modifier
+Conjunction)
+Tiem'maa - fate,, ,destiny,, ,predetermined path,, ,divine plan, },,Noun,,,prayer,, ,supplication,, ,communication with divine,, ,invocation, },,Noun, Verb,,, (Noun
+Noun, Verb)
+Tiem'tik - yesterday,, ,the previous day,, ,one day ago, },,Noun, Modifier,,,tomorrow,, ,the next day,, ,one day hence, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Tik'en - then,, ,next,, ,afterwards,, ,at that time, },,Conjunction, Modifier,,,now,, ,present moment,, ,currently,, ,at this time, },,Modifier, Noun,,, (Conjunction, Modifier
+Modifier, Noun)
+Tik'mem - history,, ,past events,, ,chronicle,, ,record of the past, },,Noun,,,lesson,, ,teaching,, ,moral,, ,educational content, },,Noun,,, (Noun
+Noun)
+Tik'nae - yesterday,, ,the day before,, ,past day, },,Noun, Modifier,,,tomorrow,, ,the next day,, ,coming day, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Tiku - after,, ,later than,, ,following,, ,subsequent to, },,Preposition, Conjunction,,,during,, ,while,, ,at the same time as,, ,throughout, },,Preposition, Conjunction,,, (Preposition, Conjunction
+Preposition, Conjunction)
+Tik'vek - after,, ,later than,, ,following,, ,subsequent to, },,Preposition, Conjunction,,,when,, ,at what time,, ,during which, },,Question Word, Conjunction,,, (Preposition, Conjunction
+Question Word, Conjunction)
+Towo'vik - run,, ,sprint,, ,dash,, ,move quickly, },,Verb,,,jump,, ,leap,, ,bound,, ,spring up, },,Verb,,, (Verb
+Verb)
+Trest - trust,, ,have confidence in,, ,rely on,, ,depend on, },,Verb, Noun,,,promise,, ,vow,, ,pledge,, ,commit to,, ,swear, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Tri - three,, ,3,, ,triple, },,Number, Modifier,,,four,, ,4,, ,quadruple, },,Number, Modifier,,, (Number, Modifier
+Number, Modifier)
+Truu - try,, ,attempt,, ,endeavor,, ,make effort,, ,practice, },,Verb, Noun,,,continue,, ,persist,, ,keep going,, ,carry on,, ,maintain, },,Verb,,, (Verb, Noun
+Verb)
+Tua - also,, ,too,, ,even,, ,indeed, },,Modifier,,,of,, ,belonging to, },,Preposition,,, (Modifier
+Preposition)
+Tuch - touch,, ,make contact with,, ,feel by touching, },,Verb, Noun,,,sing,, ,chant,, ,vocalize melodically,, ,make song, },,Verb, Noun,,, (Verb, Noun
+Verb, Noun)
+Tut'maa - brother,, ,male sibling, },,Noun,,,sister,, ,female sibling, },,Noun,,, (Noun
+Noun)
+Tut'maalaam - sibling,, ,brother or sister,, ,one of two children, },,Noun,,,brother,, ,male sibling, },,Noun,,, (Noun
+Noun)
+Tut'naa - sister,, ,female sibling, },,Noun,,,red,, ,red color,, ,fire color, },,Noun, Modifier,,, (Noun
+Noun, Modifier)
+Vaer'taebae - lose,, ,misplace,, ,cease to have,, ,let slip away, },,Verb,,,ask,, ,question,, ,inquire,, ,request information, },,Verb,,, (Verb
+Verb)
+Vaer'ten - find,, ,discover,, ,locate,, ,come upon,, ,uncover, },,Verb,,,lose,, ,misplace,, ,cease to have,, ,let slip away, },,Verb,,, (Verb
+Verb)
+Vaet - sometimes,, ,occasionally,, ,often,, ,frequency,, ,at times, },,Modifier, Noun,,,where,, ,at what place,, ,in which location, },,Pronoun,,, (Modifier, Noun
+Pronoun)
+Val'hae - courage,, ,bravery,, ,valor,, ,brave, },,Noun, Modifier,,,surprise,, ,astonishment,, ,amazement,, ,shocked, },,Noun, Verb, Modifier,,, (Noun, Modifier
+Noun, Verb, Modifier)
+Vek'key - because,, ,for the reason that,, ,since,, ,due to, },,Conjunction,,,if,, ,in case,, ,supposing that,, ,conditional, },,Conjunction,,, (Conjunction
+Conjunction)
+Vek'rue - purpose,, ,reason for being,, ,intention,, ,goal, },,Noun,,,fate,, ,destiny,, ,predetermined path,, ,divine plan, },,Noun,,, (Noun
+Noun)
+Vektik - until,, ,up to,, ,till,, ,by the time that, },,Preposition, Conjunction,,,then,, ,therefore,, ,consequently,, ,as a result, },,Conjunction, Modifier,,, (Preposition, Conjunction
+Conjunction, Modifier)
+Vik'aar - storm,, ,tempest,, ,severe weather, },,Noun,,,cloud,, ,sky formation,, ,mist, },,Noun,,, (Noun
+Noun)
+Vik'kaa - grateful,, ,gratitude,, ,thankful,, ,appreciation, },,Noun, Modifier,,,sorry,, ,apology,, ,regret,, ,remorse, },,Noun, Verb, Interjection,,, (Noun, Modifier
+Noun, Verb, Interjection)
+Vik'maal - pain,, ,suffering,, ,hurt,, ,ache,, ,agony, },,Noun, Verb,,,tired,, ,weary,, ,exhausted,, ,fatigue, },,Noun, Modifier,,, (Noun, Verb
+Noun, Modifier)
+Vik'waat - blood,, ,life fluid,, ,vital essence, },,Noun,,,breath,, ,breathing,, ,respiration,, ,life breath, },,Noun, Verb,,, (Noun
+Noun, Verb)
+Vind - find,, ,discover,, ,locate,, ,uncover,, ,come upon, },,Verb, Noun,,,lose,, ,misplace,, ,be unable to find,, ,forfeit, },,Verb,,, (Verb, Noun
+Verb)
+Vor'los - friend,, ,companion,, ,close associate, },,Noun,,,anger,, ,rage,, ,fury,, ,wrath, },,Noun, Verb, Modifier,,, (Noun
+Noun, Verb, Modifier)
+Vrek'hae - fear,, ,afraid,, ,frightened,, ,terror, },,Noun, Verb, Modifier,,,courage,, ,bravery,, ,valor,, ,brave, },,Noun, Modifier,,, (Noun, Verb, Modifier
+Noun, Modifier)
+Vvr'rue - confused,, ,confusion,, ,bewildered,, ,perplexed, },,Noun, Modifier,,,grateful,, ,gratitude,, ,thankful,, ,appreciation, },,Noun, Modifier,,, (Noun, Modifier
+Noun, Modifier)
+Vwr'mem - tradition,, ,ancestral practice,, ,time-honored custom,, ,heritage, },,Noun,,,story,, ,tale,, ,narrative,, ,account, },,Noun,,, (Noun
+Noun)
+Waat'falu - rain,, ,rainfall,, ,precipitation, },,Noun, Verb,,,storm,, ,tempest,, ,severe weather, },,Noun,,, (Noun, Verb
+Noun)
+Waat'kek - soup,, ,stew,, ,cooked food,, ,hot meal,, ,broth, },,Noun,,, (Noun)
+Waat'krii - snow,, ,frozen water,, ,snowfall, },,Noun, Verb,,,summer,, ,hot season,, ,warm time,, ,fire season, },,Noun,,, (Noun, Verb
+Noun)
+Waat'wil - thirsty,, ,thirst,, ,need for water,, ,need for drink, },,Noun, Modifier,,,rain,, ,rainfall,, ,precipitation, },,Noun, Verb,,, (Noun, Modifier
+Noun, Verb)
+Wepu - cry,, ,weep,, ,shed tears,, ,mourn, },,Verb, Noun,,,sit,, ,be seated,, ,take a seat, },,Verb,,, (Verb, Noun
+Verb)
+Yo - or,, ,alternatively,, ,either, },,Conjunction,,,if,, ,in case that,, ,supposing that,, ,provided that, },,Conjunction,,, (Conjunction
+Conjunction)
+
+=====================================================
+End of missing words list

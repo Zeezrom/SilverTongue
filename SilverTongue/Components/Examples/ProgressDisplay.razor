@@ -1,0 +1,37 @@
+@using SilverTongue.Models
+
+<div class="progress-display">
+    <h3>Your Progress</h3>
+    <div class="progress-details">
+        <p><strong>Current Lesson:</strong> @Progress.CurrentLesson</p>
+        <p><strong>Completed Lessons:</strong> @Progress.CompletedLessons.Count</p>
+        <p><strong>Quiz Results:</strong> @Progress.QuizResults.Count</p>
+        <p><strong>Assessments Completed:</strong> @CompletedAssessmentCount / @Progress.Assessments.Count</p>
+        <p><strong>Fluent:</strong> @(Progress.Fluent ? "Yes" : "Not yet")</p>
+        <p><strong>Last Updated:</strong> @Progress.LastUpdated.ToString("g")</p>
+    </div>
+
+    @if (Progress.CompletedLessons.Any())
+    {
+        <div class="completed-lessons">
+            <h4>Completed Lessons:</h4>
+            <ul>
+                @foreach (var lessonId in Progress.CompletedLessons.OrderBy(l => l))
+                {
+                    <li>Lesson @lessonId</li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+
+@code {
+    /// <summary>
+    /// Receives progress data from parent component via cascading parameter.
+    /// This is a read-only access pattern - component displays state but does not modify it.
+    /// </summary>
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    private int CompletedAssessmentCount => Progress.Assessments.Values.Count(a => a.Completed);
+}

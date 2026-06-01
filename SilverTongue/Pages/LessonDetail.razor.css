@@ -1,0 +1,71 @@
+/* LessonDetail Component - Mystical Dark Theme
+   ========================================================================== */
+
+/* Ensure container has no light background */
+::deep .mud-container {
+    background: transparent;
+}
+
+/* MudPaper sections with dark purple background */
+::deep .mud-paper {
+    background: rgba(45, 33, 64, 0.6);  /* Semi-transparent dark purple */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(236, 201, 75, 0.2);  /* Subtle gold border */
+    color: var(--text-on-dark);
+}
+
+/* MudPaper hover effect */
+::deep .mud-paper:hover {
+    background: rgba(45, 33, 64, 0.8);
+    border-color: rgba(236, 201, 75, 0.4);
+    box-shadow: var(--shadow-glow-purple);
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+/* Lesson content text styling */
+::deep .mud-paper .mud-typography {
+    color: var(--text-on-dark);
+}
+
+/* Section headings with gold color */
+::deep .mud-typography-h5 {
+    color: var(--gold-500) !important;
+}
+
+/* List items styling */
+::deep .mud-list-item {
+    color: var(--text-on-dark);
+    border-bottom: 1px solid rgba(236, 201, 75, 0.1);
+}
+
+::deep .mud-list-item:hover {
+    background-color: rgba(159, 122, 234, 0.15);
+}
+
+/* List item icons with gold color */
+::deep .mud-list-item .mud-icon-root {
+    color: var(--gold-500);
+}
+
+/* Premortal text enhancement */
+.premortal-text {
+    color: var(--gold-300);
+    text-shadow: 0 0 10px rgba(236, 201, 75, 0.3);
+}
+
+/* Alert styling for "not found" message */
+::deep .mud-alert {
+    background: rgba(244, 114, 182, 0.1);
+    border: 1px solid rgba(244, 114, 182, 0.3);
+    color: var(--text-on-dark);
+}
+
+/* Links in alerts */
+::deep .mud-alert .mud-link {
+    color: var(--gold-500);
+    text-decoration: underline;
+}
+
+::deep .mud-alert .mud-link:hover {
+    color: var(--gold-300);
+}

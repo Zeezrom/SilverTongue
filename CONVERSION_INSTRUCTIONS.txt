@@ -1,0 +1,86 @@
+╔════════════════════════════════════════════════════════════════╗
+║  PREMORTAL TEXTBOOK - CONVERSION TO WORD                       ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ Pandoc has been installed successfully!
+
+However, your current terminal session doesn't have the updated PATH yet.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OPTION 1: EASIEST - Double-Click the Batch File
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Simply double-click this file:
+📄 CONVERT_TEXTBOOK.bat
+
+This will:
+✓ Convert your markdown textbook to Word format
+✓ Create: Premortal_Language_Textbook.docx
+✓ Optionally open the file when done
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OPTION 2: Use PowerShell
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open a NEW PowerShell window (Start → PowerShell)
+2. Navigate to this folder:
+   cd "C:\src\repos\github\SilverTongue"
+3. Run the conversion script:
+   .\convert_textbook.ps1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OPTION 3: Manual Command Line
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open a NEW Command Prompt or PowerShell
+2. Navigate to this folder:
+   cd "C:\src\repos\github\SilverTongue"
+3. Run this command:
+
+   pandoc PREmortal_Language_Textbook_COMPLETE.md -o Premortal_Language_Textbook.docx --toc --toc-depth=3 --standalone
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT YOU'LL GET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Output File: Premortal_Language_Textbook.docx
+
+This Word document will contain:
+✓ Complete textbook (all 12 chapters + 7 appendices)
+✓ Automatic table of contents (3 levels deep)
+✓ All 300 vocabulary words
+✓ All 175 exercises
+✓ Cultural context and notes
+✓ Ready for formatting
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AFTER CONVERSION: FORMAT AS A BOOK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+See the complete guide: book_conversion_guide.md
+
+Quick tips:
+1. Change page size (File → Page Setup → 6"x9" or 8.5"x11")
+2. Set mirror margins for binding
+3. Apply consistent fonts (Garamond or Georgia, 11pt)
+4. Add headers/footers with chapter names and page numbers
+5. Format tables with borders and alternating row colors
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Q: "Pandoc command not found"
+A: Close your terminal and open a NEW one. The PATH needs to refresh.
+
+Q: "Permission denied"
+A: Right-click the .bat file and select "Run as administrator"
+
+Q: Want more formatting options?
+A: See the advanced Pandoc commands in book_conversion_guide.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Questions? See book_conversion_guide.md for detailed instructions!
+
+Le'et lue set! (Light be with you!)

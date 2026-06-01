@@ -1,0 +1,155 @@
+@page "/quiz-test"
+@using SilverTongue.Models
+@using SilverTongue.Components.Assessments
+@using SilverTongue.Services
+
+<PageTitle>Quiz Test - SilverTongue</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    <MudText Typo="Typo.h4" Class="mb-4" Style="color: var(--gold-500);">
+        Quiz Component Test
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-4" Style="color: var(--text-on-dark);">
+        This page tests the Quiz component with 8 sample questions covering different exercise types.
+        Pass threshold is 70% (6/8 questions correct).
+    </MudText>
+
+    <MudText Typo="Typo.body2" Class="mb-4" Style="color: var(--gold-300);">
+        💡 Testing Retry: Answer fewer than 6 questions correctly to fail and test the retry mechanism.
+    </MudText>
+
+    <Quiz Questions="@_testQuestions"
+          LessonId="1"
+          LessonTitle="Lesson 1: Foundations of Premortal"
+          OnQuizCompleted="@HandleQuizCompleted" />
+
+    @if (_quizResult != null)
+    {
+        <MudAlert Severity="@(_quizResult.Passed ? Severity.Success : Severity.Error)" Class="mt-4">
+            <MudText Typo="Typo.h6">Quiz Result - Attempt #@_quizResult.Attempts</MudText>
+            <MudText>Score: @_quizResult.Score%</MudText>
+            <MudText>Status: @(_quizResult.Passed ? "Passed ✓" : "Failed ✗")</MudText>
+            <MudText>Completed: @_quizResult.CompletedDate?.ToString("g")</MudText>
+        </MudAlert>
+    }
+
+    @if (_quizResult != null && _progress.QuizResults.ContainsKey(1))
+    {
+        <MudPaper Class="pa-3 mt-4" Style="background: rgba(60, 50, 80, 0.5);">
+            <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+                Stored Quiz Result (from ProgressData) - Attempt #@_progress.QuizResults[1].Attempts
+            </MudText>
+            <MudText Style="color: var(--text-on-dark);">Score: @_progress.QuizResults[1].Score%</MudText>
+            <MudText Style="color: var(--text-on-dark);">Passed: @_progress.QuizResults[1].Passed</MudText>
+            <MudText Style="color: var(--text-on-dark);">Current Lesson: @_progress.CurrentLesson</MudText>
+            <MudText Style="color: var(--text-on-dark);">Completed Lessons: @string.Join(", ", _progress.CompletedLessons)</MudText>
+        </MudPaper>
+    }
+</MudContainer>
+
+@code {
+    private QuizResult? _quizResult;
+
+    [CascadingParameter]
+    public ProgressData _progress { get; set; } = new();
+
+    // Define test questions inline so they're not shared/mutated
+    private List<Exercise> _testQuestions = new()
+    {
+        // Translation questions (5)
+        new Exercise
+        {
+            Id = 1,
+            LessonId = 1,
+            Type = ExerciseType.Translation,
+            Prompt = "Translate to Premortal: I remember",
+            CorrectAnswer = "E' sil'vekara",
+            Hints = new List<string> { "Starts with E'", "Uses sil'vekara for remember" },
+            Explanation = "E' is the first-person pronoun, sil'vekara means 'remember'"
+        },
+        new Exercise
+        {
+            Id = 2,
+            LessonId = 1,
+            Type = ExerciseType.Translation,
+            Prompt = "Translate to English: Tha' vokar",
+            CorrectAnswer = "We speak",
+            Hints = new List<string> { "Tha' is first-person plural", "vokar means speak" },
+            Explanation = "Tha' = we, vokar = speak"
+        },
+        new Exercise
+        {
+            Id = 3,
+            LessonId = 1,
+            Type = ExerciseType.Translation,
+            Prompt = "Translate to Premortal: You honor",
+            CorrectAnswer = "Ka' kira'dal",
+            Hints = new List<string> { "Ka' = you", "kira'dal = honor" },
+            Explanation = "Second-person pronoun with honor verb"
+        },
+        new Exercise
+        {
+            Id = 4,
+            LessonId = 1,
+            Type = ExerciseType.Translation,
+            Prompt = "Translate to English: E' thun'dal",
+            CorrectAnswer = "I begin",
+            Hints = new List<string> { "E' = I", "thun'dal = begin/start" },
+            Explanation = "First-person with beginning verb"
+        },
+        new Exercise
+        {
+            Id = 5,
+            LessonId = 1,
+            Type = ExerciseType.Translation,
+            Prompt = "Translate to Premortal: The truth",
+            CorrectAnswer = "Vin'sira",
+            Hints = new List<string> { "vin' = definite article", "sira = truth" },
+            Explanation = "Definite article + noun"
+        },
+
+        // Grammar questions (2)
+        new Exercise
+        {
+            Id = 6,
+            LessonId = 1,
+            Type = ExerciseType.Grammar,
+            Prompt = "Complete: ___ sil'vekara (I remember)",
+            CorrectAnswer = "E'",
+            GrammarOptions = new List<string> { "E'", "Tha'", "Ka'", "Ir'" },
+            Hints = new List<string> { "First-person singular pronoun" },
+            Explanation = "E' is the first-person singular pronoun"
+        },
+        new Exercise
+        {
+            Id = 7,
+            LessonId = 1,
+            Type = ExerciseType.Grammar,
+            Prompt = "Complete: Ka' ___ ira (You honor well)",
+            CorrectAnswer = "kira'dal",
+            GrammarOptions = new List<string> { "vokar", "kira'dal", "sil'vekara", "thun'dal" },
+            Hints = new List<string> { "Verb meaning 'honor'" },
+            Explanation = "kira'dal is the verb 'to honor'"
+        },
+
+        // Writing question (1)
+        new Exercise
+        {
+            Id = 8,
+            LessonId = 1,
+            Type = ExerciseType.Writing,
+            Prompt = "Write a greeting in Premortal: 'I honor the beginning'",
+            CorrectAnswer = "E' kira'dal thun'dal",
+            Hints = new List<string> { "Use E' for I", "kira'dal for honor", "thun'dal for beginning" },
+            Explanation = "Combines personal pronoun, honor verb, and beginning noun"
+        }
+    };
+
+    private Task HandleQuizCompleted(QuizResult result)
+    {
+        _quizResult = result;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+}

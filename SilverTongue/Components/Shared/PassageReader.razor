@@ -1,0 +1,184 @@
+@using SilverTongue.Models
+@using SilverTongue.Data
+
+<div class="passage-reader">
+    @* Header with Back Button *@
+    <div class="d-flex align-center mb-4">
+        <MudIconButton Icon="@Icons.Material.Filled.ArrowBack"
+                       Color="Color.Warning"
+                       OnClick="@OnBack"
+                       aria-label="Back to passages" />
+        <div class="ml-3">
+            <MudText Typo="Typo.h4" Style="color: var(--gold-500);">
+                @Passage.Title
+            </MudText>
+            <div class="mt-1">
+                <MudChip T="string" Size="Size.Small" Color="@GetDifficultyColor(Passage.Difficulty)">
+                    @Passage.Difficulty
+                </MudChip>
+                <MudChip T="string" Size="Size.Small" Icon="@Icons.Material.Filled.MenuBook" Style="color: var(--text-on-dark);">
+                    Book @Passage.BookNumber@(Passage.ChapterNumber.HasValue ? $", Chapter {Passage.ChapterNumber.Value}" : "")
+                </MudChip>
+                <MudChip T="string" Size="Size.Small" Icon="@Icons.Material.Filled.Category" Style="color: var(--text-on-dark);">
+                    @Passage.Type
+                </MudChip>
+            </div>
+        </div>
+    </div>
+
+    @* Context Card *@
+    @if (!string.IsNullOrWhiteSpace(Passage.Context))
+    {
+        <MudPaper Elevation="2" Class="pa-3 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.caption" Style="color: var(--gold-300); text-transform: uppercase; letter-spacing: 0.5px;">
+                Context
+            </MudText>
+            <MudText Typo="Typo.body2" Class="mt-1" Style="color: var(--text-on-dark);">
+                @Passage.Context
+            </MudText>
+        </MudPaper>
+    }
+
+    @* Passage Text Card *@
+    <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+        @* Translation Toggle *@
+        <div class="d-flex justify-space-between align-center mb-3">
+            <MudText Typo="Typo.h6" Style="color: var(--gold-400);">
+                Premortal Text
+            </MudText>
+            <MudSwitch @bind-Value="_showTranslation"
+                       Color="Color.Primary"
+                       Label="Show Translation"
+                       T="bool"
+                       Style="color: var(--text-on-dark);" />
+        </div>
+
+        <MudDivider Class="mb-3" />
+
+        @* Premortal Text *@
+        <div class="premortal-text mb-4">
+            @foreach (var line in Passage.PremortalText.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                <MudText Typo="Typo.body1"
+                         Class="premortal-line"
+                         Style="font-family: 'EB Garamond', serif; color: var(--gold-300); font-size: 1.25rem; line-height: 1.8;">
+                    @line
+                </MudText>
+            }
+        </div>
+
+        @* English Translation (Toggled) *@
+        @if (_showTranslation)
+        {
+            <MudDivider Class="mb-3" />
+            <MudText Typo="Typo.caption" Style="color: var(--gold-300); text-transform: uppercase; letter-spacing: 0.5px;">
+                English Translation
+            </MudText>
+            <div class="translation-text mt-2">
+                @foreach (var line in Passage.EnglishTranslation.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    <MudText Typo="Typo.body2"
+                             Class="translation-line"
+                             Style="color: var(--text-on-dark); line-height: 1.8;">
+                        @line
+                    </MudText>
+                }
+            </div>
+        }
+    </MudPaper>
+
+    @* Notes Card *@
+    @if (!string.IsNullOrWhiteSpace(Passage.Notes))
+    {
+        <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-400);">
+                Notes
+            </MudText>
+            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                @Passage.Notes
+            </MudText>
+        </MudPaper>
+    }
+
+    @* Key Vocabulary *@
+    @if (Passage.KeyVocabularyIds.Any())
+    {
+        <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h6" Class="mb-3" Style="color: var(--gold-400);">
+                Key Vocabulary
+            </MudText>
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var vocabId in Passage.KeyVocabularyIds)
+                {
+                    var vocab = GetVocabulary(vocabId);
+                    if (vocab != null)
+                    {
+                        <MudChip T="string"
+                                 Size="Size.Medium"
+                                 Style="background: var(--surface-variant); color: var(--gold-400); font-family: 'EB Garamond', serif;"
+                                 OnClick="@(() => NavigateToGlossary(vocab.PremortalWord))">
+                            @vocab.PremortalWord (@vocab.Pronunciation)
+                        </MudChip>
+                    }
+                }
+            </div>
+            <MudText Typo="Typo.caption" Class="mt-2" Style="color: var(--text-disabled);">
+                Click any word to explore in the glossary
+            </MudText>
+        </MudPaper>
+    }
+
+    @* Comprehension Questions (Future Enhancement) *@
+    @if (Passage.ComprehensionQuestions.Any())
+    {
+        <MudPaper Elevation="2" Class="pa-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h6" Class="mb-3" Style="color: var(--gold-400);">
+                Comprehension Questions
+            </MudText>
+            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                Comprehension questions coming soon...
+            </MudText>
+        </MudPaper>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public ReadingPassage Passage { get; set; } = null!;
+
+    [Parameter, EditorRequired]
+    public EventCallback OnBack { get; set; }
+
+    [Inject]
+    private NavigationManager NavigationManager { get; set; } = null!;
+
+    private bool _showTranslation = false;
+
+    private Color GetDifficultyColor(PassageDifficulty difficulty)
+    {
+        return difficulty switch
+        {
+            PassageDifficulty.Beginner => Color.Success,
+            PassageDifficulty.Intermediate => Color.Warning,
+            PassageDifficulty.Advanced => Color.Error,
+            _ => Color.Default
+        };
+    }
+
+    private VocabularyEntry? GetVocabulary(int id)
+    {
+        return VocabularyData.GetVocabularyEntry(id);
+    }
+
+    private void NavigateToGlossary(string? searchWord = null)
+    {
+        if (string.IsNullOrWhiteSpace(searchWord))
+        {
+            NavigationManager.NavigateTo("/glossary");
+        }
+        else
+        {
+            NavigationManager.NavigateTo($"/glossary?search={Uri.EscapeDataString(searchWord)}");
+        }
+    }
+}

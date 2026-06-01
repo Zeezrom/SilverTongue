@@ -1,0 +1,187 @@
+# generated: 2026-04-01
+# last_updated: 2026-04-09
+# project: SilverTongue
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: {project-root}/_bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-04-01
+last_updated: 2026-04-09
+project: SilverTongue
+project_key: NOKEY
+tracking_system: file-system
+story_location: "{project-root}/_bmad-output/implementation-artifacts"
+
+development_status:
+  # Epic 1: Application Foundation & Core Architecture
+  epic-1: done
+  1-1-initialize-blazor-webassembly-project: done
+  1-2-remove-bootstrap-and-implement-custom-css-foundation: done
+  1-3-implement-feature-based-project-structure: done
+  1-4-create-core-data-models: done
+  1-5-implement-localstorage-service-with-error-handling: done
+  1-6-implement-progress-service-business-logic: done
+  1-7-implement-bookmark-service-for-export-import: done
+  1-8-create-static-data-classes-for-ai-generated-content: done
+  1-9-implement-cascading-parameters-state-management-pattern: done
+  epic-1-retrospective: optional
+
+  # Epic 2: Design System & Visual Identity
+  epic-2: done
+  2-1-install-and-configure-mudblazor-component-library: done
+  2-2-implement-mystical-dark-color-palette: done
+  2-3-configure-typography-system-with-custom-fonts: done
+  2-4-establish-design-token-system: done
+  2-5-implement-mainlayout-with-design-system: done
+  epic-2-retrospective: optional
+
+  # Epic 3: Lesson Content & Navigation
+  epic-3: done
+  3-1-create-lesson-display-component: done
+  3-2-create-curriculum-overview-component: done
+  3-3-implement-sequential-lesson-unlocking-logic: done
+  3-4-create-locked-lesson-card-component: done
+  3-5-implement-lesson-navigation-controls: done
+  3-6-create-progress-visualization-component: done
+  3-7-implement-unlock-animation-component: done
+  3-8-implement-lazy-loading-for-lesson-components: done
+  epic-3-retrospective: optional
+
+  # Epic 4: Interactive Practice Exercises
+  epic-4: done
+  4-1-create-exercise-base-component: done
+  4-2-implement-translation-exercises-english-to-premortal: done
+  4-3-implement-translation-exercises-premortal-to-english: done
+  4-4-implement-writing-practice-exercises: done
+  4-5-implement-sentence-construction-exercises: done
+  4-6-implement-grammar-application-exercises: done
+  4-7-implement-exercise-feedback-component: done
+  4-8-implement-retry-with-varied-content: done
+  4-9-implement-premortal-text-display-component: done
+  epic-4-retrospective: optional
+
+  # Epic 5: Assessment & Progression Gates
+  epic-5: done
+  5-1-create-quiz-component-structure: done
+  5-2-implement-quiz-scoring-and-evaluation: done
+  5-3-integrate-quiz-with-lesson-completion-and-unlocking: done
+  5-4-implement-quiz-retry-mechanism: done
+  epic-5-retrospective: optional
+
+  # Epic 6: Final Certification & Fluency Achievement
+  epic-6: done
+  6-1-implement-flashcard-component: done
+  6-2-create-final-vocabulary-test: done
+  6-3-create-final-grammar-test: done
+  6-4-implement-certification-logic-and-display: done
+  epic-6-retrospective: optional
+
+  # Epic 7: Progress Persistence & Seamless Continuity
+  epic-7: done
+  7-1-implement-automatic-progress-saving: done
+  7-2-implement-session-restoration-with-welcome-back-messaging: done
+  7-3-implement-bookmark-code-export: done
+  7-4-implement-bookmark-code-import: done
+  7-5-implement-graceful-degradation-for-localstorage-unavailable: done
+  epic-7-retrospective: optional
+
+  # Epic 8: Responsive Design & Accessibility
+  epic-8: done
+  8-1-implement-desktop-optimized-layout: done
+  8-2-implement-tablet-responsive-layout: done
+  8-3-implement-mobile-responsive-layout: done
+  8-4-implement-touch-friendly-interactions: done
+  8-5-implement-wcag-aa-accessibility-compliance: done
+  8-6-implement-keyboard-navigation-support: done
+  8-7-implement-screen-reader-support: done
+  8-8-implement-reduced-motion-support: done
+  8-9-implement-browser-zoom-support: done
+  epic-8-retrospective: optional
+
+  # Epic 9: Performance Optimization & Polish
+  epic-9: done
+  9-1-implement-lazy-loading-for-lesson-components: done
+  9-2-configure-il-trimming-for-bundle-size-optimization: done
+  9-3-achieve-first-contentful-paint-within-2-seconds: done
+  9-4-achieve-instant-lesson-transitions-200ms: done
+  9-5-achieve-60fps-animations-throughout: done
+  9-6-optimize-memory-usage-below-150mb: done
+  9-7-implement-loading-states-with-helpful-messages: done
+  9-8-implement-empty-states-with-helpful-messages: done
+  epic-9-retrospective: optional
+
+  # Epic 10: Deployment & Production Launch
+  epic-10: done
+  10-1-configure-netlify-static-hosting: done
+  10-2-configure-production-build-with-optimizations: done
+  10-3-configure-https-delivery: done
+  10-4-implement-wix-iframe-embedding: done
+  10-5-verify-localstorage-functions-in-iframe-context: done
+  10-6-verify-bookmark-export-import-in-iframe-context: done
+  10-7-configure-no-server-side-dependencies: done
+  10-8-perform-final-production-smoke-test: done
+  epic-10-retrospective: optional
+
+  # Epic 11: Premortal Language Foundation & Data Architecture
+  epic-11: done
+  11-1-create-core-data-models-for-language-system: done
+  11-2-create-comprehensive-vocabulary-data-200-plus-words: done
+  11-3-create-grammar-data-with-rules-and-patterns: done
+  11-4-create-cultural-data-with-elemental-context: done
+  11-5-organize-vocabulary-by-thematic-categories: done
+  11-6-add-pronunciation-and-usage-examples: done
+  epic-11-retrospective: optional
+
+  # Epic 12: Complete Curriculum Creation (45 Lessons)
+  epic-12: done
+  12-1-create-foundation-lessons-1-8-sounds-writing-basic-grammar: done
+  12-2-create-grammar-deep-dive-lessons-9-16-advanced-grammar: done
+  12-3-create-people-and-beings-vocabulary-lessons-17-24: done
+  12-4-create-nature-and-elements-vocabulary-lessons-25-32: done
+  12-5-create-emotions-and-actions-vocabulary-lessons-33-40: done
+  12-6-create-advanced-and-practice-lessons-41-45-integration-and-mastery: done
+  epic-12-retrospective: optional
+
+  # Epic 13: Vocabulary Glossary Feature (swapped with Epic 14)
+  epic-13: done
+  13-1-glossary-implementation-complete: done
+  epic-13-retrospective: optional
+
+  # Epic 14: Reading Passages Feature (swapped with Epic 13)
+  epic-14: done
+  14-1-passages-implementation-complete: done
+  epic-14-retrospective: optional
+
+  # Epic 15: Enhanced Progress Tracking & Statistics
+  epic-15: done
+  15-1-progress-dashboard-implementation-complete: done
+  epic-15-retrospective: optional

@@ -1,0 +1,47 @@
+/* Locked Lesson Card Component Styles
+   ========================================================================== */
+
+/* Base locked card styling */
+.locked-lesson-card {
+    opacity: 0.7;
+    cursor: not-allowed;
+    pointer-events: none;
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+/* Blur effect for locked content preview */
+.locked-content {
+    filter: blur(2px);
+    opacity: 0.5;
+}
+
+/* Prevent hover effects on locked cards */
+::deep .locked-lesson-card:hover {
+    background: inherit !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: rgba(236, 201, 75, 0.2) !important;
+}
+
+/* Ensure MudCard styles don't override locked state */
+::deep .mud-card.locked-lesson-card {
+    transition: none;
+}
+
+/* Locked card header styling */
+::deep .locked-lesson-card .mud-card-header {
+    padding: var(--spacing-4);
+}
+
+/* Locked card actions styling */
+::deep .locked-lesson-card .mud-card-actions {
+    padding: var(--spacing-4);
+    padding-top: 0;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .locked-lesson-card {
+        transition: none;
+    }
+}

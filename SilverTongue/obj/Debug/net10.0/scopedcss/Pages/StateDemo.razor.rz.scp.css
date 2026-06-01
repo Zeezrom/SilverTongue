@@ -1,0 +1,119 @@
+.state-demo-page[b-gz44j9yal8] {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.state-demo-page h1[b-gz44j9yal8] {
+    color: #333;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.demo-description[b-gz44j9yal8] {
+    background-color: #e7f3ff;
+    border-left: 4px solid #007bff;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 4px;
+}
+
+.demo-description p[b-gz44j9yal8] {
+    margin: 0.75rem 0;
+    color: #333;
+    line-height: 1.6;
+}
+
+.demo-description code[b-gz44j9yal8] {
+    background-color: #f8f9fa;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #d63384;
+}
+
+.demo-grid[b-gz44j9yal8] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .demo-grid[b-gz44j9yal8] {
+        grid-template-columns: 1fr;
+    }
+}
+
+.demo-column h2[b-gz44j9yal8] {
+    color: #007bff;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.column-description[b-gz44j9yal8] {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.column-description code[b-gz44j9yal8] {
+    background-color: #f8f9fa;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #d63384;
+    font-size: 0.85rem;
+}
+
+.implementation-notes[b-gz44j9yal8] {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.implementation-notes h3[b-gz44j9yal8] {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.implementation-notes ul[b-gz44j9yal8] {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.implementation-notes li[b-gz44j9yal8] {
+    margin: 0.5rem 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+.implementation-notes strong[b-gz44j9yal8] {
+    color: #333;
+}
+
+.implementation-notes code[b-gz44j9yal8] {
+    background-color: #fff;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #d63384;
+    font-size: 0.9rem;
+}
+
+.note[b-gz44j9yal8] {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    border-radius: 4px;
+}
+
+.note strong[b-gz44j9yal8] {
+    color: #856404;
+}

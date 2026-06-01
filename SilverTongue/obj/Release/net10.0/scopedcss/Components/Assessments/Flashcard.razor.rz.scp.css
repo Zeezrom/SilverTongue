@@ -1,0 +1,113 @@
+/* Flashcard Component Styles
+   ===========================
+   3D flip animation for vocabulary flashcards
+*/
+
+/* Container for 3D perspective */
+.flashcard-container[b-uovjy5j8mp] {
+    perspective: 1000px;
+    cursor: pointer;
+    border-radius: 12px;
+}
+
+/* Touch feedback for flashcard tap */
+.flashcard-container:active[b-uovjy5j8mp] {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+/* Card wrapper with 3D transform */
+.flashcard[b-uovjy5j8mp] {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+    transition: transform 300ms ease-in-out;
+    transform-style: preserve-3d;
+}
+
+/* Flipped state - rotate 180 degrees */
+.flashcard.flipped[b-uovjy5j8mp] {
+    transform: rotateY(180deg);
+}
+
+/* Front and back of card */
+.flashcard-front[b-uovjy5j8mp],
+.flashcard-back[b-uovjy5j8mp] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* Back of card starts rotated 180 degrees */
+.flashcard-back[b-uovjy5j8mp] {
+    transform: rotateY(180deg);
+}
+
+/* Premortal text styling (front of card) */
+.premortal-text[b-uovjy5j8mp] {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 2rem;
+    color: var(--gold-500);
+    font-style: italic;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    text-align: center;
+}
+
+/* English translation styling (back of card) */
+.translation-text[b-uovjy5j8mp] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 1.5rem;
+    color: var(--text-on-dark);
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Accessibility: Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .flashcard[b-uovjy5j8mp] {
+        transition: none;  /* Instant flip for accessibility */
+    }
+}
+
+/* Responsive: Tablet - Wider cards with margins */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .flashcard-container[b-uovjy5j8mp] {
+        max-width: 85%;
+        margin: 0 auto;
+    }
+}
+
+/* Responsive: Desktop - Comfortable width, not stretched */
+@media (min-width: 1024px) {
+    .flashcard-container[b-uovjy5j8mp] {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+/* Responsive: Mobile adjustments */
+@media (max-width: 767px) {
+    .premortal-text[b-uovjy5j8mp] {
+        font-size: 1.5rem;
+    }
+
+    .translation-text[b-uovjy5j8mp] {
+        font-size: 1.25rem;
+    }
+
+    .flashcard-container[b-uovjy5j8mp] {
+        min-height: 250px;
+    }
+
+    .flashcard[b-uovjy5j8mp] {
+        min-height: 200px;
+    }
+}

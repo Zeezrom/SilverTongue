@@ -1,0 +1,123 @@
+/* Curriculum Overview Component - Mystical Dark Theme
+   ========================================================================== */
+
+/* Hover effect for unlocked lesson cards */
+::deep .mud-card:not(.locked-card):hover {
+    background: rgba(45, 33, 64, 0.95) !important;
+    border-color: rgba(236, 201, 75, 0.4) !important;
+    box-shadow: var(--shadow-glow-purple);
+    transform: translateY(-2px);
+    transition: all var(--transition-normal) var(--ease-smooth);
+    cursor: pointer;
+}
+
+/* Current lesson card highlight */
+.current-lesson-card {
+    border: 2px solid var(--gold-500) !important;
+    box-shadow: var(--shadow-glow-gold);
+}
+
+/* Locked lesson card appearance */
+.locked-card {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Card header styling */
+::deep .mud-card-header {
+    padding: var(--spacing-4);
+}
+
+/* Card actions styling */
+::deep .mud-card-actions {
+    padding: var(--spacing-4);
+    padding-top: 0;
+}
+
+/* Ensure icons have proper alignment */
+::deep .mud-icon-root {
+    vertical-align: middle;
+}
+
+/* Button styling within cards */
+::deep .mud-button {
+    transition: all var(--transition-fast) var(--ease-smooth);
+}
+
+::deep .mud-button:hover {
+    box-shadow: var(--shadow-glow-gold);
+    transform: scale(1.05);
+}
+
+/* Sticky progress visualization */
+.progress-sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background: linear-gradient(135deg, #2d2140 0%, #1a1528 100%);
+    padding-bottom: var(--spacing-4);
+}
+
+/* Scrollable lesson container */
+.lessons-scrollable-container {
+    max-height: calc(100vh - 300px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    margin-top: var(--spacing-4);
+    scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
+
+    /* Custom dark theme scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-500) rgba(45, 33, 64, 0.3);
+}
+
+/* Ensure cards don't overflow */
+::deep .lessons-scrollable-container .mud-card {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Ensure card content doesn't overflow */
+::deep .mud-card-header,
+::deep .mud-card-content,
+::deep .mud-card-actions {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Ensure text wraps and doesn't overflow */
+::deep .mud-card-header .mud-typography {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+/* Webkit scrollbar styling (Chrome/Edge) */
+.lessons-scrollable-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lessons-scrollable-container::-webkit-scrollbar-track {
+    background: rgba(45, 33, 64, 0.3);
+    border-radius: var(--radius-sm);
+}
+
+.lessons-scrollable-container::-webkit-scrollbar-thumb {
+    background: var(--gold-500);
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast) var(--ease-smooth);
+}
+
+.lessons-scrollable-container::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-600);
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+    .lessons-scrollable-container {
+        max-height: calc(100vh - 250px);
+    }
+}

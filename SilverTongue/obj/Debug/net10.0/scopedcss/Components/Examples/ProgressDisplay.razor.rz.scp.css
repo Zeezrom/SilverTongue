@@ -1,0 +1,52 @@
+.progress-display[b-aohsvkdmz8] {
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    margin: 1rem 0;
+}
+
+.progress-display h3[b-aohsvkdmz8] {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 0.5rem;
+}
+
+.progress-details p[b-aohsvkdmz8] {
+    margin: 0.5rem 0;
+    color: #555;
+}
+
+.progress-details strong[b-aohsvkdmz8] {
+    color: #333;
+}
+
+.completed-lessons[b-aohsvkdmz8] {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+}
+
+.completed-lessons h4[b-aohsvkdmz8] {
+    color: #007bff;
+    font-size: 1rem;
+    margin: 0 0 0.5rem 0;
+}
+
+.completed-lessons ul[b-aohsvkdmz8] {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.completed-lessons li[b-aohsvkdmz8] {
+    background-color: #007bff;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}

@@ -1,0 +1,384 @@
+@*
+    Quiz Component
+    ==============
+    Displays sequential quiz questions using ExerciseBase components.
+    Tracks user answers, calculates scores, and fires completion events.
+
+    Features:
+    - Sequential question display (one at a time)
+    - Progress tracking ("Question X of Y")
+    - Integration with ExerciseBase for question rendering
+    - Score calculation and pass/fail evaluation
+    - Dark theme styling consistent with design system
+
+    Usage:
+    - Per-lesson quizzes for mastery demonstration
+    - Unlocks next lesson on passing (70%+)
+    - Retry mechanism for failed attempts (Story 5.4)
+*@
+
+@using SilverTongue.Models
+@using SilverTongue.Components.Exercises
+@using SilverTongue.Components.Animations
+@using SilverTongue.Services
+@inject ProgressService ProgressService
+@inject NavigationManager Navigation
+
+<MudPaper Elevation="2" Class="pa-4"
+          Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+
+    @if (!_quizStarted && !_quizCompleted)
+    {
+        <!-- Start Quiz Button -->
+        <div class="d-flex justify-center">
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       Size="Size.Large"
+                       StartIcon="@Icons.Material.Filled.Quiz"
+                       OnClick="@StartQuiz">
+                Start Quiz
+            </MudButton>
+        </div>
+    }
+
+    @if (_quizStarted && !_quizCompleted && _currentQuestionIndex < Questions.Count)
+    {
+        <!-- Progress Indicator -->
+        <MudText Typo="Typo.h6" Class="mb-3" Style="color: var(--gold-500);">
+            Question @(_currentQuestionIndex + 1) of @Questions.Count
+        </MudText>
+
+        <!-- Current Question (using ExerciseBase) -->
+        <ExerciseBase Exercise="@Questions[_currentQuestionIndex]"
+                      OnExerciseSubmitted="@HandleQuestionSubmission"
+                      OnHintRequested="@((int _) => Task.CompletedTask)"
+                      OnExerciseSkipped="@(() => Task.CompletedTask)" />
+
+        <!-- Next Question Button (shown after answer submission) -->
+        @if (_questionResults.Count > _currentQuestionIndex)
+        {
+            <div class="d-flex justify-center mt-3">
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.NavigateNext"
+                           OnClick="@NextQuestion">
+                    @(_currentQuestionIndex == Questions.Count - 1 ? "Finish Quiz" : "Next Question")
+                </MudButton>
+            </div>
+        }
+    }
+
+    @if (_quizCompleted)
+    {
+        <!-- Quiz Results Display with Pass/Fail Messaging -->
+        @if (_finalScore >= 70)
+        {
+            <MudAlert Severity="Severity.Success" Class="mt-4" Icon="@Icons.Material.Filled.CheckCircle">
+                <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+                    Quiz Passed! Next lesson unlocked.
+                </MudText>
+                <MudText Typo="Typo.body1" Class="mt-2">
+                    You scored @_finalScore%
+                </MudText>
+                <MudText Typo="Typo.body2" Class="mt-2">
+                    Great work! You've demonstrated mastery of this lesson.
+                </MudText>
+            </MudAlert>
+        }
+        else
+        {
+            <MudAlert Severity="Severity.Error" Class="mt-4" Icon="@Icons.Material.Filled.Cancel">
+                <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+                    Quiz not passed. Review the lesson and try again.
+                </MudText>
+                <MudText Typo="Typo.body1" Class="mt-2">
+                    You scored @_finalScore%
+                </MudText>
+                <MudText Typo="Typo.body2" Class="mt-2">
+                    You need 70% or higher to pass. Take some time to review the lesson content.
+                </MudText>
+            </MudAlert>
+
+            <!-- Retry Quiz Button -->
+            <div class="d-flex justify-center mt-3">
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Warning"
+                           Size="Size.Large"
+                           StartIcon="@Icons.Material.Filled.Refresh"
+                           OnClick="@RetryQuiz">
+                    Retry Quiz
+                </MudButton>
+            </div>
+        }
+    }
+
+</MudPaper>
+
+<!-- Unlock Animation -->
+<UnlockAnimation Show="@_showUnlockAnimation"
+                 OnAnimationComplete="@HandleAnimationComplete"
+                 Duration="3000"
+                 UnlockedLessonTitle="@_unlockedLessonTitle" />
+
+@code {
+    // ============================================================
+    // COMPONENT PARAMETERS
+    // ============================================================
+
+    /// <summary>
+    /// List of questions to display in the quiz.
+    /// Each question is rendered using ExerciseBase component.
+    /// </summary>
+    [Parameter]
+    public List<Exercise> Questions { get; set; } = new();
+
+    /// <summary>
+    /// The lesson ID this quiz belongs to.
+    /// Used for progress tracking and unlocking logic.
+    /// </summary>
+    [Parameter]
+    public int LessonId { get; set; }
+
+    /// <summary>
+    /// Event callback fired when quiz is completed.
+    /// Passes QuizResult with score, pass/fail status, and completion date.
+    /// </summary>
+    [Parameter]
+    public EventCallback<QuizResult> OnQuizCompleted { get; set; }
+
+    /// <summary>
+    /// Optional title of the lesson for display in unlock animation.
+    /// Used to personalize the celebration message when quiz is passed.
+    /// </summary>
+    [Parameter]
+    public string LessonTitle { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Cascading progress data from parent component.
+    /// Used by ProgressService to store quiz results and unlock lessons.
+    /// </summary>
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    /// <summary>
+    /// Cascading callback to notify parent when progress changes.
+    /// Ensures App.razor updates its in-memory state after quiz completion.
+    /// </summary>
+    [CascadingParameter]
+    public EventCallback<ProgressData> OnProgressChanged { get; set; }
+
+    // ============================================================
+    // COMPONENT STATE
+    // ============================================================
+
+    /// <summary>
+    /// Current question index (0-based).
+    /// Incremented after each "Next Question" click.
+    /// </summary>
+    private int _currentQuestionIndex = 0;
+
+    /// <summary>
+    /// Indicates whether the quiz has started.
+    /// Controls visibility of Start Quiz button vs questions.
+    /// </summary>
+    private bool _quizStarted = false;
+
+    /// <summary>
+    /// Indicates whether the quiz has been completed.
+    /// Set to true after last question is answered.
+    /// </summary>
+    private bool _quizCompleted = false;
+
+    /// <summary>
+    /// List of boolean results for each question (true = correct, false = incorrect).
+    /// Used to calculate final score.
+    /// </summary>
+    private List<bool> _questionResults = new();
+
+    /// <summary>
+    /// List of exercise submissions for analytics and review.
+    /// Tracks full submission details including hints used and retry counts.
+    /// </summary>
+    private List<ExerciseSubmission> _submissions = new();
+
+    /// <summary>
+    /// Final score as a percentage (0-100).
+    /// Calculated in CompleteQuiz() method.
+    /// </summary>
+    private int _finalScore = 0;
+
+    /// <summary>
+    /// Controls visibility of unlock animation.
+    /// Set to true when quiz is passed to trigger celebration animation.
+    /// </summary>
+    private bool _showUnlockAnimation = false;
+
+    /// <summary>
+    /// Title of the unlocked lesson displayed in animation.
+    /// Set from LessonTitle parameter when quiz is passed.
+    /// </summary>
+    private string _unlockedLessonTitle = string.Empty;
+
+    // ============================================================
+    // QUIZ LIFECYCLE METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Starts the quiz when user clicks "Start Quiz" button.
+    /// Initializes state and displays first question.
+    /// </summary>
+    private void StartQuiz()
+    {
+        _quizStarted = true;
+        _currentQuestionIndex = 0;
+        _questionResults = new();
+        _submissions = new();
+        StateHasChanged();
+    }
+
+    /// <summary>
+    /// Handles submission of current question.
+    /// Records result and enables "Next Question" button.
+    /// ONLY records the FIRST submission - retries within a question do not change the score.
+    /// </summary>
+    /// <param name="submission">Exercise submission from ExerciseBase component</param>
+    private Task HandleQuestionSubmission(ExerciseSubmission submission)
+    {
+        // Only record the FIRST submission for this question
+        if (_questionResults.Count == _currentQuestionIndex)
+        {
+            // Debug logging
+            Console.WriteLine($"Question {_currentQuestionIndex + 1} FIRST submission: IsCorrect={submission.IsCorrect}, UserAnswer={submission.UserAnswer}");
+
+            // Record result for score calculation (first attempt only)
+            _questionResults.Add(submission.IsCorrect);
+
+            // Store full submission for analytics
+            _submissions.Add(submission);
+
+            // Trigger UI update to show "Next Question" button
+            StateHasChanged();
+        }
+        else
+        {
+            // Retry attempt - don't record, just log
+            Console.WriteLine($"Question {_currentQuestionIndex + 1} retry ignored: IsCorrect={submission.IsCorrect}, UserAnswer={submission.UserAnswer}");
+        }
+
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Advances to next question or completes quiz if on last question.
+    /// </summary>
+    private void NextQuestion()
+    {
+        _currentQuestionIndex++;
+
+        // Check if quiz is complete
+        if (_currentQuestionIndex >= Questions.Count)
+        {
+            _quizCompleted = true;
+            CompleteQuiz();
+        }
+
+        StateHasChanged();
+    }
+
+    /// <summary>
+    /// Completes the quiz, calculates score, and fires OnQuizCompleted event.
+    /// Stores result in ProgressData and persists to LocalStorage.
+    /// Triggers unlock animation and navigation if quiz is passed.
+    /// Pass threshold is 70%.
+    /// Tracks attempt counter across retries.
+    /// </summary>
+    private async void CompleteQuiz()
+    {
+        // Calculate score
+        int correctCount = _questionResults.Count(r => r == true);
+        int totalQuestions = Questions.Count;
+        _finalScore = (int)Math.Round((double)correctCount / totalQuestions * 100);
+
+        // Debug logging
+        Console.WriteLine($"=== Quiz {LessonId} Complete ===");
+        Console.WriteLine($"Total Questions: {totalQuestions}");
+        Console.WriteLine($"Correct Count: {correctCount}");
+        Console.WriteLine($"Question Results: {string.Join(", ", _questionResults)}");
+        Console.WriteLine($"Final Score: {_finalScore}%");
+        Console.WriteLine("========================");
+
+        // Check for previous attempts and increment counter
+        int attempts = 1;
+        if (Progress.QuizResults.ContainsKey(LessonId))
+        {
+            attempts = Progress.QuizResults[LessonId].Attempts + 1;
+        }
+
+        // Create quiz result with updated attempt count
+        var result = new QuizResult
+        {
+            Score = _finalScore,
+            Passed = _finalScore >= 70,
+            Attempts = attempts,
+            CompletedDate = DateTime.Now
+        };
+
+        // Store result and unlock lesson if passed
+        ProgressService.RecordQuizResult(LessonId, result, Progress);
+
+        // Notify parent component to update state (triggers cascade and auto-save)
+        if (OnProgressChanged.HasDelegate)
+        {
+            await OnProgressChanged.InvokeAsync(Progress);
+        }
+        else
+        {
+            // Fallback: Save directly if no callback (e.g., in test pages)
+            await ProgressService.SaveProgressAsync(Progress);
+        }
+
+        // Trigger unlock animation if passed
+        if (result.Passed)
+        {
+            _unlockedLessonTitle = LessonTitle;
+            _showUnlockAnimation = true;
+            StateHasChanged();
+        }
+
+        // Fire completion event
+        await OnQuizCompleted.InvokeAsync(result);
+
+        // Trigger UI update (if not already triggered for animation)
+        if (!result.Passed)
+        {
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>
+    /// Called when UnlockAnimation completes.
+    /// Redirects user to curriculum overview to see unlocked lesson.
+    /// </summary>
+    private void HandleAnimationComplete()
+    {
+        Navigation.NavigateTo("/lessons");
+    }
+
+    /// <summary>
+    /// Resets quiz state to allow user to retry from the beginning.
+    /// Called when user clicks "Retry Quiz" button after failing.
+    /// </summary>
+    private void RetryQuiz()
+    {
+        // Reset all state variables to initial values
+        _quizStarted = false;
+        _quizCompleted = false;
+        _currentQuestionIndex = 0;
+        _questionResults = new();
+        _submissions = new();
+        _finalScore = 0;
+
+        // Trigger UI update to show "Start Quiz" button again
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilverTongue - Design Direction Mockups</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #1a202c;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 48px 32px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            color: #9F7AEA;
+            margin-bottom: 16px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #a0aec0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 48px;
+            margin-bottom: 64px;
+        }
+
+        .direction-card {
+            background: #2d3748;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .direction-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(159, 122, 234, 0.3);
+        }
+
+        .direction-header {
+            padding: 24px;
+            background: linear-gradient(135deg, #553C9A 0%, #6B46C1 100%);
+        }
+
+        .direction-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .direction-header p {
+            color: #e9d8fd;
+            font-size: 14px;
+        }
+
+        .direction-mockup {
+            padding: 32px;
+            background: #F7FAFC;
+            min-height: 600px;
+        }
+
+        /* Direction 1: Mystical & Immersive */
+        .direction-1 .mockup-content {
+            background: linear-gradient(180deg, #2d2140 0%, #1a1528 100%);
+            padding: 32px;
+            border-radius: 12px;
+            border: 2px solid #6B46C1;
+            position: relative;
+        }
+
+        .direction-1 .mockup-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: radial-gradient(circle at 50% 0%, rgba(159, 122, 234, 0.2) 0%, transparent 70%);
+        }
+
+        .direction-1 .lesson-card {
+            background: rgba(107, 70, 193, 0.15);
+            border: 1px solid #9F7AEA;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(159, 122, 234, 0.3);
+        }
+
+        .direction-1 h3 {
+            font-family: 'Cinzel', serif;
+            color: #D4AF37;
+            font-size: 24px;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .direction-1 .premortal-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 20px;
+            color: #E9D8FD;
+            line-height: 1.8;
+            text-align: center;
+            padding: 24px;
+            background: rgba(85, 60, 154, 0.3);
+            border-radius: 8px;
+            border-left: 4px solid #D4AF37;
+        }
+
+        .direction-1 .btn-primary {
+            background: linear-gradient(135deg, #D4AF37 0%, #F6E05E 100%);
+            color: #1a1528;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .direction-1 .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Direction 2: Modern & Clean */
+        .direction-2 .mockup-content {
+            background: #ffffff;
+            padding: 32px;
+        }
+
+        .direction-2 .lesson-card {
+            background: #ffffff;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .direction-2 .lesson-card:hover {
+            border-color: #9F7AEA;
+            box-shadow: 0 4px 12px rgba(159, 122, 234, 0.15);
+        }
+
+        .direction-2 h3 {
+            font-family: 'Cinzel', serif;
+            color: #6B46C1;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .direction-2 .premortal-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 18px;
+            color: #553C9A;
+            line-height: 1.6;
+            padding: 16px 24px;
+            background: #F7FAFC;
+            border-radius: 8px;
+            border-left: 4px solid #6B46C1;
+        }
+
+        .direction-2 .btn-primary {
+            background: #6B46C1;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .direction-2 .btn-primary:hover {
+            background: #553C9A;
+        }
+
+        .direction-2 .progress-bar {
+            height: 6px;
+            background: #E9D8FD;
+            border-radius: 3px;
+            margin-bottom: 12px;
+        }
+
+        .direction-2 .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6B46C1 0%, #9F7AEA 100%);
+            border-radius: 3px;
+            width: 60%;
+        }
+
+        /* Direction 3: Fantasy Library */
+        .direction-3 .mockup-content {
+            background: #f8f4ef;
+            padding: 32px;
+            border: 3px solid #553C9A;
+            border-radius: 4px;
+            box-shadow: inset 0 0 40px rgba(85, 60, 154, 0.1);
+        }
+
+        .direction-3 .lesson-card {
+            background: #ffffff;
+            border: 2px solid #D4AF37;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .direction-3 .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #D4AF37, #6B46C1, #D4AF37);
+            z-index: -1;
+            border-radius: 2px;
+        }
+
+        .direction-3 h3 {
+            font-family: 'Cinzel', serif;
+            color: #553C9A;
+            font-size: 22px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 8px;
+        }
+
+        .direction-3 .premortal-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 20px;
+            color: #2d2140;
+            line-height: 2;
+            padding: 20px;
+            background: rgba(233, 216, 253, 0.2);
+            border-radius: 4px;
+        }
+
+        .direction-3 .btn-primary {
+            background: #553C9A;
+            color: #ffffff;
+            border: 2px solid #D4AF37;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .direction-3 .btn-primary:hover {
+            background: #D4AF37;
+            color: #553C9A;
+        }
+
+        /* Direction 4: Card-Based Grid */
+        .direction-4 .mockup-content {
+            background: #F7FAFC;
+            padding: 24px;
+        }
+
+        .direction-4 .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .direction-4 .lesson-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .direction-4 .lesson-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px rgba(107, 70, 193, 0.2);
+            border-color: #9F7AEA;
+        }
+
+        .direction-4 .lesson-card.locked {
+            opacity: 0.6;
+            background: #EDF2F7;
+        }
+
+        .direction-4 h3 {
+            font-family: 'Cinzel', serif;
+            color: #6B46C1;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .direction-4 .premortal-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 16px;
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .direction-4 .lock-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #E2E8F0;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            color: #718096;
+            margin-right: 8px;
+        }
+
+        /* Direction 5: Sidebar Navigation */
+        .direction-5 .mockup-content {
+            display: flex;
+            background: #ffffff;
+            min-height: 500px;
+        }
+
+        .direction-5 .sidebar {
+            width: 200px;
+            background: #553C9A;
+            padding: 24px 16px;
+            border-right: 3px solid #D4AF37;
+        }
+
+        .direction-5 .sidebar-item {
+            color: #E9D8FD;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .direction-5 .sidebar-item:hover {
+            background: rgba(159, 122, 234, 0.2);
+        }
+
+        .direction-5 .sidebar-item.active {
+            background: #9F7AEA;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .direction-5 .main-content {
+            flex: 1;
+            padding: 32px;
+        }
+
+        .direction-5 h3 {
+            font-family: 'Cinzel', serif;
+            color: #553C9A;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .direction-5 .premortal-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 20px;
+            color: #6B46C1;
+            line-height: 1.8;
+            padding: 24px;
+            background: #F7FAFC;
+            border-radius: 8px;
+            border: 1px solid #E9D8FD;
+        }
+
+        /* Direction 6: Minimalist Focus */
+        .direction-6 .mockup-content {
+            background: #ffffff;
+            padding: 48px 32px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .direction-6 h3 {
+            font-family: 'Cinzel', serif;
+            color: #1A202C;
+            font-size: 32px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .direction-6 .premortal-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 24px;
+            color: #553C9A;
+            line-height: 2;
+            text-align: center;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .direction-6 .btn-primary {
+            background: #6B46C1;
+            color: #ffffff;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .direction-6 .btn-primary:hover {
+            background: #553C9A;
+            transform: scale(1.05);
+        }
+
+        .direction-6 .exercise-options {
+            margin: 32px 0;
+        }
+
+        .direction-6 .option {
+            padding: 16px 24px;
+            margin-bottom: 12px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #1A202C;
+        }
+
+        .direction-6 .option:hover {
+            border-color: #9F7AEA;
+            background: #F7FAFC;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .tag-fantasy {
+            background: #E9D8FD;
+            color: #553C9A;
+        }
+
+        .tag-modern {
+            background: #E2E8F0;
+            color: #4A5568;
+        }
+
+        .tag-balanced {
+            background: #FED7D7;
+            color: #C53030;
+        }
+
+        .comparison-note {
+            background: #2d3748;
+            padding: 24px;
+            border-radius: 12px;
+            margin-top: 48px;
+            border-left: 4px solid #9F7AEA;
+        }
+
+        .comparison-note h3 {
+            font-family: 'Cinzel', serif;
+            color: #9F7AEA;
+            margin-bottom: 16px;
+        }
+
+        .comparison-note ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .comparison-note li {
+            padding: 8px 0;
+            color: #a0aec0;
+        }
+
+        .comparison-note li::before {
+            content: '→ ';
+            color: #D4AF37;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SilverTongue Design Directions</h1>
+            <p>Explore 6 different visual approaches for the language learning experience. Each mockup demonstrates different layout strategies, visual weights, and interaction patterns while maintaining the elemental color system and typography foundation.</p>
+        </div>
+
+        <div class="directions-grid">
+            <!-- Direction 1: Mystical & Immersive -->
+            <div class="direction-card direction-1">
+                <div class="direction-header">
+                    <h2>Direction 1: Mystical & Immersive</h2>
+                    <p>Dark backgrounds, glowing accents, dramatic shadows</p>
+                    <span class="tag tag-fantasy">High Fantasy</span>
+                </div>
+                <div class="direction-mockup">
+                    <div class="mockup-content">
+                        <div class="lesson-card">
+                            <h3>Lesson 3: Emotions & Spirit</h3>
+                            <div class="premortal-text">
+                                "Kiki na'a le'et, raast na'a ti'it"
+                            </div>
+                            <p style="color: #E9D8FD; margin: 16px 0; font-size: 14px;">
+                                Complete this lesson to unlock: Ahri's Song - Chapter 12
+                            </p>
+                            <button class="btn-primary">Begin Lesson</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direction 2: Modern & Clean -->
+            <div class="direction-card direction-2">
+                <div class="direction-header">
+                    <h2>Direction 2: Modern & Clean</h2>
+                    <p>Light backgrounds, subtle borders, clear hierarchy</p>
+                    <span class="tag tag-modern">Modern Clean</span>
+                </div>
+                <div class="direction-mockup">
+                    <div class="mockup-content">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="lesson-card">
+                            <h3>Lesson 3: Emotions & Spirit</h3>
+                            <p style="color: #718096; margin-bottom: 16px; font-size: 14px;">
+                                Learn the emotional vocabulary of Premortal
+                            </p>
+                            <div class="premortal-text">
+                                "Kiki na'a le'et, raast na'a ti'it"
+                            </div>
+                            <button class="btn-primary">Start Learning</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direction 3: Fantasy Library -->
+            <div class="direction-card direction-3">
+                <div class="direction-header">
+                    <h2>Direction 3: Fantasy Library</h2>
+                    <p>Parchment texture, gold borders, ancient tome aesthetic</p>
+                    <span class="tag tag-fantasy">Ancient Tome</span>
+                </div>
+                <div class="direction-mockup">
+                    <div class="mockup-content">
+                        <div class="lesson-card">
+                            <h3>Lesson III: Emotions & Spirit</h3>
+                            <div class="premortal-text">
+                                "Kiki na'a le'et, raast na'a ti'it"
+                            </div>
+                            <p style="color: #553C9A; margin: 16px 0; font-size: 14px; font-style: italic;">
+                                "Love embraces light, good embraces dark"
+                            </p>
+                            <button class="btn-primary">Begin Study</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direction 4: Card-Based Grid -->
+            <div class="direction-card direction-4">
+                <div class="direction-header">
+                    <h2>Direction 4: Card-Based Grid</h2>
+                    <p>Scannable grid layout, hover interactions, visual progression</p>
+                    <span class="tag tag-balanced">Balanced</span>
+                </div>
+                <div class="direction-mockup">
+                    <div class="mockup-content">
+                        <div class="cards-grid">
+                            <div class="lesson-card">
+                                <h3>Lesson 2: Complete ✓</h3>
+                                <div class="premortal-text">
+                                    "Le'et ti'it na'a..."
+                                </div>
+                            </div>
+                            <div class="lesson-card">
+                                <h3>Lesson 3: Active</h3>
+                                <div class="premortal-text" style="color: #6B46C1;">
+                                    "Kiki na'a le'et..."
+                                </div>
+                            </div>
+                            <div class="lesson-card locked">
+                                <h3><span class="lock-icon">🔒</span>Lesson 4</h3>
+                                <div class="premortal-text">
+                                    "??? ??? ???"
+                                </div>
+                            </div>
+                            <div class="lesson-card locked">
+                                <h3><span class="lock-icon">🔒</span>Lesson 5</h3>
+                                <div class="premortal-text">
+                                    "??? ??? ???"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direction 5: Sidebar Navigation -->
+            <div class="direction-card direction-5">
+                <div class="direction-header">
+                    <h2>Direction 5: Sidebar Navigation</h2>
+                    <p>Persistent navigation, two-column layout, organized sections</p>
+                    <span class="tag tag-modern">Desktop Optimized</span>
+                </div>
+                <div class="direction-mockup">
+                    <div class="mockup-content">
+                        <div class="sidebar">
+                            <div class="sidebar-item">📚 Lessons</div>
+                            <div class="sidebar-item active">📜 Passages</div>
+                            <div class="sidebar-item">📖 Glossary</div>
+                            <div class="sidebar-item">✨ Progress</div>
+                        </div>
+                        <div class="main-content">
+                            <h3>Ahri's Song</h3>
+                            <p style="color: #718096; margin-bottom: 16px; font-size: 14px;">
+                                Chapter 12 • Recently Unlocked
+                            </p>
+                            <div class="premortal-text">
+                                "Kiki na'a le'et, raast na'a ti'it, su'um na'a ka'al..."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direction 6: Minimalist Focus -->
+            <div class="direction-card direction-6">
+                <div class="direction-header">
+                    <h2>Direction 6: Minimalist Focus</h2>
+                    <p>Maximum whitespace, single-column, distraction-free learning</p>
+                    <span class="tag tag-modern">Zen Focus</span>
+                </div>
+                <div class="direction-mockup">
+                    <div class="mockup-content">
+                        <h3>What does "kiki" mean?</h3>
+                        <div class="premortal-text">
+                            "Kiki na'a le'et"
+                        </div>
+                        <div class="exercise-options">
+                            <div class="option">Love</div>
+                            <div class="option">Light</div>
+                            <div class="option">Good</div>
+                            <div class="option">Dark</div>
+                        </div>
+                        <button class="btn-primary">Submit Answer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-note">
+            <h3>Evaluation Framework</h3>
+            <p style="color: #a0aec0; margin-bottom: 16px;">As you explore these directions, consider:</p>
+            <ul>
+                <li><strong>Layout Intuitiveness:</strong> Which information hierarchy matches your priorities?</li>
+                <li><strong>Interaction Style:</strong> Which interaction style fits the core "learn to unlock" experience?</li>
+                <li><strong>Visual Weight:</strong> Which visual density feels right for The Vault of Kings brand?</li>
+                <li><strong>Navigation Approach:</strong> Which navigation pattern matches user expectations?</li>
+                <li><strong>Fantasy vs. Modern:</strong> Where should SilverTongue fall on the spectrum?</li>
+                <li><strong>Emotional Impact:</strong> Which direction best supports wonder, mystery, and excitement?</li>
+            </ul>
+        </div>
+
+        <div class="comparison-note" style="margin-top: 24px; border-left-color: #D4AF37;">
+            <h3>Design Direction Spectrum</h3>
+            <p style="color: #a0aec0; margin-bottom: 16px;">The 6 directions span from fantasy-heavy to modern-clean:</p>
+            <ul>
+                <li><strong>Direction 1 (Mystical):</strong> Highest fantasy immersion, dark mode, glowing effects</li>
+                <li><strong>Direction 3 (Library):</strong> Ancient tome aesthetic, parchment, gold borders</li>
+                <li><strong>Direction 4 (Grid):</strong> Balanced approach, card-based, modern structure with fantasy touches</li>
+                <li><strong>Direction 5 (Sidebar):</strong> Desktop-optimized, organized, functional with purple/gold accents</li>
+                <li><strong>Direction 2 (Clean):</strong> Modern interface, light backgrounds, subtle fantasy through color</li>
+                <li><strong>Direction 6 (Minimalist):</strong> Maximum focus, distraction-free, zen learning experience</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

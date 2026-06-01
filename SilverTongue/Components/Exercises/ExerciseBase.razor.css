@@ -1,0 +1,196 @@
+/* Exercise Base Component Styles
+   ========================================================================== */
+
+/* Button Group Layout */
+.button-group {
+    display: flex;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-4);
+}
+
+/* Feedback Animation */
+::deep .mud-alert {
+    animation: slideDown var(--transition-fast) var(--ease-smooth);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    ::deep .mud-alert {
+        animation: none;
+    }
+}
+
+/* Input Field Styling - Aggressive overrides for MudBlazor TextField */
+::deep .exercise-input {
+    background: rgba(45, 33, 64, 0.4) !important;
+}
+
+/* Grammar Dropdown (MudSelect) Styling */
+::deep .grammar-select {
+    background: rgba(45, 33, 64, 0.4) !important;
+}
+
+::deep .grammar-select .mud-input-root input,
+::deep .grammar-select .mud-input-root .mud-input {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+::deep .grammar-select label,
+::deep .grammar-select .mud-input-label {
+    color: #ecc94b !important;
+}
+
+/* Dropdown menu items (popover) */
+::deep .mud-popover .mud-list {
+    background: rgba(45, 33, 64, 0.95) !important;
+    border: 1px solid rgba(236, 201, 75, 0.3);
+}
+
+::deep .mud-popover .mud-list-item {
+    color: #f5f5f5 !important;
+}
+
+::deep .mud-popover .mud-list-item:hover {
+    background: rgba(236, 201, 75, 0.2) !important;
+}
+
+::deep .mud-popover .mud-list-item.mud-selected {
+    background: rgba(236, 201, 75, 0.3) !important;
+    color: #ecc94b !important;
+}
+
+/* Target all possible input element paths - AGGRESSIVE */
+::deep .exercise-input input,
+::deep .exercise-input .mud-input,
+::deep .exercise-input .mud-input-root input,
+::deep .exercise-input .mud-input-slot input,
+::deep .exercise-input .mud-input-root .mud-input,
+::deep .exercise-input input[type="text"],
+::deep .exercise-input textarea,
+::deep .premortal-text input,
+::deep .premortal-text .mud-input,
+::deep .premortal-text textarea,
+::deep .mud-input-root-text input {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+/* Additional fallback for any input inside the card */
+::deep .mud-card input {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+/* Input wrapper - force label color on all descendants */
+.input-wrapper {
+    width: 100%;
+}
+
+::deep .input-wrapper label,
+::deep .input-wrapper .mud-input-label,
+::deep .input-wrapper .mud-input-label-text {
+    color: #ecc94b !important;
+}
+
+/* Additional ultra-aggressive label targeting */
+::deep .exercise-input label,
+::deep .exercise-input .mud-input-label,
+::deep .exercise-input .mud-input-label-text,
+::deep .mud-input-label,
+::deep .premortal-text label,
+::deep .premortal-text .mud-input-label,
+::deep .mud-card label,
+::deep .mud-input-control-input-container label,
+::deep .mud-input-root label,
+::deep label.mud-input-label,
+::deep .mud-input label.mud-input-label,
+::deep .mud-input-outlined label,
+::deep .grammar-select label,
+::deep .grammar-select .mud-input-label {
+    color: #ecc94b !important;
+}
+
+/* Force label color on ALL MudBlazor input components */
+::deep .mud-input-outlined .mud-input-label,
+::deep .mud-input-outlined label,
+::deep .mud-input-control label {
+    color: #ecc94b !important;
+}
+
+::deep .exercise-input fieldset,
+::deep .exercise-input .mud-input-outlined-border {
+    border-color: rgba(236, 201, 75, 0.3) !important;
+}
+
+::deep .exercise-input:hover fieldset,
+::deep .exercise-input:hover .mud-input-outlined-border {
+    border-color: rgba(236, 201, 75, 0.5) !important;
+}
+
+::deep .exercise-input.mud-input-focused fieldset,
+::deep .exercise-input.mud-input-focused .mud-input-outlined-border {
+    border-color: #ecc94b !important;
+}
+
+/* Submit Button - Visible even when disabled */
+::deep .submit-button {
+    background-color: rgba(236, 201, 75, 0.9) !important;
+    color: rgba(45, 33, 64, 1) !important;
+}
+
+/* Disabled state - still visible but slightly dimmed */
+::deep .submit-button:disabled,
+::deep .submit-button.mud-disabled {
+    background-color: rgba(236, 201, 75, 0.5) !important;
+    color: rgba(45, 33, 64, 0.7) !important;
+    opacity: 1 !important;
+}
+
+/* Enabled/hover state - brighter */
+::deep .submit-button:not(:disabled):hover {
+    background-color: rgba(236, 201, 75, 1) !important;
+    color: rgba(45, 33, 64, 1) !important;
+}
+
+/* Tablet: Wider exercises with margins */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .exercise-container,
+    ::deep .mud-card {
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Desktop: Comfortable exercise width, centered */
+@media (min-width: 1024px) {
+    .exercise-container,
+    ::deep .mud-card {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group > * {
+        width: 100%;
+    }
+}

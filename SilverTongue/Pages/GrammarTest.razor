@@ -1,0 +1,531 @@
+@page "/assessment/grammar"
+@using SilverTongue.Data
+@using SilverTongue.Models
+@using SilverTongue.Services
+
+@inject ProgressService ProgressService
+
+<PageTitle>Grammar Test - SilverTongue</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+    @if (!_testStarted)
+    {
+        <!-- START SCREEN (Task 9) -->
+        <MudPaper Elevation="3" Class="pa-6" Style="background: rgba(45, 33, 64, 0.9); border: 2px solid rgba(236, 201, 75, 0.3);">
+            <MudText Typo="Typo.h3" Align="Align.Center" Style="color: var(--gold-500);" Class="mb-4">
+                Final Grammar Test
+            </MudText>
+
+            <MudText Typo="Typo.body1" Class="mt-3 mb-3" Style="color: var(--text-on-dark);" Align="Align.Center">
+                Test your mastery of Premortal grammar rules.
+                Answer questions about sentence construction, particles, and modifiers.
+            </MudText>
+
+            @if (_totalQuestions == 0)
+            {
+                <MudAlert Severity="Severity.Error" Class="mt-3">
+                    No grammar questions found. Please contact support.
+                </MudAlert>
+            }
+            else
+            {
+                <MudText Typo="Typo.body2" Class="mt-4 mb-2" Style="color: var(--text-on-dark);">
+                    <strong>Instructions:</strong>
+                </MudText>
+                <ul style="color: var(--text-on-dark);">
+                    <li>Questions will be presented in random order</li>
+                    <li>Select the correct answer from dropdown options</li>
+                    <li>You need 80% (@PassingThreshold correct) to pass</li>
+                </ul>
+
+                <div class="d-flex justify-center mt-4">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               OnClick="@StartTest"
+                               StartIcon="@Icons.Material.Filled.PlayArrow"
+                               aria-label="Start grammar test">
+                        Start Grammar Test
+                    </MudButton>
+                </div>
+            }
+        </MudPaper>
+    }
+    else if (_testStarted && !_testCompleted)
+    {
+        <!-- TEST IN PROGRESS (Tasks 3-5) -->
+
+        <!-- Progress Indicator (Task 5) -->
+        <MudText Typo="Typo.h5" Class="mb-3" Align="Align.Center" Style="color: var(--gold-500);">
+            Question @(_currentIndex + 1) of @_totalQuestions
+        </MudText>
+
+        <MudProgressLinear Color="Color.Primary"
+                           Value="@(((double)(_currentIndex + 1) / _totalQuestions) * 100)"
+                           Class="mb-4" />
+
+        <!-- Question Display (Task 3) -->
+        <MudPaper Elevation="3" Class="pa-6" Style="background: rgba(45, 33, 64, 0.9); border: 2px solid rgba(236, 201, 75, 0.3);">
+            <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+                @CurrentQuestion.Prompt
+            </MudText>
+
+            <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+                Select the correct answer from the dropdown:
+            </MudText>
+
+            <!-- Multiple Choice Dropdown -->
+            @if (CurrentQuestion.GrammarOptions != null && CurrentQuestion.GrammarOptions.Count > 0)
+            {
+                <MudSelect @bind-Value="_selectedAnswer"
+                           T="string"
+                           Label="Choose Answer"
+                           Variant="Variant.Outlined"
+                           Disabled="@_answerSubmitted"
+                           aria-label="Select answer from options"
+                           Class="mt-3">
+                    @foreach (var option in CurrentQuestion.GrammarOptions)
+                    {
+                        <MudSelectItem Value="@option">@option</MudSelectItem>
+                    }
+                </MudSelect>
+            }
+            else
+            {
+                <MudText Color="Color.Error">Question options not available</MudText>
+            }
+
+            <!-- Submit Answer Button -->
+            @if (!_answerSubmitted)
+            {
+                <div class="d-flex justify-center mt-4">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               OnClick="@SubmitAnswer"
+                               Disabled="@string.IsNullOrEmpty(_selectedAnswer)"
+                               StartIcon="@Icons.Material.Filled.Check"
+                               aria-label="Submit answer">
+                        Submit Answer
+                    </MudButton>
+                </div>
+            }
+
+            <!-- Feedback Display (Task 4) -->
+            @if (_answerSubmitted)
+            {
+                @if (_currentAnswerCorrect)
+                {
+                    <MudAlert Severity="Severity.Success" Icon="@Icons.Material.Filled.CheckCircle" Class="mt-3">
+                        <strong>Correct!</strong>
+                        @if (!string.IsNullOrEmpty(CurrentQuestion.Explanation))
+                        {
+                            <div class="mt-2">@CurrentQuestion.Explanation</div>
+                        }
+                    </MudAlert>
+                }
+                else
+                {
+                    <MudAlert Severity="Severity.Error" Icon="@Icons.Material.Filled.Cancel" Class="mt-3">
+                        <strong>Incorrect.</strong> The correct answer is: <strong>@CurrentQuestion.CorrectAnswer</strong>
+                        @if (!string.IsNullOrEmpty(CurrentQuestion.Explanation))
+                        {
+                            <div class="mt-2">@CurrentQuestion.Explanation</div>
+                        }
+                    </MudAlert>
+                }
+
+                <!-- Next Question Button -->
+                <div class="d-flex justify-center mt-4">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               OnClick="@NextQuestion"
+                               EndIcon="@Icons.Material.Filled.NavigateNext"
+                               aria-label="@(_currentIndex == _totalQuestions - 1 ? "View results" : "Next question")">
+                        @(_currentIndex == _totalQuestions - 1 ? "View Results" : "Next Question")
+                    </MudButton>
+                </div>
+            }
+        </MudPaper>
+
+        <!-- ARIA live region for progress announcements -->
+        <div aria-live="polite" aria-atomic="true" class="sr-only">
+            <span>Question @(_currentIndex + 1) of @_totalQuestions</span>
+        </div>
+    }
+    else if (_testCompleted)
+    {
+        <!-- RESULTS SCREEN (Task 7) -->
+        <MudPaper Elevation="3" Class="pa-6"
+                  Style="@($"background: rgba(45, 33, 64, 0.9); border: {ResultsBorderStyle};")">
+            <MudText Typo="Typo.h4" Align="Align.Center" Style="color: var(--gold-500);" Class="mb-4">
+                Grammar Test Results
+            </MudText>
+
+            <MudText Typo="Typo.h5" Class="mt-3 mb-4" Style="color: var(--text-on-dark);" Align="Align.Center">
+                You scored @_correctCount out of @_totalQuestions correct (@_finalScore%)
+            </MudText>
+
+            @if (_passed)
+            {
+                <!-- PASS SCENARIO -->
+                <MudAlert Severity="Severity.Success" Icon="@Icons.Material.Filled.CheckCircle" Class="mb-4">
+                    <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+                        Congratulations! You passed the grammar test!
+                    </MudText>
+                    <MudText Typo="Typo.body1" Class="mt-2">
+                        You've demonstrated grammar mastery. Check your certification status!
+                    </MudText>
+                    <MudText Typo="Typo.body2" Class="mt-2" Style="font-style: italic;">
+                        Raast! Kira'dal ira'vel! (Well done! You honor greatness!)
+                    </MudText>
+                </MudAlert>
+
+                <div class="d-flex justify-center mt-4">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               Href="/certification"
+                               StartIcon="@Icons.Material.Filled.EmojiEvents">
+                        View Certification Status
+                    </MudButton>
+                </div>
+            }
+            else
+            {
+                <!-- FAIL SCENARIO - Educational Framing -->
+                <MudAlert Severity="Severity.Info" Icon="@Icons.Material.Filled.Info" Class="mb-4">
+                    <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+                        More Practice Needed
+                    </MudText>
+                    <MudText Typo="Typo.body1" Class="mt-2">
+                        @GetEncouragementMessage()
+                    </MudText>
+                </MudAlert>
+
+                <div class="d-flex justify-space-between mt-4 gap-3">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               OnClick="@RetryTest"
+                               StartIcon="@Icons.Material.Filled.Refresh"
+                               aria-label="Retry grammar test with new question order"
+                               FullWidth="true">
+                        Retry Test
+                    </MudButton>
+
+                    <MudButton Variant="Variant.Outlined"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               Href="/curriculum"
+                               StartIcon="@Icons.Material.Filled.School"
+                               FullWidth="true">
+                        Review Grammar Lessons
+                    </MudButton>
+                </div>
+            }
+        </MudPaper>
+    }
+</MudContainer>
+
+@code {
+    // ============================================================
+    // CASCADING PARAMETERS
+    // ============================================================
+
+    /// <summary>
+    /// Progress data from parent layout, provides access to user's learning progress.
+    /// </summary>
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    // ============================================================
+    // STATE VARIABLES
+    // ============================================================
+
+    /// <summary>
+    /// Shuffled grammar question deck for the test.
+    /// </summary>
+    private List<Exercise> _questionDeck = new();
+
+    /// <summary>
+    /// Current question position in the deck (0-indexed).
+    /// </summary>
+    private int _currentIndex = 0;
+
+    /// <summary>
+    /// Count of correct answers.
+    /// </summary>
+    private int _correctCount = 0;
+
+    /// <summary>
+    /// Flag indicating whether the test has started.
+    /// </summary>
+    private bool _testStarted = false;
+
+    /// <summary>
+    /// Flag indicating whether the test has been completed.
+    /// </summary>
+    private bool _testCompleted = false;
+
+    /// <summary>
+    /// Total number of grammar questions in the deck.
+    /// </summary>
+    private int _totalQuestions = 0;
+
+    /// <summary>
+    /// Final score as a percentage (0-100).
+    /// </summary>
+    private int _finalScore = 0;
+
+    /// <summary>
+    /// Flag indicating whether the passing threshold (80%) was met.
+    /// </summary>
+    private bool _passed = false;
+
+    /// <summary>
+    /// Currently selected answer from dropdown.
+    /// </summary>
+    private string _selectedAnswer = string.Empty;
+
+    /// <summary>
+    /// Flag indicating whether answer has been submitted for current question.
+    /// </summary>
+    private bool _answerSubmitted = false;
+
+    /// <summary>
+    /// Flag indicating whether the current answer was correct.
+    /// </summary>
+    private bool _currentAnswerCorrect = false;
+
+    // ============================================================
+    // COMPUTED PROPERTIES
+    // ============================================================
+
+    /// <summary>
+    /// Gets the current grammar question being displayed.
+    /// </summary>
+    private Exercise CurrentQuestion => _questionDeck[_currentIndex];
+
+    /// <summary>
+    /// Gets the border style for results card based on pass/fail status.
+    /// </summary>
+    private string ResultsBorderStyle => _passed ? "2px solid var(--gold-500)" : "2px solid rgba(236, 201, 75, 0.3)";
+
+    /// <summary>
+    /// Gets the passing threshold count.
+    /// </summary>
+    private int PassingThreshold => (int)Math.Ceiling(_totalQuestions * 0.80);
+
+    // ============================================================
+    // LIFECYCLE METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Initializes the component by loading all grammar questions.
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        // Load grammar exercises from ExerciseData that have multiple choice options
+        _questionDeck = ExerciseData.GetAllExercises()
+            .Where(e => e.Type == ExerciseType.Grammar
+                     && e.GrammarOptions != null
+                     && e.GrammarOptions.Count > 0)
+            .ToList();
+
+        _totalQuestions = _questionDeck.Count;
+
+        // Handle empty questions gracefully
+        if (_totalQuestions == 0)
+        {
+            Console.WriteLine("Warning: No grammar questions found in ExerciseData");
+        }
+    }
+
+    // ============================================================
+    // TEST CONTROL METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Starts the grammar test by shuffling questions and resetting state.
+    /// </summary>
+    private void StartTest()
+    {
+        // Shuffle the question deck for random order
+        ShuffleQuestions(_questionDeck);
+
+        // Reset all test state
+        _currentIndex = 0;
+        _correctCount = 0;
+        _testCompleted = false;
+        _answerSubmitted = false;
+        _selectedAnswer = string.Empty;
+        _currentAnswerCorrect = false;
+        _testStarted = true;
+
+        StateHasChanged();
+    }
+
+    /// <summary>
+    /// Shuffles the question deck using Fisher-Yates algorithm.
+    /// </summary>
+    private void ShuffleQuestions(List<Exercise> deck)
+    {
+        var rng = Random.Shared;
+        int n = deck.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = rng.Next(n + 1);
+            var temp = deck[k];
+            deck[k] = deck[n];
+            deck[n] = temp;
+        }
+    }
+
+    // ============================================================
+    // ANSWER SUBMISSION & NAVIGATION
+    // ============================================================
+
+    /// <summary>
+    /// Submits the current answer and evaluates correctness.
+    /// </summary>
+    private void SubmitAnswer()
+    {
+        if (string.IsNullOrEmpty(_selectedAnswer))
+            return;  // Require selection
+
+        // Check correctness
+        _currentAnswerCorrect = (_selectedAnswer == CurrentQuestion.CorrectAnswer);
+
+        // Increment correct count if answer is correct
+        if (_currentAnswerCorrect)
+        {
+            _correctCount++;
+        }
+
+        // Mark as submitted (shows feedback, disables dropdown, enables Next button)
+        _answerSubmitted = true;
+        StateHasChanged();
+    }
+
+    /// <summary>
+    /// Navigates to the next question or completes the test.
+    /// </summary>
+    private void NextQuestion()
+    {
+        // Reset for next question
+        _selectedAnswer = string.Empty;
+        _answerSubmitted = false;
+        _currentAnswerCorrect = false;
+
+        if (_currentIndex < _totalQuestions - 1)
+        {
+            _currentIndex++;
+            StateHasChanged();
+        }
+        else
+        {
+            // Last question reached - complete the test
+            CompleteTest();
+        }
+    }
+
+    // ============================================================
+    // TEST COMPLETION & SCORING
+    // ============================================================
+
+    /// <summary>
+    /// Completes the test by calculating the score and saving the result.
+    /// </summary>
+    private void CompleteTest()
+    {
+        _testCompleted = true;
+
+        // Calculate percentage (handle division by zero)
+        if (_totalQuestions > 0)
+        {
+            _finalScore = (int)Math.Round((double)_correctCount / _totalQuestions * 100);
+        }
+        else
+        {
+            _finalScore = 0;
+        }
+
+        // Pass threshold: 80% for grammar
+        _passed = _finalScore >= 80;
+
+        SaveTestResult();
+        StateHasChanged();
+    }
+
+    /// <summary>
+    /// Saves the test result to the Assessment model and persists to LocalStorage.
+    /// </summary>
+    private async void SaveTestResult()
+    {
+        try
+        {
+            // Store grammar test result in Assessment model
+            Progress.Assessments["grammar"] = new Assessment
+            {
+                Completed = true,
+                Score = _finalScore
+            };
+
+            Progress.LastUpdated = DateTime.UtcNow;
+            await ProgressService.SaveProgressAsync(Progress);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Failed to save grammar test result: {ex.Message}");
+            // Test completion still succeeds
+        }
+    }
+
+    // ============================================================
+    // RETRY FUNCTIONALITY
+    // ============================================================
+
+    /// <summary>
+    /// Retries the test with a new shuffle and reset state.
+    /// </summary>
+    private void RetryTest()
+    {
+        // Reset all state variables
+        _currentIndex = 0;
+        _correctCount = 0;
+        _testCompleted = false;
+        _answerSubmitted = false;
+        _selectedAnswer = string.Empty;
+        _currentAnswerCorrect = false;
+
+        // Re-shuffle question deck for new random order
+        ShuffleQuestions(_questionDeck);
+
+        // Keep _testStarted = true
+        StateHasChanged();
+    }
+
+    // ============================================================
+    // ENCOURAGEMENT MESSAGING
+    // ============================================================
+
+    /// <summary>
+    /// Gets an encouraging message based on proximity to passing threshold.
+    /// </summary>
+    private string GetEncouragementMessage()
+    {
+        int gap = PassingThreshold - _correctCount;
+
+        if (gap <= 0)
+            return "";  // Passed
+        else if (gap <= 2)
+            return $"So close! You need {PassingThreshold} correct - just {gap} more question{(gap > 1 ? "s" : "")}.";
+        else if (gap <= 5)
+            return $"Good effort! You need {gap} more correct answers to pass.";
+        else
+            return "Keep learning! Review the grammar lessons and try again.";
+    }
+}

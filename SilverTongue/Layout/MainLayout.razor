@@ -1,0 +1,173 @@
+@inherits LayoutComponentBase
+@using SilverTongue.Models
+
+<!-- Skip-to-content link for keyboard navigation -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<MudLayout>
+    <MudAppBar Elevation="1" Color="Color.Primary">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu"
+                       Color="Color.Inherit"
+                       Edge="Edge.Start"
+                       OnClick="@ToggleDrawer"
+                       aria-label="Toggle navigation menu" />
+        <MudLink Href="/" Underline="Underline.None" Class="app-title-link">
+            <MudText Typo="Typo.h5" Class="ml-3 app-title" Style="color: white;">SilverTongue</MudText>
+        </MudLink>
+        <MudSpacer />
+        <MudText Typo="Typo.body2">@ProgressText</MudText>
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="@_drawerOpen"
+               Elevation="2"
+               Variant="@DrawerVariant"
+               aria-label="Main navigation"
+               Style="background-color: rgba(45, 33, 64, 0.95) !important; border-right: 2px solid var(--gold-500);">
+        <MudDrawerHeader Style="background-color: transparent; border-bottom: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h6" Style="color: var(--gold-400);">Navigation</MudText>
+        </MudDrawerHeader>
+        <MudNavMenu>
+            <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home" Style="color: var(--text-on-dark);" IconColor="Color.Warning">
+                Home
+            </MudNavLink>
+            <MudNavLink Href="/lessons" Icon="@Icons.Material.Filled.School" Style="color: var(--text-on-dark);" IconColor="Color.Warning">
+                Lessons
+            </MudNavLink>
+            <MudNavLink Href="/passages" Icon="@Icons.Material.Filled.MenuBook" Style="color: var(--text-on-dark);" IconColor="Color.Warning">
+                Passages
+            </MudNavLink>
+            <MudNavLink Href="/glossary" Icon="@Icons.Material.Filled.Translate" Style="color: var(--text-on-dark);" IconColor="Color.Warning">
+                Glossary
+            </MudNavLink>
+            <MudNavLink Href="/progress" Icon="@Icons.Material.Filled.TrendingUp" Style="color: var(--text-on-dark);" IconColor="Color.Warning">
+                Progress
+            </MudNavLink>
+            <MudDivider Class="my-2" Style="border-color: rgba(236, 201, 75, 0.3);" />
+            <MudNavLink Href="/settings" Icon="@Icons.Material.Filled.Settings" Style="color: var(--text-on-dark);" IconColor="Color.Warning">
+                Settings
+            </MudNavLink>
+        </MudNavMenu>
+    </MudDrawer>
+
+    <MudMainContent>
+        <!-- Main content landmark for screen readers and keyboard navigation -->
+        <main id="main-content" tabindex="-1" aria-label="Main content">
+            <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+                @Body
+            </MudContainer>
+        </main>
+
+        <!-- Auto-save status indicator footer with ARIA live region -->
+        <footer aria-live="polite" aria-atomic="true" aria-label="Page information">
+            <MudContainer MaxWidth="MaxWidth.Large" Class="mt-8 pb-4">
+                <MudText Typo="Typo.caption" Style="color: var(--gold-300); font-size: 0.875rem; display: flex; align-items: center; gap: 8px;">
+                    @if (GetSaveStatusIcon() == "check_circle")
+                    {
+                        <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" Style="color: var(--mud-palette-success);" aria-hidden="true" />
+                    }
+                    else if (GetSaveStatusIcon() == "warning")
+                    {
+                        <MudIcon Icon="@Icons.Material.Filled.Warning" Size="Size.Small" Style="color: var(--mud-palette-warning);" aria-hidden="true" />
+                    }
+                    else if (GetSaveStatusIcon() == "error")
+                    {
+                        <MudIcon Icon="@Icons.Material.Filled.Error" Size="Size.Small" Style="color: var(--mud-palette-error);" aria-hidden="true" />
+                    }
+                    <span>@LastSavedStatus</span>
+                </MudText>
+            </MudContainer>
+        </footer>
+    </MudMainContent>
+</MudLayout>
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+@code {
+    // Cascading parameter to receive progress data from App.razor
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    // Cascading parameter to receive last saved status from App.razor
+    [CascadingParameter]
+    public string LastSavedStatus { get; set; } = "Never saved";
+
+    // Drawer state management
+    private bool _drawerOpen = true;
+    private bool _isDesktop = true; // Default to desktop for initial render
+
+    // Responsive drawer variant (persistent on desktop, temporary on mobile/tablet)
+    private DrawerVariant DrawerVariant =>
+        _isDesktop ? DrawerVariant.Persistent : DrawerVariant.Temporary;
+
+    // Progress display text for AppBar
+    private string ProgressText =>
+        $"Lesson {Progress.CurrentLesson} | {Progress.CompletedLessons.Count} Complete";
+
+    // Toggle drawer open/closed
+    private void ToggleDrawer()
+    {
+        _drawerOpen = !_drawerOpen;
+    }
+
+    // Initialize drawer state based on screen size
+    // Note: For server-side rendering, we default to desktop
+    // Client-side can update via JavaScript interop if needed
+    protected override void OnInitialized()
+    {
+        // Desktop: drawer open by default
+        // Mobile/Tablet: drawer closed by default
+        _drawerOpen = _isDesktop;
+    }
+
+    // Determine which icon to show based on save status
+    // Color logic: Green (<60s), Yellow (60s-5min), Red (>5min or errors)
+    private string GetSaveStatusIcon()
+    {
+        if (string.IsNullOrEmpty(LastSavedStatus))
+            return "warning";
+
+        // Red error: save failures detected or never saved
+        if (LastSavedStatus.Contains("error", StringComparison.OrdinalIgnoreCase) ||
+            LastSavedStatus.Contains("failure", StringComparison.OrdinalIgnoreCase) ||
+            LastSavedStatus.Contains("failed", StringComparison.OrdinalIgnoreCase) ||
+            LastSavedStatus.Contains("Never saved", StringComparison.OrdinalIgnoreCase))
+            return "error";
+
+        // Green checkmark: recently saved (< 1 minute)
+        if (LastSavedStatus.Contains("moments ago", StringComparison.OrdinalIgnoreCase) ||
+            LastSavedStatus.Contains("second", StringComparison.OrdinalIgnoreCase))
+            return "check_circle";
+
+        // Yellow warning: 1-5 minutes ago
+        if (LastSavedStatus.Contains("minute", StringComparison.OrdinalIgnoreCase))
+        {
+            // Extract minute count to determine color
+            // Format: "Last saved: N minute(s) ago"
+            var match = System.Text.RegularExpressions.Regex.Match(LastSavedStatus, @"(\d+)\s+minute");
+            if (match.Success && int.TryParse(match.Groups[1].Value, out int minutes))
+            {
+                // Green for 1 minute, yellow for 2-4 minutes, red for 5+ minutes
+                if (minutes <= 1)
+                    return "check_circle";
+                else if (minutes < 5)
+                    return "warning";
+                else
+                    return "error";
+            }
+
+            // Default to warning if we can't parse the minutes
+            return "warning";
+        }
+
+        // Red for hours/days (too long since last save)
+        if (LastSavedStatus.Contains("hour", StringComparison.OrdinalIgnoreCase) ||
+            LastSavedStatus.Contains("day", StringComparison.OrdinalIgnoreCase))
+            return "error";
+
+        // Default: warning for any other unrecognized status
+        return "warning";
+    }
+}

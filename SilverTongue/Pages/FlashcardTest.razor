@@ -1,0 +1,78 @@
+@page "/flashcard-test"
+@using SilverTongue.Components.Assessments
+
+<PageTitle>Flashcard Test - SilverTongue</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+    <MudText Typo="Typo.h4" Class="mb-4" Align="Align.Center" Style="color: var(--gold-500);">
+        Flashcard Component Test
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-4" Align="Align.Center" Style="color: var(--text-on-dark);">
+        This page tests the Flashcard component with 10 sample Premortal vocabulary words.
+        Click the card to flip, use buttons or swipe gestures to navigate.
+    </MudText>
+
+    <Flashcard Word="@_cards[_currentCardIndex].word"
+               Translation="@_cards[_currentCardIndex].translation"
+               CardIndex="@_currentCardIndex"
+               TotalCards="@_cards.Count"
+               OnPrevious="@PreviousCard"
+               OnNext="@NextCard" />
+
+    <MudPaper Class="pa-3 mt-4" Style="background: rgba(60, 50, 80, 0.5);">
+        <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+            Test Instructions
+        </MudText>
+        <MudText Style="color: var(--text-on-dark);" Class="mt-2">
+            <strong>Flip:</strong> Click the card to reveal the English translation
+        </MudText>
+        <MudText Style="color: var(--text-on-dark);">
+            <strong>Navigate:</strong> Use Previous/Next buttons or swipe left/right on mobile
+        </MudText>
+        <MudText Style="color: var(--text-on-dark);">
+            <strong>Accessibility:</strong> Enable "prefers-reduced-motion" in browser DevTools to test instant flip
+        </MudText>
+        <MudText Style="color: var(--text-on-dark);">
+            <strong>Progress:</strong> @(_currentCardIndex + 1) of @_cards.Count cards reviewed
+        </MudText>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private int _currentCardIndex = 0;
+
+    private List<(string word, string translation)> _cards = new()
+    {
+        ("E' sil'vekara", "I remember"),
+        ("Tha' vokar", "We speak"),
+        ("Ka' kira'dal", "You honor"),
+        ("E' thun'dal", "I begin"),
+        ("Vin'sira", "The truth"),
+        ("Ira'vel", "Greatness"),
+        ("Sha'reth", "Achieved"),
+        ("Vek'tara", "Journey"),
+        ("Sil'mora", "Memory"),
+        ("Kira'shan", "Honor bound")
+    };
+
+    private Task PreviousCard()
+    {
+        if (_currentCardIndex > 0)
+        {
+            _currentCardIndex--;
+            StateHasChanged();
+        }
+        return Task.CompletedTask;
+    }
+
+    private Task NextCard()
+    {
+        if (_currentCardIndex < _cards.Count - 1)
+        {
+            _currentCardIndex++;
+            StateHasChanged();
+        }
+        return Task.CompletedTask;
+    }
+}

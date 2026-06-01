@@ -1,0 +1,261 @@
+@*
+    Flashcard Component
+    ===================
+    Displays vocabulary flashcards with flip animation for vocabulary review and testing.
+
+    Features:
+    - Front/back card display (Premortal word / English translation)
+    - 3D flip animation on click/tap (300ms transition)
+    - Touch gesture support (swipe left/right for navigation)
+    - Previous/Next navigation buttons
+    - Progress indicator ("Card X of Y")
+    - Respects prefers-reduced-motion for accessibility
+    - Dark theme styling with mystical gold/purple accents
+
+    Usage:
+    - Vocabulary review and practice
+    - Final vocabulary test (Story 6.2)
+*@
+
+@using SilverTongue.Models
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    <!-- Progress Indicator -->
+    <MudText Typo="Typo.h6" Class="mb-3" Style="color: var(--gold-500);" Align="Align.Center" aria-live="polite" aria-atomic="true">
+        Card @(CardIndex + 1) of @TotalCards
+    </MudText>
+
+    <!-- Flashcard Container -->
+    <MudPaper Elevation="3" Class="pa-6 flashcard-container"
+              Style="background: rgba(45, 33, 64, 0.9); border: 2px solid rgba(236, 201, 75, 0.3); min-height: 300px; display: flex; flex-direction: column; justify-content: center; cursor: pointer;"
+              @onclick="FlipCard"
+              @ontouchstart="HandleTouchStart"
+              @ontouchend="HandleTouchEnd"
+              aria-label="@(_isFlipped ? $"Back: {Translation}" : $"Front: {Word}")">
+
+        <div class="flashcard @(_isFlipped ? "flipped" : "")">
+            <!-- Front of card (Premortal word) -->
+            <div class="flashcard-front">
+                <MudText Typo="Typo.h4" Align="Align.Center" Class="premortal-text">
+                    @Word
+                </MudText>
+                @if (!_isFlipped)
+                {
+                    <MudText Typo="Typo.body2" Align="Align.Center" Class="mt-3" Style="color: var(--text-on-dark); opacity: 0.7;">
+                        (Click to reveal translation)
+                    </MudText>
+                }
+            </div>
+
+            <!-- Back of card (English translation) -->
+            <div class="flashcard-back">
+                <MudText Typo="Typo.h4" Align="Align.Center" Class="translation-text">
+                    @Translation
+                </MudText>
+                @if (_isFlipped)
+                {
+                    <MudText Typo="Typo.body2" Align="Align.Center" Class="mt-3" Style="color: var(--text-on-dark); opacity: 0.7;">
+                        (Click to flip back)
+                    </MudText>
+                }
+            </div>
+        </div>
+    </MudPaper>
+
+    <!-- Navigation Buttons -->
+    <div class="d-flex justify-space-between mt-4" style="gap: var(--spacing-3);">
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.NavigateBefore"
+                   OnClick="@HandlePrevious"
+                   Disabled="@(CardIndex == 0)">
+            Previous
+        </MudButton>
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   EndIcon="@Icons.Material.Filled.NavigateNext"
+                   OnClick="@HandleNext"
+                   Disabled="@(CardIndex == TotalCards - 1)">
+            Next
+        </MudButton>
+    </div>
+</MudContainer>
+
+@code {
+    // ============================================================
+    // COMPONENT PARAMETERS
+    // ============================================================
+
+    /// <summary>
+    /// The Premortal word displayed on the front of the flashcard.
+    /// </summary>
+    [Parameter]
+    public string Word { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The English translation displayed on the back of the flashcard.
+    /// </summary>
+    [Parameter]
+    public string Translation { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The current position in the deck (0-indexed).
+    /// Used for progress display and navigation boundary checks.
+    /// </summary>
+    [Parameter]
+    public int CardIndex { get; set; }
+
+    /// <summary>
+    /// The total number of cards in the deck.
+    /// Used for progress display and navigation boundary checks.
+    /// </summary>
+    [Parameter]
+    public int TotalCards { get; set; }
+
+    /// <summary>
+    /// Event callback fired when user navigates to the previous card.
+    /// Parent component should decrement the card index.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnPrevious { get; set; }
+
+    /// <summary>
+    /// Event callback fired when user navigates to the next card.
+    /// Parent component should increment the card index.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnNext { get; set; }
+
+    // ============================================================
+    // COMPONENT STATE
+    // ============================================================
+
+    /// <summary>
+    /// Tracks whether the card is currently flipped to show the back (translation).
+    /// False = front (Premortal word), True = back (English translation).
+    /// </summary>
+    private bool _isFlipped = false;
+
+    /// <summary>
+    /// X-coordinate where touch gesture started (for swipe detection).
+    /// </summary>
+    private double _touchStartX = 0;
+
+    /// <summary>
+    /// X-coordinate where touch gesture ended (for swipe detection).
+    /// </summary>
+    private double _touchEndX = 0;
+
+    // ============================================================
+    // CARD FLIP INTERACTION
+    // ============================================================
+
+    /// <summary>
+    /// Flips the card to reveal the opposite side.
+    /// Toggles between front (Premortal word) and back (English translation).
+    /// </summary>
+    private void FlipCard()
+    {
+        _isFlipped = !_isFlipped;
+        StateHasChanged();
+    }
+
+    // ============================================================
+    // NAVIGATION HANDLERS
+    // ============================================================
+
+    /// <summary>
+    /// Handles "Previous" button click.
+    /// Fires OnPrevious event callback to parent component.
+    /// </summary>
+    private async Task HandlePrevious()
+    {
+        // Reset flip state when navigating
+        _isFlipped = false;
+        await OnPrevious.InvokeAsync();
+    }
+
+    /// <summary>
+    /// Handles "Next" button click.
+    /// Fires OnNext event callback to parent component.
+    /// </summary>
+    private async Task HandleNext()
+    {
+        // Reset flip state when navigating
+        _isFlipped = false;
+        await OnNext.InvokeAsync();
+    }
+
+    // ============================================================
+    // TOUCH GESTURE SUPPORT
+    // ============================================================
+
+    /// <summary>
+    /// Captures the starting position of a touch gesture.
+    /// Used for swipe detection on mobile devices.
+    /// </summary>
+    private void HandleTouchStart(TouchEventArgs e)
+    {
+        if (e.Touches.Length > 0)
+        {
+            _touchStartX = e.Touches[0].ClientX;
+        }
+    }
+
+    /// <summary>
+    /// Captures the ending position of a touch gesture and detects swipes.
+    /// Swipe left = next card, Swipe right = previous card.
+    /// Minimum threshold: 50px to prevent accidental swipes.
+    /// </summary>
+    private async Task HandleTouchEnd(TouchEventArgs e)
+    {
+        if (e.ChangedTouches.Length > 0)
+        {
+            _touchEndX = e.ChangedTouches[0].ClientX;
+            await DetectSwipe();
+        }
+    }
+
+    /// <summary>
+    /// Detects swipe direction and distance, then navigates if threshold is met.
+    /// Swipe right (positive distance) = previous card.
+    /// Swipe left (negative distance) = next card.
+    /// </summary>
+    private async Task DetectSwipe()
+    {
+        double swipeDistance = _touchEndX - _touchStartX;
+        double threshold = 50;  // Minimum swipe distance in pixels
+
+        if (Math.Abs(swipeDistance) < threshold)
+            return;  // Too short, ignore
+
+        if (swipeDistance > 0)
+        {
+            // Swipe right → Previous card
+            if (CardIndex > 0)
+            {
+                _isFlipped = false;
+                await OnPrevious.InvokeAsync();
+            }
+        }
+        else
+        {
+            // Swipe left → Next card
+            if (CardIndex < TotalCards - 1)
+            {
+                _isFlipped = false;
+                await OnNext.InvokeAsync();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Reset flip state when parameters change (new card loaded).
+    /// Ensures each card starts unflipped (showing Premortal word).
+    /// </summary>
+    protected override void OnParametersSet()
+    {
+        _isFlipped = false;
+    }
+}

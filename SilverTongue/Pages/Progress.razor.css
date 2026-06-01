@@ -1,0 +1,82 @@
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.lesson-box {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 4px;
+}
+
+.lesson-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1rem;
+}
+
+.assessment-card {
+    text-align: center;
+    padding: 1.5rem;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+}
+
+.achievement-card {
+    text-align: center;
+    padding: 1.5rem;
+    border: 2px solid var(--divider);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.achievement-card.unlocked {
+    border-color: var(--success-main);
+    background: linear-gradient(135deg, rgba(var(--success-rgb), 0.1) 0%, transparent 100%);
+}
+
+.achievement-card.locked {
+    opacity: 0.6;
+}
+
+.achievement-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.achievement-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.locked-icon {
+    filter: grayscale(100%);
+    opacity: 0.4;
+}
+
+@media (max-width: 960px) {
+    .lesson-grid {
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    .lesson-grid {
+        grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+        gap: 4px;
+    }
+
+    .achievement-icon {
+        font-size: 2rem;
+    }
+}

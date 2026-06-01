@@ -1,0 +1,39 @@
+/* Page title and description */
+::deep .mud-typography.mud-typography-h3 {
+    color: var(--gold-500) !important;
+}
+
+::deep .mud-typography.mud-typography-body1 {
+    color: var(--text-on-dark) !important;
+}
+
+/* Search and filter panel */
+::deep .mud-paper {
+    background: var(--surface-elevated) !important;
+    border: 1px solid var(--divider);
+}
+
+/* Form labels and inputs */
+::deep .mud-input-label,
+::deep .mud-select .mud-input-slot,
+::deep .mud-input-slot {
+    color: var(--text-on-dark) !important;
+}
+
+/* Results count */
+::deep .mud-container .mud-typography-body2 {
+    color: var(--text-on-dark) !important;
+}
+
+/* No results state */
+::deep .text-center .mud-icon-root {
+    color: var(--text-disabled);
+}
+
+::deep .text-center h6 {
+    color: var(--text-on-dark) !important;
+}
+
+::deep .text-center .mud-typography-body2 {
+    color: var(--text-disabled) !important;
+}

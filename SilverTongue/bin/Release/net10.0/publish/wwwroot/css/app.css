@@ -1,0 +1,639 @@
+/* ==========================================================================
+   SilverTongue - Custom CSS Foundation
+   ========================================================================== */
+
+/* Modern CSS Reset
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: linear-gradient(135deg, #2d2140 0%, #1a1528 100%);
+  background-attachment: fixed;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* CSS Custom Properties - Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Primary Purple Palette (Mystical Dark Theme)
+     From darkest to lightest - 5 shades for depth and hierarchy */
+  --purple-900: #6B46C1; /* Darkest - Deep mystical purple for primary actions */
+  --purple-700: #805AD5; /* Rich purple for hover states */
+  --purple-500: #9F7AEA; /* Base - Primary brand purple */
+  --purple-300: #B794F4; /* Light purple for secondary elements */
+  --purple-100: #D6BCFA; /* Lightest - Pale purple for backgrounds */
+
+  /* Gold Accent Palette (Ancient Wisdom)
+     Warm gold tones for highlights and success states */
+  --gold-700: #B7791F; /* Darker gold for active states */
+  --gold-600: #D69E2E; /* Dark gold for hover states */
+  --gold-500: #ECC94B; /* Base - Warm gold for highlights */
+  --gold-300: #F6E05E; /* Lighter gold for accents */
+  --gold-100: #FAF089; /* Pale gold for subtle emphasis */
+
+  /* Element Colors (Magic System)
+     Used for lesson types and interactive elements */
+  --element-fire: #F56565;      /* Red-orange for fire-related content */
+  --element-water: #4299E1;     /* Blue for water-related content */
+  --element-earth: #48BB78;     /* Green for earth-related content */
+  --element-nature: #38A169;    /* Forest green for nature content */
+  --element-light: #FAF089;     /* Bright gold for light magic (reuses Gold 100) */
+  --element-darkness: #2D3748;  /* Charcoal for dark magic (reuses Neutral Charcoal) */
+
+  /* Neutral Colors (Foundation)
+     Core colors for text, backgrounds, and structural elements */
+  --neutral-charcoal: #2D3748;  /* Dark gray-blue for primary backgrounds */
+  --neutral-gray: #718096;      /* Mid-tone gray for secondary text */
+  --neutral-light: #EDF2F7;     /* Near-white for light backgrounds and cards */
+  --neutral-white: #FFFFFF;     /* Pure white for surfaces */
+
+  /* Semantic Aliases (Component Usage)
+     Use these in components for consistency and easy theme updates */
+  --color-primary: var(--purple-500);
+  --color-secondary: var(--gold-500);
+  --color-success: var(--element-earth);
+  --color-error: var(--element-fire);
+  --color-warning: var(--gold-500);
+  --color-info: var(--element-water);
+
+  /* Text Colors (Typography)
+     Semantic color names for text hierarchy */
+  --text-primary: var(--neutral-charcoal);     /* Main body text */
+  --text-secondary: var(--neutral-gray);       /* Less important text */
+  --text-on-dark: var(--neutral-light);        /* Text on dark backgrounds */
+  --text-on-primary: var(--neutral-white);     /* Text on purple backgrounds */
+
+  /* Background Colors (Surfaces)
+     Semantic background colors for layout elements */
+  --bg-page: var(--neutral-light);       /* Main page background */
+  --bg-card: var(--neutral-white);       /* Card/surface background */
+  --bg-dark: var(--neutral-charcoal);    /* Dark background sections */
+  --bg-purple: var(--purple-900);        /* Purple background for headers */
+
+  /* Typography - Font Families */
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-premortal: 'EB Garamond', 'Garamond', Georgia, serif;
+
+  /* Font Sizes (rem-based, 16px base) */
+  --fs-h1: 2.5rem;      /* 40px */
+  --fs-h2: 2rem;        /* 32px */
+  --fs-h3: 1.5rem;      /* 24px */
+  --fs-h4: 1.25rem;     /* 20px */
+  --fs-h5: 1.125rem;    /* 18px */
+  --fs-h6: 1rem;        /* 16px */
+  --fs-body: 1rem;      /* 16px */
+  --fs-small: 0.875rem; /* 14px */
+  --fs-xs: 0.75rem;     /* 12px */
+
+  /* Line Heights */
+  --lh-heading: 1.2;
+  --lh-body: 1.6;
+  --lh-premortal: 1.8;
+  --lh-compact: 1.4;
+
+  /* Letter Spacing */
+  --ls-normal: 0;
+  --ls-heading: 0.025em;
+  --ls-premortal: 0.05em;
+  --ls-premortal-display: 0.1em;
+
+  /* Spacing Scale (8px base unit) */
+  /* All spacing derives from 8px for rhythmic consistency */
+  --spacing-1: 4px;     /* Extra tight - Icon-to-label gaps */
+  --spacing-2: 8px;     /* Compact - Form field labels, nav gaps */
+  --spacing-3: 12px;    /* Comfortable - List item padding */
+  --spacing-4: 16px;    /* Standard - Card padding, button padding */
+  --spacing-5: 24px;    /* Generous - Section dividers, card margins */
+  --spacing-6: 32px;    /* Airy - Major section gaps */
+  --spacing-7: 48px;    /* Dramatic - Page section breaks */
+  --spacing-8: 64px;    /* Maximum - Hero section padding */
+
+  /* Border Radius */
+  --radius-none: 0px;      /* Sharp corners - occasional use */
+  --radius-sm: 4px;        /* Small buttons, form elements */
+  --radius-md: 8px;        /* Standard components, cards */
+  --radius-lg: 12px;       /* Rounded buttons, special cards */
+  --radius-xl: 16px;       /* Hero sections, major components */
+  --radius-full: 9999px;   /* Pills, badges, perfect circles */
+
+  /* Standard Elevation Shadows */
+  --shadow-none: 0 0 0 rgba(0,0,0,0);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+
+  /* Mystical Glow Shadows - Creates magical, glowing effect */
+  --shadow-glow-purple: 0 0 20px rgba(159, 122, 234, 0.3);
+  --shadow-glow-gold: 0 0 20px rgba(236, 201, 75, 0.3);
+  --shadow-glow-purple-intense: 0 0 30px rgba(159, 122, 234, 0.5);
+  --shadow-glow-gold-intense: 0 0 30px rgba(236, 201, 75, 0.5);
+
+  /* Transition Timings - Based on NFR performance requirements */
+  --transition-fast: 100ms;         /* Exercise feedback <100ms per NFR-P5 */
+  --transition-normal: 200ms;       /* Lesson transitions <200ms per NFR-P4 */
+  --transition-slow: 300ms;         /* Smooth reveals, not rushed */
+  --transition-celebration: 1200ms; /* Magical unlocks - 2-3 seconds for impact */
+
+  /* Easing Functions */
+  --ease-linear: linear;
+  --ease-in: ease-in;
+  --ease-out: ease-out;
+  --ease-in-out: ease-in-out;
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);  /* Material Design smooth curve */
+
+  /* Z-Index Layering - Semantic z-index scale prevents conflicts */
+  --z-base: 0;              /* Default layer - normal document flow */
+  --z-raised: 10;           /* Slightly above base - subtle elevation */
+  --z-sticky: 999;          /* Sticky elements - always visible during scroll */
+  --z-dropdown: 1000;       /* Dropdowns, context menus */
+  --z-modal-backdrop: 1100; /* Darkened background behind modals */
+  --z-modal: 1200;          /* Modal dialogs, overlays */
+  --z-tooltip: 1300;        /* Tooltips, hover info, popovers */
+  --z-notification: 1400;   /* Snackbars, error messages, alerts */
+}
+
+/* Lesson Content Container - Responsive Width
+   ========================================================================== */
+
+/* Tablet: Wider content with margins for comfortable reading */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lesson-content-container {
+    margin: 0 var(--spacing-5);
+    padding: var(--spacing-4);
+  }
+}
+
+/* Desktop: Constrained width for optimal readability */
+@media (min-width: 1024px) {
+  .lesson-content-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-4);
+  }
+}
+
+/* Focus Management
+   ========================================================================== */
+
+h1:focus {
+    outline: none;
+}
+
+/* Application root with dark gradient background */
+#app {
+    background: transparent;
+    min-height: 100vh;
+}
+
+/* Override MudBlazor default backgrounds */
+.mud-layout,
+.mud-main-content {
+    background: transparent !important;
+}
+
+/* Blazor Error UI (Critical Infrastructure - DO NOT REMOVE)
+   ========================================================================== */
+
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+.blazor-error-boundary {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+    .blazor-error-boundary::after {
+        content: "An error has occurred."
+    }
+
+/* Loading Progress (Critical Infrastructure - DO NOT REMOVE)
+   ========================================================================== */
+
+.loading-progress {
+    position: absolute;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    inset: 20vh 0 auto 0;
+    margin: 0 auto 0 auto;
+}
+
+    .loading-progress circle {
+        fill: none;
+        stroke: #e0e0e0;
+        stroke-width: 0.6rem;
+        transform-origin: 50% 50%;
+        transform: rotate(-90deg);
+    }
+
+        .loading-progress circle:last-child {
+            stroke: #1b6ec2;
+            stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+            transition: stroke-dasharray 0.05s ease-in-out;
+        }
+
+.loading-progress-text {
+    position: absolute;
+    text-align: center;
+    font-weight: bold;
+    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+}
+
+    .loading-progress-text:after {
+        content: var(--blazor-load-percentage-text, "Preparing your curriculum...");
+    }
+
+/* Global Typography Styles
+   ========================================================================== */
+
+html, body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Heading Styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: var(--lh-heading);
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  letter-spacing: var(--ls-heading);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: var(--ls-heading);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+h4 {
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+h5 {
+  font-size: var(--fs-h5);
+  font-weight: 600;
+  letter-spacing: var(--ls-normal);
+}
+
+h6 {
+  font-size: var(--fs-h6);
+  font-weight: 600;
+  letter-spacing: var(--ls-normal);
+}
+
+/* Paragraph & Body Text */
+p {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin: 0 0 1rem 0;
+}
+
+/* Premortal Text Display */
+.premortal-text {
+  font-family: var(--font-premortal);
+  font-size: 1rem;
+  line-height: var(--lh-premortal);
+  letter-spacing: var(--ls-premortal);
+  font-weight: 400;
+}
+
+.premortal-text--large {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.premortal-text--small {
+  font-size: 0.875rem;
+}
+
+.premortal-text--display {
+  letter-spacing: var(--ls-premortal-display);
+  font-weight: 500;
+}
+
+/* Small Text & Captions */
+small, .small {
+  font-size: var(--fs-small);
+  line-height: var(--lh-compact);
+}
+
+.caption {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-compact);
+  color: var(--text-secondary);
+}
+
+/* Error Banner (Graceful Degradation - Story 7.5)
+   ========================================================================== */
+
+/* Error banner container - sticky at top of page */
+.error-banner {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-notification);
+    padding: 1rem;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);  /* Bottom corners only when stuck to top */
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-body);
+    line-height: var(--lh-compact);
+}
+
+/* Critical errors - Red with high visibility */
+.error-critical {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 2px solid var(--element-fire);
+    color: var(--neutral-light);
+}
+
+.error-critical strong {
+    color: var(--element-fire);
+}
+
+/* Standard errors - Red with medium visibility */
+.error-error {
+    background-color: rgba(245, 101, 101, 0.1);
+    border: 2px solid var(--element-fire);
+    color: var(--neutral-light);
+}
+
+/* Warnings - Gold with attention-grabbing style */
+.error-warning {
+    background-color: rgba(236, 201, 75, 0.1);
+    border: 2px solid var(--gold-500);
+    color: var(--neutral-light);
+}
+
+.error-warning strong {
+    color: var(--gold-500);
+}
+
+/* Error banner action button */
+.error-banner button {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--gold-500);
+    color: var(--neutral-charcoal);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color var(--transition-fast) var(--ease-smooth);
+}
+
+.error-banner button:hover {
+    background-color: var(--gold-600);
+}
+
+.error-banner button:focus-visible {
+    outline: 2px solid var(--gold-500);
+    outline-offset: 2px;
+}
+
+.error-banner button:active {
+    background-color: var(--gold-700);
+}
+
+/* Utility Classes
+   ========================================================================== */
+
+code {
+    color: #c02d76;
+}
+
+/* MudBlazor Input Override - Fix unreadable input text
+   ========================================================================== */
+
+/* Force all MudTextField inputs and textareas to use light text color */
+.mud-input-root input,
+.mud-input input,
+.mud-text-field input,
+input.mud-input-slot,
+.mud-input-root textarea,
+.mud-input textarea,
+.mud-text-field textarea,
+textarea.mud-input-slot {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+/* Force MudSelect dropdown options to use light text color */
+.mud-select,
+.mud-select-input,
+.mud-input-root .mud-select,
+.mud-list-item,
+.mud-list-item-text {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+/* MudSelect Popover Dropdown - Dark Theme Styling */
+.mud-popover {
+    background: rgba(45, 33, 64, 0.98) !important;
+    border: 1px solid rgba(236, 201, 75, 0.3) !important;
+}
+
+.mud-popover .mud-list {
+    background: rgba(45, 33, 64, 0.98) !important;
+}
+
+.mud-popover .mud-list-item {
+    color: #f5f5f5 !important;
+    background: transparent !important;
+}
+
+.mud-popover .mud-list-item:hover {
+    background: rgba(236, 201, 75, 0.2) !important;
+}
+
+.mud-popover .mud-list-item.mud-selected {
+    background: rgba(236, 201, 75, 0.3) !important;
+    color: #ecc94b !important;
+}
+
+.mud-popover .mud-list-item .mud-list-item-text {
+    color: #f5f5f5 !important;
+}
+
+/* Popover paper/surface background */
+.mud-popover-open .mud-paper,
+.mud-popover .mud-paper {
+    background: rgba(45, 33, 64, 0.98) !important;
+}
+
+/* Sentence Construction Word Tiles
+   ========================================================================== */
+
+/* Ensure word tile text is readable on dark backgrounds */
+.sentence-construction-word-tile,
+.sentence-construction-word-tile *,
+.mud-button.sentence-construction-word-tile {
+    color: #2d3748 !important;  /* Dark text on gold buttons */
+    -webkit-text-fill-color: #2d3748 !important;
+}
+
+/* Selected word chips should have light text */
+.mud-chip.sentence-construction-selected {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+/* Touch-friendly spacing and sizing */
+.sentence-construction-word-bank {
+    gap: 8px;  /* Minimum spacing between tap targets */
+}
+
+.sentence-construction-word-bank .mud-button {
+    min-width: 60px;
+    min-height: 44px;  /* WCAG AAA minimum tap target size */
+    padding: 8px 16px;
+}
+
+/* Touch feedback for word tiles */
+.sentence-construction-word-bank .mud-button:active {
+    transform: scale(0.95);
+    opacity: 0.9;
+}
+
+/* Reduced Motion Support (Accessibility)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* Disable all transition durations for users with motion sensitivity */
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+    --transition-slow: 0ms;
+    --transition-celebration: 0ms;
+  }
+}
+
+/* Touch-Friendly Button Sizing (Mobile and Tablet)
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  /* Ensure all buttons meet 44x44px minimum tap target (WCAG AAA) */
+  .mud-button-root {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+}
+
+/* Responsive Font Sizing (Mobile Adaptation)
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  :root {
+    --fs-h1: 2rem;
+    --fs-h2: 1.5rem;
+    --fs-h3: 1.25rem;
+    --fs-h4: 1.125rem;
+    --fs-h5: 1rem;
+    --fs-h6: 0.875rem;
+  }
+
+  html, body {
+    font-size: 15px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus (requires 16px minimum) */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Prevent horizontal overflow */
+  body, html {
+    overflow-x: hidden;
+  }
+
+  /* Ensure images don't overflow */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Break long words in Premortal text */
+  .premortal-text {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Mobile-optimized spacing for content */
+  .mud-container {
+    padding: var(--spacing-3) !important;
+  }
+}

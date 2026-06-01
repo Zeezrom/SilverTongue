@@ -1,0 +1,256 @@
+@page "/lessons/{LessonId:int}"
+@using SilverTongue.Models
+@using SilverTongue.Data
+@using SilverTongue.Services
+
+<MudContainer MaxWidth="MaxWidth.Large">
+    @if (_isLoading)
+    {
+        <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 200px;" class="mt-4">
+            <MudProgressCircular Indeterminate="true"
+                                 Color="Color.Primary"
+                                 Size="Size.Large" />
+            <MudText Typo="Typo.h6"
+                     Class="mt-3"
+                     Style="color: var(--gold-500);">
+                Loading lesson...
+            </MudText>
+        </div>
+    }
+    else if (_lesson == null)
+    {
+        <div style="display: flex; flex-direction: column; align-items: center; padding: 3rem; text-align: center;" class="mt-4">
+            <MudIcon Icon="@Icons.Material.Filled.SearchOff"
+                     Size="Size.Large"
+                     Style="color: var(--gold-500); font-size: 4rem; margin-bottom: 1rem;" />
+            <MudText Typo="Typo.h5" Style="color: var(--gold-500); margin-bottom: 0.5rem;">
+                Lesson Not Found
+            </MudText>
+            <MudText Typo="Typo.body1" Style="color: var(--text-on-dark); margin-bottom: 1.5rem;">
+                The lesson you're looking for doesn't exist. Return to the lessons overview to see available lessons.
+            </MudText>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/lessons">
+                Return to Lessons
+            </MudButton>
+        </div>
+    }
+    else
+    {
+        <!-- Lesson Title -->
+        <MudText Typo="Typo.h3" Class="mb-4" Style="color: var(--gold-500);">
+            @_lesson.Title
+        </MudText>
+
+        <!-- Text-Heavy Content: Constrained to 800px on desktop for comfortable reading -->
+        <div class="lesson-content-container">
+            <!-- Main Lesson Content -->
+            <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.8); color: var(--text-on-dark); border: 1px solid rgba(236, 201, 75, 0.2);">
+                <MudText Typo="Typo.body1" Style="white-space: pre-wrap; color: var(--text-on-dark);">
+                    @_lesson.Content
+                </MudText>
+            </MudPaper>
+
+            <!-- Vocabulary Section -->
+            @if (_lesson.VocabularyWords != null && _lesson.VocabularyWords.Any())
+            {
+                <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.8); color: var(--text-on-dark); border: 1px solid rgba(236, 201, 75, 0.2);">
+                    <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+                        Vocabulary
+                    </MudText>
+                    <MudList T="string">
+                        @foreach (var word in _lesson.VocabularyWords)
+                        {
+                            <MudListItem T="string" Icon="@Icons.Material.Filled.Translate" Style="color: var(--gold-300);">
+                                <span class="premortal-text">@word</span>
+                            </MudListItem>
+                        }
+                    </MudList>
+                </MudPaper>
+            }
+
+            <!-- Grammar Rules Section -->
+            @if (_lesson.GrammarRules != null && _lesson.GrammarRules.Any())
+            {
+                <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.8); color: var(--text-on-dark); border: 1px solid rgba(236, 201, 75, 0.2);">
+                    <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+                        Grammar Rules
+                    </MudText>
+                    <MudList T="string">
+                        @foreach (var rule in _lesson.GrammarRules)
+                        {
+                            <MudListItem T="string" Icon="@Icons.Material.Filled.MenuBook" Style="color: var(--text-on-dark);">
+                                @rule
+                            </MudListItem>
+                        }
+                    </MudList>
+                </MudPaper>
+            }
+
+            <!-- Cultural Context Section -->
+            @if (!string.IsNullOrWhiteSpace(_lesson.CulturalContext))
+            {
+                <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.8); color: var(--text-on-dark); border: 1px solid rgba(236, 201, 75, 0.2);">
+                    <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+                        Cultural Context
+                    </MudText>
+                    <MudText Typo="Typo.body1" Style="white-space: pre-wrap; color: var(--text-on-dark);">
+                        @_lesson.CulturalContext
+                    </MudText>
+                </MudPaper>
+            }
+        </div>
+
+        <!-- Quiz Section -->
+        <MudPaper Elevation="3" Class="pa-4 mb-4" Style="background: rgba(107, 70, 193, 0.2); border: 2px solid var(--gold-500);">
+            <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+                <MudIcon Icon="@Icons.Material.Filled.Quiz" Class="mr-2" />
+                Ready to Test Your Knowledge?
+            </MudText>
+            <MudText Typo="Typo.body1" Class="mb-3" Style="color: var(--text-on-dark);">
+                Complete the quiz to demonstrate mastery of this lesson. You need 70% or higher to pass and unlock the next lesson.
+            </MudText>
+
+            @if (Progress.QuizResults.ContainsKey(LessonId) && Progress.QuizResults[LessonId].Passed)
+            {
+                <MudAlert Severity="Severity.Success" Class="mb-3" Icon="@Icons.Material.Filled.CheckCircle">
+                    Quiz completed! Score: @Progress.QuizResults[LessonId].Score%
+                </MudAlert>
+                <MudButton Href="@($"/quiz/{LessonId}")"
+                           Color="Color.Secondary"
+                           Variant="Variant.Outlined"
+                           StartIcon="@Icons.Material.Filled.Refresh">
+                    Retake Quiz
+                </MudButton>
+            }
+            else
+            {
+                <MudButton Href="@($"/quiz/{LessonId}")"
+                           Color="Color.Primary"
+                           Variant="Variant.Filled"
+                           Size="Size.Large"
+                           StartIcon="@Icons.Material.Filled.Quiz">
+                    Take Quiz
+                </MudButton>
+            }
+        </MudPaper>
+
+        <!-- Navigation Controls -->
+        <div class="lesson-navigation mt-6 mb-4">
+            @if (LessonId > 1)
+            {
+                <MudButton Href="@($"/lessons/{LessonId - 1}")"
+                           Color="Color.Secondary"
+                           Variant="Variant.Outlined"
+                           Class="mr-2"
+                           StartIcon="@Icons.Material.Filled.ArrowBack">
+                    Previous Lesson
+                </MudButton>
+            }
+
+            @if (LessonId < LessonData.GetLessonCount())
+            {
+                var nextIsUnlocked = ProgressService.IsLessonUnlocked(LessonId + 1, Progress);
+
+                @if (nextIsUnlocked)
+                {
+                    <MudButton Href="@($"/lessons/{LessonId + 1}")"
+                               Color="Color.Primary"
+                               Variant="Variant.Filled"
+                               EndIcon="@Icons.Material.Filled.ArrowForward">
+                        Next Lesson
+                    </MudButton>
+                }
+                else
+                {
+                    <MudTooltip Text="Complete quiz to unlock">
+                        <MudButton Disabled="true"
+                                   Color="Color.Primary"
+                                   Variant="Variant.Filled"
+                                   EndIcon="@Icons.Material.Filled.Lock"
+                                   Style="color: var(--text-on-dark) !important; opacity: 0.6;">
+                            Next Lesson
+                        </MudButton>
+                    </MudTooltip>
+                }
+            }
+        </div>
+    }
+</MudContainer>
+
+@code {
+    [Parameter]
+    public int LessonId { get; set; }
+
+    [Inject]
+    public NavigationManager NavigationManager { get; set; } = default!;
+
+    [Inject]
+    public ProgressService ProgressService { get; set; } = default!;
+
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    private Lesson? _lesson;
+
+    /// <summary>
+    /// Tracks previous LessonId to detect parameter changes.
+    /// Prevents unnecessary reloads and supports efficient component reuse.
+    /// </summary>
+    private int _previousLessonId = -1;
+
+    /// <summary>
+    /// Tracks loading state to display loading indicator during lesson retrieval.
+    /// </summary>
+    private bool _isLoading = false;
+
+    /// <summary>
+    /// Tracks load start time for performance measurement and logging.
+    /// </summary>
+    private DateTime _loadStartTime;
+
+    /// <summary>
+    /// Implements lazy loading pattern for efficient lesson component reuse.
+    /// OnParametersSetAsync runs whenever route parameters change.
+    /// By detecting parameter changes, we avoid unnecessary reloads and enable
+    /// component reuse across lesson navigation, supporting <500ms transitions.
+    /// See Story 3.8: Implement Lazy Loading for Lesson Components
+    /// </summary>
+    protected override async Task OnParametersSetAsync()
+    {
+        // Only process if LessonId actually changed
+        if (LessonId != _previousLessonId)
+        {
+            _loadStartTime = DateTime.Now;
+            _previousLessonId = LessonId;
+
+            // Check if lesson is unlocked
+            bool isUnlocked = ProgressService.IsLessonUnlocked(LessonId, Progress);
+
+            // If locked, redirect to lessons overview
+            if (!isUnlocked)
+            {
+                Console.WriteLine($"Access denied to locked lesson {LessonId}. Current lesson: {Progress.CurrentLesson}");
+                NavigationManager.NavigateTo("/lessons");
+                return;
+            }
+
+            // Show loading state
+            _isLoading = true;
+            StateHasChanged();
+
+            // Load lesson data
+            _lesson = LessonData.GetLesson(LessonId);
+
+            // Clear loading state
+            _isLoading = false;
+
+            // Log performance
+            var loadTimeMs = (DateTime.Now - _loadStartTime).TotalMilliseconds;
+            Console.WriteLine($"Lesson {LessonId} loaded in {loadTimeMs:F1}ms");
+
+            StateHasChanged();
+        }
+
+        await Task.CompletedTask;
+    }
+}

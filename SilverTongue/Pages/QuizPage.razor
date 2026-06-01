@@ -1,0 +1,147 @@
+@page "/quiz/{LessonId:int}"
+@using SilverTongue.Models
+@using SilverTongue.Data
+@using SilverTongue.Components.Assessments
+@inject NavigationManager Navigation
+
+<PageTitle>Quiz - Lesson @LessonId - SilverTongue</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    @if (_isLoading)
+    {
+        <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 200px;">
+            <MudProgressCircular Indeterminate="true"
+                                 Color="Color.Primary"
+                                 Size="Size.Large" />
+            <MudText Typo="Typo.h6"
+                     Class="mt-3"
+                     Style="color: var(--gold-500);">
+                Loading quiz...
+            </MudText>
+        </div>
+    }
+    else if (_quizQuestions.Count == 0)
+    {
+        <div style="display: flex; flex-direction: column; align-items: center; padding: 3rem; text-align: center;">
+            <MudIcon Icon="@Icons.Material.Filled.Assignment"
+                     Size="Size.Large"
+                     Style="color: var(--gold-500); font-size: 4rem; margin-bottom: 1rem;" />
+            <MudText Typo="Typo.h5" Style="color: var(--gold-500); margin-bottom: 0.5rem;">
+                No Quiz Available
+            </MudText>
+            <MudText Typo="Typo.body1" Style="color: var(--text-on-dark); margin-bottom: 1.5rem;">
+                There are no quiz questions for this lesson yet. Return to the lesson to continue learning.
+            </MudText>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="@($"/lessons/{LessonId}")">
+                Return to Lesson
+            </MudButton>
+        </div>
+    }
+    else
+    {
+        <MudText Typo="Typo.h4" Class="mb-2" Style="color: var(--gold-500);">
+            Lesson @LessonId Quiz
+        </MudText>
+
+        @if (_lesson != null)
+        {
+            <MudText Typo="Typo.h6" Class="mb-4" Style="color: var(--gold-300);">
+                @_lesson.Title
+            </MudText>
+        }
+
+        <MudText Typo="Typo.body1" Class="mb-3" Style="color: var(--text-on-dark);">
+            Answer @_quizQuestions.Count questions to demonstrate mastery. Pass threshold is 70%.
+        </MudText>
+
+        <Quiz Questions="@_quizQuestions"
+              LessonId="@LessonId"
+              LessonTitle="@(_lesson?.Title ?? $"Lesson {LessonId}")"
+              OnQuizCompleted="@HandleQuizCompleted" />
+
+        @if (_quizResult != null)
+        {
+            <MudPaper Class="pa-3 mt-4" Style="background: rgba(60, 50, 80, 0.5);">
+                <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+                    Progress Status
+                </MudText>
+                <MudText Style="color: var(--text-on-dark);">Current Lesson: @Progress.CurrentLesson</MudText>
+                <MudText Style="color: var(--text-on-dark);">Completed Lessons: @string.Join(", ", Progress.CompletedLessons)</MudText>
+            </MudPaper>
+        }
+    }
+</MudContainer>
+
+@code {
+    [Parameter]
+    public int LessonId { get; set; }
+
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    private QuizResult? _quizResult;
+    private List<Exercise> _quizQuestions = new();
+    private Lesson? _lesson;
+    private bool _isLoading = true;
+
+    protected override void OnParametersSet()
+    {
+        _isLoading = true;
+
+        // Load lesson info
+        _lesson = LessonData.GetLesson(LessonId);
+
+        // Load quiz questions for this lesson
+        var exercises = ExerciseData.GetExercisesForLesson(LessonId);
+
+        // IMPORTANT: Clone exercises to prevent mutations from affecting the static data
+        // ExerciseBase.Retry() mutates Exercise objects, so we need independent copies
+        _quizQuestions = exercises.Select(e => new Exercise
+        {
+            Id = e.Id,
+            LessonId = e.LessonId,
+            Type = e.Type,
+            Prompt = e.Prompt,
+            CorrectAnswer = e.CorrectAnswer,
+            Hints = e.Hints != null ? new List<string>(e.Hints) : new List<string>(),
+            Variations = e.Variations != null ? new List<string>(e.Variations) : new List<string>(),
+            Explanation = e.Explanation,
+            GrammarOptions = e.GrammarOptions != null ? new List<string>(e.GrammarOptions) : null
+        }).ToList();
+
+        // Select up to 10 questions for the quiz (or all if less than 10)
+        if (_quizQuestions.Count > 10)
+        {
+            // Take first 10 questions in ID order (preserves lesson design intent)
+            _quizQuestions = _quizQuestions
+                .OrderBy(e => e.Id)
+                .Take(10)
+                .ToList();
+        }
+
+        // DEBUG: Log exercises to browser console
+        Console.WriteLine($"=== Quiz {LessonId} Loaded ===");
+        foreach (var ex in _quizQuestions)
+        {
+            Console.WriteLine($"Ex {ex.Id}: Type={ex.Type}, Prompt={ex.Prompt?.Substring(0, Math.Min(50, ex.Prompt.Length))}..., Answer={ex.CorrectAnswer}");
+            if (ex.Hints != null && ex.Hints.Count > 0)
+            {
+                Console.WriteLine($"  Hints: {string.Join(" | ", ex.Hints)}");
+            }
+            if (ex.GrammarOptions != null)
+            {
+                Console.WriteLine($"  GrammarOptions: {string.Join(", ", ex.GrammarOptions)}");
+            }
+        }
+        Console.WriteLine("===================");
+
+        _isLoading = false;
+    }
+
+    private Task HandleQuizCompleted(QuizResult result)
+    {
+        _quizResult = result;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+}

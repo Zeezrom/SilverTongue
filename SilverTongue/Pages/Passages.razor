@@ -1,0 +1,192 @@
+@page "/passages"
+@using SilverTongue.Data
+@using SilverTongue.Models
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+    @if (_selectedPassage == null)
+    {
+        @* Passage Selection View *@
+        <MudText Typo="Typo.h3" Class="mb-2" Style="color: var(--gold-500);">
+            Reading Passages
+        </MudText>
+        <MudText Typo="Typo.body1" Class="mb-4" Style="color: var(--text-on-dark);">
+            Authentic Premortal text from The Vault of Kings books
+        </MudText>
+
+        @* Filters *@
+        <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudGrid>
+                <MudItem xs="12" sm="6" md="4">
+                    <MudSelect @bind-Value="_filterDifficulty"
+                               Label="Difficulty"
+                               T="PassageDifficulty?"
+                               Clearable="true"
+                               AdornmentIcon="@Icons.Material.Filled.FilterList"
+                               Adornment="Adornment.Start"
+                               AdornmentColor="Color.Warning">
+                        <MudSelectItem Value="@((PassageDifficulty?)null)">All Levels</MudSelectItem>
+                        <MudSelectItem Value="@((PassageDifficulty?)PassageDifficulty.Beginner)">Beginner</MudSelectItem>
+                        <MudSelectItem Value="@((PassageDifficulty?)PassageDifficulty.Intermediate)">Intermediate</MudSelectItem>
+                        <MudSelectItem Value="@((PassageDifficulty?)PassageDifficulty.Advanced)">Advanced</MudSelectItem>
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <MudSelect @bind-Value="_filterBook"
+                               Label="Book"
+                               T="int?"
+                               Clearable="true"
+                               AdornmentIcon="@Icons.Material.Filled.MenuBook"
+                               Adornment="Adornment.Start"
+                               AdornmentColor="Color.Warning">
+                        <MudSelectItem Value="@((int?)null)">All Books</MudSelectItem>
+                        @foreach (var book in _availableBooks)
+                        {
+                            <MudSelectItem Value="@((int?)book)">Book @book</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <MudSelect @bind-Value="_filterType"
+                               Label="Type"
+                               T="PassageType?"
+                               Clearable="true"
+                               AdornmentIcon="@Icons.Material.Filled.Category"
+                               Adornment="Adornment.Start"
+                               AdornmentColor="Color.Warning">
+                        <MudSelectItem Value="@((PassageType?)null)">All Types</MudSelectItem>
+                        @foreach (var type in Enum.GetValues<PassageType>())
+                        {
+                            <MudSelectItem Value="@((PassageType?)type)">@type</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+
+        @* Passage Count *@
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            Showing @_filteredPassages.Count of @_allPassages.Count passages
+        </MudText>
+
+        @* Passage List *@
+        @if (_filteredPassages.Any())
+        {
+            <MudGrid>
+                @foreach (var passage in _filteredPassages)
+                {
+                    <MudItem xs="12">
+                        <MudCard Elevation="2" Class="passage-card" @onclick="@(() => SelectPassage(passage))" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                            <MudCardHeader Style="background: rgba(107, 70, 193, 0.2) !important; border-bottom: 1px solid rgba(236, 201, 75, 0.2);">
+                                <CardHeaderContent>
+                                    <MudText Typo="Typo.h6" Style="color: var(--gold-400);">
+                                        @passage.Title
+                                    </MudText>
+                                    <div class="mt-1">
+                                        <MudChip T="string" Size="Size.Small" Color="@GetDifficultyColor(passage.Difficulty)">
+                                            @passage.Difficulty
+                                        </MudChip>
+                                        <MudChip T="string" Size="Size.Small" Icon="@Icons.Material.Filled.MenuBook">
+                                            Book @passage.BookNumber
+                                        </MudChip>
+                                        <MudChip T="string" Size="Size.Small" Icon="@Icons.Material.Filled.Category">
+                                            @passage.Type
+                                        </MudChip>
+                                    </div>
+                                </CardHeaderContent>
+                                <CardHeaderActions>
+                                    <MudIconButton Icon="@Icons.Material.Filled.ChevronRight"
+                                                   Color="Color.Warning"
+                                                   aria-label="Read passage" />
+                                </CardHeaderActions>
+                            </MudCardHeader>
+                            <MudCardContent>
+                                <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                                    @passage.Context
+                                </MudText>
+                            </MudCardContent>
+                        </MudCard>
+                    </MudItem>
+                }
+            </MudGrid>
+        }
+        else
+        {
+            <MudPaper Elevation="0" Class="pa-8 text-center" Style="background: transparent;">
+                <MudIcon Icon="@Icons.Material.Filled.SearchOff" Size="Size.Large" Style="color: var(--text-disabled);" />
+                <MudText Typo="Typo.h6" Class="mt-2" Style="color: var(--text-on-dark);">
+                    No passages found
+                </MudText>
+                <MudText Typo="Typo.body2" Style="color: var(--text-disabled);">
+                    Try adjusting your filters
+                </MudText>
+            </MudPaper>
+        }
+    }
+    else
+    {
+        @* Passage Reader View *@
+        <PassageReader Passage="@_selectedPassage"
+                       OnBack="@(() => _selectedPassage = null)" />
+    }
+</MudContainer>
+
+@code {
+    private List<ReadingPassage> _allPassages = new();
+    private List<ReadingPassage> _filteredPassages = new();
+    private List<int> _availableBooks = new();
+    private ReadingPassage? _selectedPassage = null;
+
+    private PassageDifficulty? _filterDifficulty = null;
+    private int? _filterBook = null;
+    private PassageType? _filterType = null;
+
+    protected override void OnInitialized()
+    {
+        _allPassages = PassageData.GetAllPassages();
+        _availableBooks = _allPassages.Select(p => p.BookNumber).Distinct().OrderBy(b => b).ToList();
+        ApplyFilters();
+    }
+
+    protected override void OnParametersSet()
+    {
+        ApplyFilters();
+    }
+
+    private void ApplyFilters()
+    {
+        _filteredPassages = _allPassages;
+
+        if (_filterDifficulty.HasValue)
+        {
+            _filteredPassages = _filteredPassages.Where(p => p.Difficulty == _filterDifficulty.Value).ToList();
+        }
+
+        if (_filterBook.HasValue)
+        {
+            _filteredPassages = _filteredPassages.Where(p => p.BookNumber == _filterBook.Value).ToList();
+        }
+
+        if (_filterType.HasValue)
+        {
+            _filteredPassages = _filteredPassages.Where(p => p.Type == _filterType.Value).ToList();
+        }
+
+        _filteredPassages = _filteredPassages.OrderBy(p => p.BookNumber).ThenBy(p => p.Id).ToList();
+    }
+
+    private void SelectPassage(ReadingPassage passage)
+    {
+        _selectedPassage = passage;
+    }
+
+    private Color GetDifficultyColor(PassageDifficulty difficulty)
+    {
+        return difficulty switch
+        {
+            PassageDifficulty.Beginner => Color.Success,
+            PassageDifficulty.Intermediate => Color.Warning,
+            PassageDifficulty.Advanced => Color.Error,
+            _ => Color.Default
+        };
+    }
+}

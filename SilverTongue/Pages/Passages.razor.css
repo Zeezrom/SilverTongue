@@ -1,0 +1,66 @@
+/* Filter panel - dark surface */
+::deep .mud-paper {
+    background: var(--surface-elevated) !important;
+    color: var(--text-on-dark);
+    border: 1px solid var(--divider);
+}
+
+/* Passage cards - dark theme */
+.passage-card {
+    cursor: pointer;
+    transition: transform var(--transition-normal) ease, box-shadow var(--transition-normal) ease;
+    background: var(--surface-elevated) !important;
+    border: 1px solid var(--divider);
+}
+
+.passage-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-purple);
+    border-color: var(--gold-500);
+}
+
+/* Card header styling */
+::deep .passage-card .mud-card-header {
+    background: rgba(107, 70, 193, 0.2) !important;
+    border-bottom: 1px solid var(--divider);
+    padding: var(--spacing-4);
+}
+
+/* Passage title - gold color */
+::deep .passage-card .mud-card-header h6 {
+    color: var(--gold-400) !important;
+}
+
+/* Context text - readable on dark */
+::deep .passage-card .mud-card-content .mud-typography {
+    color: var(--text-on-dark) !important;
+}
+
+/* Chip styling - let difficulty color through */
+::deep .mud-chip {
+    color: var(--text-on-dark);
+}
+
+/* Override only for non-colored chips (Book, Type) */
+::deep .passage-card .mud-chip:not([class*="mud-chip-color"]) {
+    background: var(--surface-variant);
+}
+
+/* No results state */
+::deep .text-center .mud-icon-root {
+    color: var(--text-disabled);
+}
+
+::deep .text-center h6 {
+    color: var(--text-on-dark) !important;
+}
+
+::deep .text-center .mud-typography-body2 {
+    color: var(--text-disabled) !important;
+}
+
+/* Form elements */
+::deep .mud-input-label,
+::deep .mud-select .mud-input-slot {
+    color: var(--text-on-dark) !important;
+}

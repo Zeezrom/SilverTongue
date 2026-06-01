@@ -1,0 +1,102 @@
+@*
+    Progress Visualization Component
+    Displays visual indicators of lesson completion progress including progress bar,
+    completion statistics, and lesson timeline with status icons.
+*@
+
+@using SilverTongue.Models
+@using SilverTongue.Data
+@inject NavigationManager Navigation
+
+<MudPaper Elevation="2"
+          Class="pa-4 mb-4"
+          Style="background: rgba(45, 33, 64, 0.8);
+                 color: var(--text-on-dark);
+                 border: 1px solid rgba(236, 201, 75, 0.2);">
+
+    <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+        Your Progress
+    </MudText>
+
+    <MudProgressLinear Color="Color.Primary"
+                       Value="@((double)CompletionPercentage)"
+                       Size="Size.Large"
+                       Striped="true"
+                       Class="mb-2" />
+
+    <MudText Typo="Typo.body1" Align="Align.Center" Style="color: var(--text-on-dark);">
+        @ProgressText (@CompletionPercentage.ToString("F0")%)
+    </MudText>
+
+    @if (Progress.Fluent)
+    {
+        <MudChip T="string"
+                 Color="Color.Success"
+                 Icon="@Icons.Material.Filled.Star"
+                 Size="Size.Large"
+                 Class="mt-3">
+            Fluent in Premortal!
+        </MudChip>
+    }
+
+    <div class="lesson-timeline mt-4">
+        @foreach (var lesson in _lessons)
+        {
+            var isCompleted = Progress.CompletedLessons.Contains(lesson.Id);
+            var isCurrent = Progress.CurrentLesson == lesson.Id;
+            var isLocked = lesson.Id > Progress.CurrentLesson;
+
+            <div class="timeline-item">
+                @if (isCompleted || isCurrent)
+                {
+                    <div class="timeline-icon clickable" @onclick="@(() => Navigation.NavigateTo($"/lessons/{lesson.Id}"))">
+                        @if (isCompleted)
+                        {
+                            <MudIcon Icon="@Icons.Material.Filled.CheckCircle"
+                                     Color="Color.Success"
+                                     Size="Size.Large" />
+                        }
+                        else
+                        {
+                            <MudIcon Icon="@Icons.Material.Filled.PlayArrow"
+                                     Style="color: var(--gold-500);"
+                                     Size="Size.Large" />
+                        }
+                    </div>
+                }
+                else if (isLocked)
+                {
+                    <div class="timeline-icon">
+                        <MudIcon Icon="@Icons.Material.Filled.Lock"
+                                 Style="color: var(--neutral-gray);"
+                                 Size="Size.Large" />
+                    </div>
+                }
+                <MudText Typo="Typo.caption"
+                         Align="Align.Center"
+                         Style="color: var(--text-on-dark);">
+                    Lesson @lesson.Id
+                </MudText>
+            </div>
+        }
+    </div>
+
+</MudPaper>
+
+@code {
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    private IReadOnlyList<Lesson> _lessons = new List<Lesson>();
+
+    protected override void OnInitialized()
+    {
+        _lessons = LessonData.GetAllLessons();
+    }
+
+    private int TotalLessons => LessonData.GetLessonCount();
+    private int CompletedCount => Progress.CompletedLessons.Count;
+    private decimal CompletionPercentage =>
+        TotalLessons > 0 ? (CompletedCount * 100m) / TotalLessons : 0;
+    private string ProgressText => $"{CompletedCount} of {TotalLessons} lessons completed";
+}

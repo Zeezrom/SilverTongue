@@ -1,0 +1,106 @@
+@page "/premortal-text-display-test"
+@using SilverTongue.Models
+@using SilverTongue.Components.Text
+
+<PageTitle>Premortal Text Display Test - SilverTongue</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    <MudText Typo="Typo.h4" Class="mb-4" Style="color: var(--gold-500);">
+        Premortal Text Display Component Test
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-4" Style="color: var(--text-on-dark);">
+        This page tests the PremortalTextDisplay component in various scenarios.
+        Test the reveal button, animation, and accessibility features.
+    </MudText>
+
+    <!-- Test Scenario 1: With Reveal Button -->
+    <MudPaper Elevation="2" Class="pa-3 mb-4" Style="background: rgba(60, 50, 80, 0.5);">
+        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-500);">
+            Scenario 1: Premortal Text with Reveal Button
+        </MudText>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            Click "Reveal Translation" to see the English translation with fade-in animation.
+        </MudText>
+        <PremortalTextDisplay PremortalText="E' sil'vekara thun'dal"
+                              EnglishTranslation="I remember the beginning"
+                              ShowRevealButton="true" />
+    </MudPaper>
+
+    <!-- Test Scenario 2: Without Reveal Button -->
+    <MudPaper Elevation="2" Class="pa-3 mb-4" Style="background: rgba(60, 50, 80, 0.5);">
+        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-500);">
+            Scenario 2: Premortal Text without Reveal Button
+        </MudText>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            ShowRevealButton=false - no button should appear even though translation is provided.
+        </MudText>
+        <PremortalTextDisplay PremortalText="Tha' vokar thun'sari"
+                              EnglishTranslation="We speak the ancient words"
+                              ShowRevealButton="false" />
+    </MudPaper>
+
+    <!-- Test Scenario 3: No Translation -->
+    <MudPaper Elevation="2" Class="pa-3 mb-4" Style="background: rgba(60, 50, 80, 0.5);">
+        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-500);">
+            Scenario 3: Premortal Text without Translation
+        </MudText>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            EnglishTranslation=null - no button should appear since there's no translation.
+        </MudText>
+        <PremortalTextDisplay PremortalText="Ka' lir'an vera'dal"
+                              ShowRevealButton="true" />
+    </MudPaper>
+
+    <!-- Test Scenario 4: Long Text -->
+    <MudPaper Elevation="2" Class="pa-3 mb-4" Style="background: rgba(60, 50, 80, 0.5);">
+        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-500);">
+            Scenario 4: Long Premortal Passage
+        </MudText>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            Test with multiple sentences to verify text wrapping and spacing.
+        </MudText>
+        <PremortalTextDisplay PremortalText="E' sil'vekara thun'dal. Tha' kira'dal ira. Ka' vokar vin'sira."
+                              EnglishTranslation="I remember the beginning. We honor the past well. You speak the truth."
+                              ShowRevealButton="true" />
+    </MudPaper>
+
+    <!-- Test Scenario 5: Cultural Proverb -->
+    <MudPaper Elevation="2" Class="pa-3 mb-4" Style="background: rgba(60, 50, 80, 0.5);">
+        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-500);">
+            Scenario 5: Cultural Proverb with Context
+        </MudText>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            Example of how this component would be used for cultural learning content.
+        </MudText>
+        <PremortalTextDisplay PremortalText="Sil'vekara thun'dal, kira'dal ira"
+                              EnglishTranslation="Remember the beginning, honor the past well"
+                              ShowRevealButton="true" />
+    </MudPaper>
+
+    <!-- Accessibility Testing Info -->
+    <MudAlert Severity="Severity.Info" Class="mt-4">
+        <MudText Typo="Typo.h6" Class="mb-2">Accessibility Testing</MudText>
+        <MudText Typo="Typo.body2">
+            <strong>To test prefers-reduced-motion:</strong><br />
+            • <strong>Windows:</strong> Settings → Accessibility → Visual effects → Animation effects (turn off)<br />
+            • <strong>macOS:</strong> System Preferences → Accessibility → Display → Reduce motion<br />
+            • <strong>Browser:</strong> DevTools → Rendering → Emulate CSS media feature prefers-reduced-motion<br />
+            <br />
+            When reduced motion is enabled, translations should appear instantly without fade-in animation.
+        </MudText>
+    </MudAlert>
+
+    <!-- Font Verification Info -->
+    <MudAlert Severity="Severity.Success" Class="mt-4">
+        <MudText Typo="Typo.h6" Class="mb-2">Font Verification</MudText>
+        <MudText Typo="Typo.body2">
+            <strong>Expected styling:</strong><br />
+            • Font family: EB Garamond (serif)<br />
+            • Line height: 1.8<br />
+            • Letter spacing: 0.01em<br />
+            <br />
+            Inspect the Premortal text with browser DevTools to verify the .premortal-text class is applied correctly.
+        </MudText>
+    </MudAlert>
+</MudContainer>

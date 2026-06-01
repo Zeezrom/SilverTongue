@@ -1,0 +1,198 @@
+@page "/"
+
+<PageTitle>SilverTongue - Remembering Premortal</PageTitle>
+
+<div class="landing-page">
+    @* Hero Section *@
+    <section class="hero-section">
+        <MudContainer MaxWidth="MaxWidth.Medium" Class="text-center">
+            <MudText Typo="Typo.h2" Class="hero-title mb-4" Style="color: var(--gold-500);">
+                Remembering Premortal
+            </MudText>
+            <MudText Typo="Typo.h5" Class="hero-tagline mb-3" Style="color: var(--gold-300);">
+                The Ancient Language of the Heavens
+            </MudText>
+            <MudText Typo="Typo.body1" Class="hero-description mb-6" Style="color: var(--text-on-dark);">
+                300 words. Infinite expression. A sacred tongue of purity, unity, and divine understanding.
+            </MudText>
+            <div class="hero-actions">
+                <MudButton Href="/lessons/1"
+                           Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Size="Size.Large"
+                           Class="hero-cta">
+                    Begin Your Journey
+                </MudButton>
+                <MudButton Href="/lessons"
+                           Variant="Variant.Outlined"
+                           Color="Color.Secondary"
+                           Size="Size.Large"
+                           Class="hero-secondary">
+                    View Curriculum
+                </MudButton>
+            </div>
+        </MudContainer>
+    </section>
+
+    @* Six Elements Section *@
+    <section class="elements-section">
+        <MudContainer MaxWidth="MaxWidth.Large">
+            <MudText Typo="Typo.h4" Class="section-title text-center mb-6" Style="color: var(--gold-500);">
+                The Six Elements
+            </MudText>
+            <MudGrid Spacing="3" Justify="Justify.Center">
+                <MudItem xs="12" sm="6" md="4">
+                    <div class="element-card element-fire">
+                        <MudIcon Icon="@Icons.Material.Filled.LocalFireDepartment" Size="Size.Large" Class="element-icon" Style="color: var(--element-fire);" />
+                        <MudText Typo="Typo.h6" Class="element-name" Style="color: var(--element-fire);">Fire</MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <div class="element-card element-water">
+                        <MudIcon Icon="@Icons.Material.Filled.Water" Size="Size.Large" Class="element-icon" Style="color: var(--element-water);" />
+                        <MudText Typo="Typo.h6" Class="element-name" Style="color: var(--element-water);">Water</MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <div class="element-card element-nature">
+                        <MudIcon Icon="@Icons.Material.Filled.Park" Size="Size.Large" Class="element-icon" Style="color: var(--element-nature);" />
+                        <MudText Typo="Typo.h6" Class="element-name" Style="color: var(--element-nature);">Nature</MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <div class="element-card element-light">
+                        <MudIcon Icon="@Icons.Material.Filled.LightMode" Size="Size.Large" Class="element-icon" Style="color: var(--element-light);" />
+                        <MudText Typo="Typo.h6" Class="element-name" Style="color: var(--element-light);">Light</MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <div class="element-card element-darkness">
+                        <MudIcon Icon="@Icons.Material.Filled.DarkMode" Size="Size.Large" Class="element-icon" Style="color: var(--purple-300);" />
+                        <MudText Typo="Typo.h6" Class="element-name" Style="color: var(--purple-300);">Darkness</MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <div class="element-card element-air">
+                        <MudIcon Icon="@Icons.Material.Filled.Air" Size="Size.Large" Class="element-icon" Style="color: var(--text-on-dark);" />
+                        <MudText Typo="Typo.h6" Class="element-name" Style="color: var(--text-on-dark);">Air</MudText>
+                    </div>
+                </MudItem>
+            </MudGrid>
+        </MudContainer>
+    </section>
+
+    @* Language Philosophy Section *@
+    <section class="philosophy-section">
+        <MudContainer MaxWidth="MaxWidth.Medium">
+            <MudText Typo="Typo.h4" Class="section-title text-center mb-6" Style="color: var(--gold-500);">
+                A Language of Pure Expression
+            </MudText>
+            <MudGrid Spacing="4">
+                <MudItem xs="12" md="4">
+                    <div class="philosophy-card">
+                        <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Color="Color.Secondary" Size="Size.Large" Class="mb-3" />
+                        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-400);">Minimal Foundation</MudText>
+                        <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                            300 words form the foundation of infinite expression
+                        </MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <div class="philosophy-card">
+                        <MudIcon Icon="@Icons.Material.Filled.Psychology" Color="Color.Secondary" Size="Size.Large" Class="mb-3" />
+                        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-400);">Context-Driven</MudText>
+                        <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                            Words shift meaning through context, creating rich, emotion-driven communication
+                        </MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <div class="philosophy-card">
+                        <MudIcon Icon="@Icons.Material.Filled.School" Color="Color.Secondary" Size="Size.Large" Class="mb-3" />
+                        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-400);">Inspired by Toki Pona</MudText>
+                        <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                            Built on minimalist philosophy with divine purpose
+                        </MudText>
+                    </div>
+                </MudItem>
+            </MudGrid>
+
+            <MudPaper Elevation="3" Class="sample-phrase-card mt-6 pa-5" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                <MudText Typo="Typo.body2" Class="mb-2 sample-phrase-label" Style="color: var(--text-on-dark);">
+                    Sample Phrase:
+                </MudText>
+                <MudText Typo="Typo.h5" Class="premortal-text premortal-text--display mb-3 sample-phrase-premortal" Style="color: var(--gold-500);">
+                    Mii e ve tel raast
+                </MudText>
+                <MudText Typo="Typo.body1" Class="sample-phrase-translation" Style="color: var(--text-on-dark);">
+                    "I rest peacefully"
+                </MudText>
+            </MudPaper>
+        </MudContainer>
+    </section>
+
+    @* Features Section *@
+    <section class="features-section">
+        <MudContainer MaxWidth="MaxWidth.Large">
+            <MudText Typo="Typo.h4" Class="section-title text-center mb-6" Style="color: var(--gold-500);">
+                Your Learning Journey
+            </MudText>
+            <MudGrid Spacing="4">
+                <MudItem xs="12" md="4">
+                    <MudCard Elevation="2" Class="feature-card" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                        <MudCardContent>
+                            <div class="feature-icon-container">
+                                <MudIcon Icon="@Icons.Material.Filled.MenuBook" Color="Color.Primary" Size="Size.Large" />
+                            </div>
+                            <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-400);">65 Structured Lessons</MudText>
+                            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                                Progress through carefully crafted lessons from basic greetings to complex narratives
+                            </MudText>
+                        </MudCardContent>
+                        <MudCardActions>
+                            <MudButton Href="/lessons" Variant="Variant.Text" Color="Color.Primary">
+                                Explore Lessons
+                            </MudButton>
+                        </MudCardActions>
+                    </MudCard>
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudCard Elevation="2" Class="feature-card" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                        <MudCardContent>
+                            <div class="feature-icon-container">
+                                <MudIcon Icon="@Icons.Material.Filled.Article" Color="Color.Primary" Size="Size.Large" />
+                            </div>
+                            <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-400);">Authentic Passages</MudText>
+                            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                                Read real Premortal texts from The Vault of Kings books
+                            </MudText>
+                        </MudCardContent>
+                        <MudCardActions>
+                            <MudButton Href="/passages" Variant="Variant.Text" Color="Color.Primary">
+                                Read Passages
+                            </MudButton>
+                        </MudCardActions>
+                    </MudCard>
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudCard Elevation="2" Class="feature-card" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                        <MudCardContent>
+                            <div class="feature-icon-container">
+                                <MudIcon Icon="@Icons.Material.Filled.Book" Color="Color.Primary" Size="Size.Large" />
+                            </div>
+                            <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-400);">Complete Glossary</MudText>
+                            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                                Browse and search all 300 vocabulary words with examples and usage notes
+                            </MudText>
+                        </MudCardContent>
+                        <MudCardActions>
+                            <MudButton Href="/glossary" Variant="Variant.Text" Color="Color.Primary">
+                                View Glossary
+                            </MudButton>
+                        </MudCardActions>
+                    </MudCard>
+                </MudItem>
+            </MudGrid>
+        </MudContainer>
+    </section>
+</div>

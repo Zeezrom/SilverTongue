@@ -1,0 +1,22 @@
+/* PremortalTextDisplay Scoped Styles */
+
+/* Translation Reveal Animation */
+.translation-reveal {
+    animation: fadeIn 200ms ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Accessibility: Disable animation for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .translation-reveal {
+        animation: none;
+    }
+}

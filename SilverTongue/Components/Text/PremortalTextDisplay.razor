@@ -1,0 +1,100 @@
+@*
+    PremortalTextDisplay Component
+    ===============================
+    Displays Premortal text with optional translation reveal functionality.
+
+    Features:
+    - Renders Premortal text in EB Garamond font (line-height 1.8)
+    - Optional "Reveal Translation" button
+    - Smooth fade-in animation for translation (<200ms)
+    - Supports prefers-reduced-motion accessibility
+    - Mystical dark theme styling consistent with design system
+
+    Usage:
+    - Lesson content with cultural context
+    - Exercise prompts (Premortal → English)
+    - Reading practice with comprehension check
+*@
+
+<MudPaper Elevation="2" Class="pa-4"
+          Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+
+    <!-- Premortal Text -->
+    <MudText Typo="Typo.body1" Class="premortal-text mb-3"
+             Style="color: var(--text-on-dark);">
+        @PremortalText
+    </MudText>
+
+    <!-- Reveal Button (conditional) -->
+    @if (ShowRevealButton && EnglishTranslation != null && !_isTranslationRevealed)
+    {
+        <MudButton Variant="Variant.Outlined"
+                   Color="Color.Secondary"
+                   OnClick="@RevealTranslation"
+                   StartIcon="@Icons.Material.Filled.Visibility"
+                   Size="Size.Small"
+                   Style="border-color: rgba(236, 201, 75, 0.5); color: var(--text-on-dark);">
+            Reveal Translation
+        </MudButton>
+    }
+
+    <!-- Translation (conditional, animated) -->
+    @if (_isTranslationRevealed && EnglishTranslation != null)
+    {
+        <MudText Typo="Typo.body2" Class="translation-reveal mt-3"
+                 Style="color: var(--text-on-dark);">
+            @EnglishTranslation
+        </MudText>
+    }
+</MudPaper>
+
+@code {
+    // ============================================================
+    // COMPONENT PARAMETERS
+    // ============================================================
+
+    /// <summary>
+    /// The Premortal text to display.
+    /// Rendered in EB Garamond font with line-height 1.8.
+    /// </summary>
+    [Parameter]
+    public string PremortalText { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Optional English translation of the Premortal text.
+    /// Revealed when user clicks the "Reveal Translation" button.
+    /// </summary>
+    [Parameter]
+    public string? EnglishTranslation { get; set; }
+
+    /// <summary>
+    /// Controls whether the "Reveal Translation" button is displayed.
+    /// Default is true. Set to false to hide the button (e.g., in exercise prompts).
+    /// </summary>
+    [Parameter]
+    public bool ShowRevealButton { get; set; } = true;
+
+    // ============================================================
+    // COMPONENT STATE
+    // ============================================================
+
+    /// <summary>
+    /// Tracks whether the translation has been revealed.
+    /// Controls visibility of translation text and button.
+    /// </summary>
+    private bool _isTranslationRevealed = false;
+
+    // ============================================================
+    // METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Reveals the English translation with fade-in animation.
+    /// Hides the reveal button after click.
+    /// </summary>
+    private void RevealTranslation()
+    {
+        _isTranslationRevealed = true;
+        StateHasChanged();
+    }
+}

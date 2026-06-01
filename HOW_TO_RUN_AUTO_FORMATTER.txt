@@ -1,0 +1,182 @@
+╔════════════════════════════════════════════════════════════════╗
+║  AUTO-FORMAT YOUR TEXTBOOK IN 2 MINUTES!                      ║
+║  Automated Professional Formatting                            ║
+╚════════════════════════════════════════════════════════════════╝
+
+This macro will automatically format your textbook to professional
+5×8 print quality with ONE click!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT THE MACRO DOES AUTOMATICALLY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Sets page size to 5×8 inches
+✅ Applies mirror margins for binding
+✅ Sets Garamond 10pt font for body text
+✅ Styles all headings (Chapters, Sections, Subsections)
+✅ Formats all tables with borders and alternating rows
+✅ Adds page numbers
+✅ Generates Table of Contents
+✅ Enables hyphenation
+✅ Creates custom styles for exercises and Premortal examples
+✅ Sets up widow/orphan control
+
+TIME: 30-60 seconds automatic!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP-BY-STEP INSTRUCTIONS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Open Your Textbook in Word
+───────────────────────────────────
+• Open: Premortal_Language_Textbook.docx
+• Make sure it's the ONLY Word document open
+• Save a backup first! (File → Save As → add "_backup" to name)
+
+STEP 2: Enable Macros (First Time Only)
+────────────────────────────────────────
+• File → Options
+• Trust Center → Trust Center Settings
+• Macro Settings
+• Select: "Enable all macros" (or "Disable with notification")
+• Click OK
+• Close and reopen Word
+
+STEP 3: Open the VBA Editor
+────────────────────────────
+• Press Alt+F11 (this opens Visual Basic Editor)
+• You'll see a blue window with some panels
+
+STEP 4: Import the Macro
+─────────────────────────
+• In VBA Editor: File → Import File
+• Navigate to: C:\src\repos\github\SilverTongue\
+• Select: AutoFormat_Premortal_Textbook.bas
+• Click "Open"
+
+OR (if Import doesn't work):
+
+• In VBA Editor: Insert → Module
+• A blank code window appears
+• Open AutoFormat_Premortal_Textbook.bas in Notepad
+• Copy ALL the code (Ctrl+A, then Ctrl+C)
+• Paste into the VBA module window (Ctrl+V)
+
+STEP 5: Run the Macro
+──────────────────────
+• Press F5 (or click the green "play" button)
+• OR close VBA Editor and in Word: View → Macros → FormatPremortaTextbook → Run
+
+• You'll see: "Starting automatic formatting..." message
+• Click OK
+• Wait 30-60 seconds (DON'T TOUCH ANYTHING!)
+• You'll see: "Formatting Complete!" message
+
+STEP 6: Review and Save
+────────────────────────
+• Look through your document - it's now formatted!
+• Save: File → Save As → Premortal_Language_Textbook_FORMATTED.docx
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AFTER AUTO-FORMATTING: MANUAL TOUCHES (10 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The macro does 80-90% of the work! You just need to:
+
+1. CREATE TITLE PAGE (5 mins)
+   • Insert blank page at beginning (Ctrl+Enter at start)
+   • Type title, subtitle, author, year
+   • Center and make beautiful
+   • Use large fonts (24-36pt for title)
+
+2. CREATE COPYRIGHT PAGE (2 mins)
+   • Second page after title
+   • Type copyright info, ISBN area, etc.
+   • Small font (9pt)
+
+3. ADJUST HEADERS (3 mins)
+   • Double-click in header area
+   • For odd pages (right): Type chapter name
+   • For even pages (left): Type "Premortal Language Textbook"
+   • Use 9pt italic
+
+4. APPLY CUSTOM STYLES (Optional - if you want)
+   • Find exercise sections
+   • Select text and apply "Exercise" style from Styles pane
+   • Find Premortal examples
+   • Select and apply "Premortal Example" style
+
+5. FINAL CHECK
+   • Scroll through entire document
+   • Check page breaks look good
+   • Check tables fit on pages
+   • Spell check (F7)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Q: "Macros are disabled" error
+A: Go to File → Options → Trust Center → Trust Center Settings
+   → Enable macros, then try again
+
+Q: "Can't find the file" when importing
+A: Use the copy/paste method instead (Step 4 alternative)
+
+Q: Macro runs but some formatting looks wrong
+A: That's okay! You can manually adjust anything that's not perfect.
+   The macro gets you 80% there instantly.
+
+Q: "Compile error" message
+A: Make sure you copied ALL the code including the first line
+   "Attribute VB_Name = ..." and last "End Function"
+
+Q: Tables look weird
+A: Some tables might need manual adjustment if they're too wide
+   Right-click table → AutoFit → AutoFit to Window
+
+Q: Want to undo and start over?
+A: Ctrl+Z (undo) or close without saving and reopen the file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMPARISON: AUTO vs MANUAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AUTO-FORMAT (This Macro):
+⏱️  Total time: ~15 minutes
+  • Run macro: 1 minute
+  • Manual touches: 10 minutes
+  • Review: 4 minutes
+✅ Result: 90% professional formatting
+
+FULL MANUAL FORMAT:
+⏱️  Total time: 3-4 hours
+  • Following guide step-by-step
+✅ Result: 100% customized formatting
+
+RECOMMENDATION: Use the macro! Then manually perfect the 10% that
+needs your personal touch.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EXPORT TO PDF (After formatting):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Once you're happy with the formatting:
+
+1. File → Save As
+2. File type: PDF
+3. Name: Premortal_Language_Textbook_PRINT_READY.pdf
+4. Options:
+   ✓ ISO 19005-1 compliant (PDF/A)
+   ✓ Create bookmarks using: Headings
+5. Save
+6. Open PDF and verify it looks perfect!
+7. Note your final page count for cover design
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 That's it! Your textbook is now professionally formatted!
+
+Questions? Issues? Let me know and I'll help you troubleshoot!
+
+Le'et lue set! (Light be with you!) ✨

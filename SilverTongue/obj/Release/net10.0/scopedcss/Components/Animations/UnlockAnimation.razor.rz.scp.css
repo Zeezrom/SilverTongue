@@ -1,0 +1,185 @@
+/* Unlock Animation Component Styles
+   ========================================================================== */
+
+/* Full-screen overlay */
+.unlock-animation-overlay[b-ck1at9bai3] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(45, 33, 64, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn-b-ck1at9bai3 var(--transition-normal) var(--ease-smooth);
+}
+
+@keyframes fadeIn-b-ck1at9bai3 {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Central container */
+.unlock-animation-container[b-ck1at9bai3] {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Particle container */
+.particles[b-ck1at9bai3] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Individual particle */
+.particle[b-ck1at9bai3] {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: particleBurst-b-ck1at9bai3 2s var(--ease-smooth) forwards;
+}
+
+/* Particle color variations */
+.particle:nth-child(odd)[b-ck1at9bai3] {
+    background: radial-gradient(circle, var(--gold-500), var(--gold-300));
+    box-shadow: var(--shadow-glow-gold);
+}
+
+.particle:nth-child(even)[b-ck1at9bai3] {
+    background: radial-gradient(circle, var(--purple-500), var(--purple-300));
+    box-shadow: var(--shadow-glow-purple);
+}
+
+/* Radial burst animation */
+@keyframes particleBurst-b-ck1at9bai3 {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y))) scale(1);
+    }
+}
+
+/* Distribute particles in radial pattern using CSS variables */
+.particle-0[b-ck1at9bai3]  { --burst-x: 0px;    --burst-y: -200px; animation-delay: 0ms; }
+.particle-1[b-ck1at9bai3]  { --burst-x: 141px;  --burst-y: -141px; animation-delay: 50ms; }
+.particle-2[b-ck1at9bai3]  { --burst-x: 200px;  --burst-y: 0px;    animation-delay: 100ms; }
+.particle-3[b-ck1at9bai3]  { --burst-x: 141px;  --burst-y: 141px;  animation-delay: 150ms; }
+.particle-4[b-ck1at9bai3]  { --burst-x: 0px;    --burst-y: 200px;  animation-delay: 200ms; }
+.particle-5[b-ck1at9bai3]  { --burst-x: -141px; --burst-y: 141px;  animation-delay: 250ms; }
+.particle-6[b-ck1at9bai3]  { --burst-x: -200px; --burst-y: 0px;    animation-delay: 300ms; }
+.particle-7[b-ck1at9bai3]  { --burst-x: -141px; --burst-y: -141px; animation-delay: 350ms; }
+.particle-8[b-ck1at9bai3]  { --burst-x: 100px;  --burst-y: -173px; animation-delay: 400ms; }
+.particle-9[b-ck1at9bai3]  { --burst-x: 173px;  --burst-y: -100px; animation-delay: 450ms; }
+.particle-10[b-ck1at9bai3] { --burst-x: 173px;  --burst-y: 100px;  animation-delay: 500ms; }
+.particle-11[b-ck1at9bai3] { --burst-x: 100px;  --burst-y: 173px;  animation-delay: 550ms; }
+.particle-12[b-ck1at9bai3] { --burst-x: -100px; --burst-y: 173px;  animation-delay: 600ms; }
+.particle-13[b-ck1at9bai3] { --burst-x: -173px; --burst-y: 100px;  animation-delay: 650ms; }
+.particle-14[b-ck1at9bai3] { --burst-x: -173px; --burst-y: -100px; animation-delay: 700ms; }
+.particle-15[b-ck1at9bai3] { --burst-x: -100px; --burst-y: -173px; animation-delay: 750ms; }
+
+/* Central unlock message */
+.unlock-message[b-ck1at9bai3] {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    animation: messageAppear-b-ck1at9bai3 0.8s var(--ease-smooth) 0.5s both;
+}
+
+@keyframes messageAppear-b-ck1at9bai3 {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Icon styling */
+.unlock-icon[b-ck1at9bai3] {
+    color: var(--gold-500);
+    filter: drop-shadow(var(--shadow-glow-gold));
+    animation: iconPulse-b-ck1at9bai3 1.5s ease-in-out infinite;
+}
+
+@keyframes iconPulse-b-ck1at9bai3 {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Title styling */
+.unlock-title[b-ck1at9bai3] {
+    color: var(--gold-500);
+    font-family: var(--font-heading);
+    text-shadow: var(--shadow-glow-gold);
+    margin-top: var(--spacing-3);
+    margin-bottom: var(--spacing-2);
+}
+
+/* Subtitle styling */
+.unlock-subtitle[b-ck1at9bai3] {
+    color: var(--text-on-dark);
+    font-family: var(--font-body);
+}
+
+/* Reduced motion support (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+    .particle[b-ck1at9bai3] {
+        animation: none;
+        display: none;
+    }
+
+    .unlock-animation-overlay[b-ck1at9bai3] {
+        animation: simpleFadeIn-b-ck1at9bai3 0.3s ease-in;
+    }
+
+    .unlock-message[b-ck1at9bai3] {
+        animation: simpleFadeIn-b-ck1at9bai3 0.5s ease-in;
+    }
+
+    @keyframes simpleFadeIn-b-ck1at9bai3 {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .unlock-icon[b-ck1at9bai3] {
+        animation: none;
+    }
+}

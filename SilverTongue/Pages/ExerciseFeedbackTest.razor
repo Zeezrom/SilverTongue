@@ -1,0 +1,235 @@
+@page "/exercise-feedback-test"
+@using SilverTongue.Models
+
+<PageTitle>Exercise Feedback Test - SilverTongue</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    <MudText Typo="Typo.h4" Class="mb-4" Style="color: var(--gold-500);">
+        Exercise Feedback Component Test
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-4" Style="color: var(--text-on-dark);">
+        This page tests the ExerciseFeedback component in various scenarios.
+    </MudText>
+
+    <!-- Test Scenario Controls -->
+    <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+        <MudText Typo="Typo.h6" Class="mb-3" Style="color: var(--gold-500);">
+            Test Scenarios
+        </MudText>
+
+        <div class="d-flex flex-wrap gap-2">
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Success"
+                       OnClick="@ShowCorrectFeedback"
+                       StartIcon="@Icons.Material.Filled.CheckCircle">
+                Test Correct Answer
+            </MudButton>
+
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Error"
+                       OnClick="@ShowIncorrectFeedback"
+                       StartIcon="@Icons.Material.Filled.Cancel">
+                Test Incorrect Answer
+            </MudButton>
+
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Warning"
+                       OnClick="@ShowIncorrectWithExplanation"
+                       StartIcon="@Icons.Material.Filled.Info">
+                Test Incorrect + Explanation
+            </MudButton>
+
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Secondary"
+                       OnClick="@ShowIncorrectWithCorrectAnswer"
+                       StartIcon="@Icons.Material.Filled.Lightbulb">
+                Test Incorrect + Correct Answer (3+ attempts)
+            </MudButton>
+
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Default"
+                       OnClick="@ClearFeedback"
+                       StartIcon="@Icons.Material.Filled.Clear"
+                       Style="border-color: rgba(236, 201, 75, 0.5); color: var(--text-on-dark);">
+                Clear Feedback
+            </MudButton>
+        </div>
+    </MudPaper>
+
+    <!-- Feedback Component Display -->
+    <ExerciseFeedback IsCorrect="@_isCorrect"
+                      FeedbackMessage="@_feedbackMessage"
+                      Explanation="@_explanation"
+                      CorrectAnswer="@_correctAnswer"
+                      ShowRetryButton="@_showRetryButton"
+                      OnRetry="@HandleRetry" />
+
+    <!-- Current State Display -->
+    <MudPaper Elevation="2" Class="pa-4 mt-4" Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+        <MudText Typo="Typo.h6" Class="mb-3" Style="color: var(--gold-500);">
+            Current Feedback State
+        </MudText>
+
+        <MudSimpleTable Dense="true" Hover="true" Style="color: var(--text-on-dark);">
+            <tbody>
+                <tr>
+                    <td><strong>IsCorrect:</strong></td>
+                    <td>@_isCorrect</td>
+                </tr>
+                <tr>
+                    <td><strong>FeedbackMessage:</strong></td>
+                    <td>@(_feedbackMessage ?? "(null)")</td>
+                </tr>
+                <tr>
+                    <td><strong>Explanation:</strong></td>
+                    <td>@(_explanation ?? "(null)")</td>
+                </tr>
+                <tr>
+                    <td><strong>CorrectAnswer:</strong></td>
+                    <td>@(_correctAnswer ?? "(null)")</td>
+                </tr>
+                <tr>
+                    <td><strong>ShowRetryButton:</strong></td>
+                    <td>@_showRetryButton</td>
+                </tr>
+                <tr>
+                    <td><strong>Retry Count:</strong></td>
+                    <td>@_retryCount</td>
+                </tr>
+            </tbody>
+        </MudSimpleTable>
+    </MudPaper>
+
+    <!-- Retry Log -->
+    @if (_retryLog.Any())
+    {
+        <MudPaper Elevation="2" Class="pa-4 mt-4" Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h6" Class="mb-3" Style="color: var(--gold-500);">
+                Retry Button Log
+            </MudText>
+
+            @foreach (var entry in _retryLog)
+            {
+                <div class="d-flex align-center mb-2" style="color: var(--text-on-dark);">
+                    <MudIcon Icon="@Icons.Material.Filled.Refresh" Class="mr-2" Size="Size.Small" />
+                    <MudText Typo="Typo.body2">@entry</MudText>
+                </div>
+            }
+        </MudPaper>
+    }
+
+    <!-- Variation Testing Section -->
+    <MudPaper Elevation="2" Class="pa-4 mt-4" Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+        <MudText Typo="Typo.h6" Class="mb-3" Style="color: var(--gold-500);">
+            Variation Rotation Testing
+        </MudText>
+
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            Test exercise variations with ExerciseBase component. This demonstrates how exercises change content on retry.
+        </MudText>
+
+        <div class="mb-3">
+            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);"><strong>Test Exercise Variations:</strong></MudText>
+            @foreach (var variation in _testVariations)
+            {
+                <MudText Typo="Typo.body2" Class="ml-3" Style="color: var(--text-on-dark);">• @variation</MudText>
+            }
+        </div>
+
+        <MudAlert Severity="Severity.Info" Class="mb-3">
+            <MudText Typo="Typo.body2">
+                To fully test variations, use the actual exercise pages with ExerciseBase component:
+                <strong>/translation-exercise-test</strong>, <strong>/grammar-exercise-test</strong>, etc.
+                Add test exercises with Variations property populated.
+            </MudText>
+        </MudAlert>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    // Component state for testing
+    private bool _isCorrect = false;
+    private string? _feedbackMessage = null;
+    private string? _explanation = null;
+    private string? _correctAnswer = null;
+    private bool _showRetryButton = false;
+    private int _retryCount = 0;
+    private List<string> _retryLog = new();
+
+    // Test variations for documentation
+    private List<string> _testVariations = new()
+    {
+        "Variation 1: 'Translate: We honor the past|Tha' kira'dal'",
+        "Variation 2: 'Translate: They will speak truth|Ve' kira'dal vin'sira'",
+        "Variation 3: 'Translate: The future is bright|Vek'dal sira'"
+    };
+
+    // Test scenario methods
+    private void ShowCorrectFeedback()
+    {
+        _isCorrect = true;
+        _feedbackMessage = "Ira'sha!"; // Premortal celebration
+        _explanation = "The particle 'e'' adds emphasis to the subject. In this sentence: 'E' sil'vekara thun'dal' means 'I (emphatic) remember the beginning'.";
+        _correctAnswer = null;
+        _showRetryButton = false;
+        StateHasChanged();
+    }
+
+    private void ShowIncorrectFeedback()
+    {
+        _isCorrect = false;
+        _feedbackMessage = "Not quite right. Try again or get a hint.";
+        _explanation = null;
+        _correctAnswer = null;
+        _showRetryButton = true;
+        StateHasChanged();
+    }
+
+    private void ShowIncorrectWithExplanation()
+    {
+        _isCorrect = false;
+        _feedbackMessage = "Not quite right. Try again or get a hint.";
+        _explanation = "The particle 'i' is a clause connector, not an emphasis marker. 'E'' is used for emphasis.";
+        _correctAnswer = null;
+        _showRetryButton = true;
+        StateHasChanged();
+    }
+
+    private void ShowIncorrectWithCorrectAnswer()
+    {
+        _isCorrect = false;
+        _feedbackMessage = "Not quite right. Try again or get a hint.";
+        _explanation = "The particle 'Vek' marks future tense, and 'tha'' is the pronoun 'we'. The correct emphasis particle is 'e''.";
+        _correctAnswer = "e'";
+        _showRetryButton = true;
+        StateHasChanged();
+    }
+
+    private void ClearFeedback()
+    {
+        _isCorrect = false;
+        _feedbackMessage = null;
+        _explanation = null;
+        _correctAnswer = null;
+        _showRetryButton = false;
+        _retryCount = 0;
+        _retryLog.Clear();
+        StateHasChanged();
+    }
+
+    private Task HandleRetry()
+    {
+        _retryCount++;
+        _retryLog.Add($"Retry clicked at {DateTime.Now:HH:mm:ss} (Total retries: {_retryCount})");
+
+        // Simulate retry behavior - clear feedback message
+        _feedbackMessage = null;
+        _explanation = null;
+        _correctAnswer = null;
+        _showRetryButton = false;
+
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+}

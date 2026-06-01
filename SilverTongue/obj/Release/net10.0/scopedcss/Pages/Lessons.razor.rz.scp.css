@@ -1,0 +1,50 @@
+/* Curriculum Overview Component - Mystical Dark Theme
+   ========================================================================== */
+
+/* Hover effect for unlocked lesson cards */
+[b-qzjki0fjqb] .mud-card:not(.locked-card):hover {
+    background: rgba(45, 33, 64, 0.95) !important;
+    border-color: rgba(236, 201, 75, 0.4) !important;
+    box-shadow: var(--shadow-glow-purple);
+    transform: translateY(-2px);
+    transition: all var(--transition-normal) var(--ease-smooth);
+    cursor: pointer;
+}
+
+/* Current lesson card highlight */
+.current-lesson-card[b-qzjki0fjqb] {
+    border: 2px solid var(--gold-500) !important;
+    box-shadow: var(--shadow-glow-gold);
+}
+
+/* Locked lesson card appearance */
+.locked-card[b-qzjki0fjqb] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Card header styling */
+[b-qzjki0fjqb] .mud-card-header {
+    padding: var(--spacing-4);
+}
+
+/* Card actions styling */
+[b-qzjki0fjqb] .mud-card-actions {
+    padding: var(--spacing-4);
+    padding-top: 0;
+}
+
+/* Ensure icons have proper alignment */
+[b-qzjki0fjqb] .mud-icon-root {
+    vertical-align: middle;
+}
+
+/* Button styling within cards */
+[b-qzjki0fjqb] .mud-button {
+    transition: all var(--transition-fast) var(--ease-smooth);
+}
+
+[b-qzjki0fjqb] .mud-button:hover {
+    box-shadow: var(--shadow-glow-gold);
+    transform: scale(1.05);
+}

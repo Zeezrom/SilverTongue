@@ -1,0 +1,355 @@
+@page "/settings"
+@using SilverTongue.Models
+@using SilverTongue.Services
+@inject BookmarkService BookmarkService
+@inject ProgressService ProgressService
+@inject ISnackbar Snackbar
+@inject IJSRuntime JSRuntime
+@inject NavigationManager Navigation
+
+<PageTitle>Settings - SilverTongue</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large">
+    <MudText Typo="Typo.h3" Class="mb-4" Style="color: var(--gold-500);">
+        Settings
+    </MudText>
+
+    <!-- Progress Management Section -->
+    <MudPaper Elevation="2" Class="pa-4 mb-4"
+              Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+        <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+            <MudIcon Icon="@Icons.Material.Filled.CloudDownload" Class="mr-2" />
+            Progress Management
+        </MudText>
+
+        <!-- User Guidance Alert -->
+        <MudAlert Severity="Severity.Info" Class="mb-4" aria-live="polite">
+            <MudText Typo="Typo.body2" Class="mb-2" Style="color: var(--text-on-dark);">
+                <strong>What are bookmark codes?</strong>
+            </MudText>
+            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                Bookmark codes let you backup your progress and transfer it to another device or browser.
+                Save your code somewhere safe (notes app, email, etc.). You can import this code later to restore your progress.
+            </MudText>
+            <MudText Typo="Typo.body2" Class="mt-3" Style="color: var(--text-on-dark);">
+                <strong>Use bookmark codes to:</strong>
+            </MudText>
+            <MudList T="string" Dense="true">
+                <MudListItem T="string" Icon="@Icons.Material.Filled.Backup" Style="color: var(--text-on-dark);">
+                    Backup progress regularly
+                </MudListItem>
+                <MudListItem T="string" Icon="@Icons.Material.Filled.SwapHoriz" Style="color: var(--text-on-dark);">
+                    Switch browsers
+                </MudListItem>
+                <MudListItem T="string" Icon="@Icons.Material.Filled.Devices" Style="color: var(--text-on-dark);">
+                    Transfer to another device
+                </MudListItem>
+            </MudList>
+        </MudAlert>
+
+        <!-- Export Progress Section -->
+        <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-300);">
+            Export Your Progress
+        </MudText>
+
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            Generate a bookmark code that contains your current progress. This code can be used to restore your progress on any device.
+        </MudText>
+
+        <MudAlert Severity="Severity.Warning" Class="mb-3" aria-live="polite">
+            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                <strong>LocalStorage Unavailable?</strong> If your browser doesn't support LocalStorage (incognito mode, privacy settings, or quota exceeded), use bookmark codes to backup progress manually before closing your browser. <strong>Otherwise, your progress will be lost.</strong>
+            </MudText>
+        </MudAlert>
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.FileDownload"
+                   OnClick="GenerateBookmarkCode"
+                   Disabled="@_isGenerating"
+                   aria-label="Generate bookmark code for progress export">
+            @if (_isGenerating)
+            {
+                <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                <span>Generating...</span>
+            }
+            else
+            {
+                <span>Generate Bookmark Code</span>
+            }
+        </MudButton>
+
+        @if (_codeGenerated)
+        {
+            <MudTextField @bind-Value="_bookmarkCode"
+                          Label="Your Bookmark Code"
+                          ReadOnly="true"
+                          Variant="Variant.Outlined"
+                          Lines="3"
+                          Class="mt-3"
+                          aria-label="Generated bookmark code"
+                          Style="font-family: 'Courier New', monospace; font-size: 0.875rem;" />
+
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Secondary"
+                       StartIcon="@Icons.Material.Filled.ContentCopy"
+                       OnClick="CopyToClipboard"
+                       Class="mt-2"
+                       aria-label="Copy bookmark code to clipboard">
+                Copy to Clipboard
+            </MudButton>
+        }
+    </MudPaper>
+
+    <!-- Import Progress Section -->
+    <MudPaper Elevation="2" Class="pa-4 mb-4"
+              Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+        <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+            <MudIcon Icon="@Icons.Material.Filled.CloudUpload" Class="mr-2" />
+            Import Progress
+        </MudText>
+
+        <!-- User Guidance Alert -->
+        <MudAlert Severity="Severity.Info" Class="mb-4" aria-live="polite">
+            <MudText Typo="Typo.body2" Class="mb-2" Style="color: var(--text-on-dark);">
+                <strong>Restore your progress:</strong>
+            </MudText>
+            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                Have a bookmark code? Paste it below to restore your progress.
+                You can get a bookmark code by exporting your progress from any device.
+                After importing, you'll be taken to your restored lesson and progress will be saved.
+            </MudText>
+        </MudAlert>
+
+        <MudTextField @bind-Value="_importCode"
+                      Label="Bookmark Code"
+                      Placeholder="Paste your bookmark code here"
+                      Lines="5"
+                      Variant="Variant.Outlined"
+                      Disabled="@_isImporting"
+                      aria-label="Paste bookmark code to restore progress"
+                      Style="font-family: 'Courier New', monospace; font-size: 0.875rem;"
+                      Class="mb-3" />
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.CloudUpload"
+                   OnClick="ImportBookmarkCode"
+                   Disabled="@(string.IsNullOrWhiteSpace(_importCode) || _isImporting)"
+                   aria-label="@(_isImporting ? "Importing progress, please wait" : "Import bookmark code and restore progress")">
+            @if (_isImporting)
+            {
+                <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                <span>Importing...</span>
+            }
+            else
+            {
+                <span>Import Progress</span>
+            }
+        </MudButton>
+    </MudPaper>
+
+    <!-- Other Settings (Future) -->
+    <MudPaper Elevation="2" Class="pa-4"
+              Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);">
+        <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-500);">
+            <MudIcon Icon="@Icons.Material.Filled.Settings" Class="mr-2" />
+            Other Settings
+        </MudText>
+        <MudList T="string">
+            <MudListItem T="string" Icon="@Icons.Material.Filled.Palette" Style="color: var(--text-on-dark);">
+                Customize theme preferences (Coming Soon)
+            </MudListItem>
+            <MudListItem T="string" Icon="@Icons.Material.Filled.Refresh" Style="color: var(--text-on-dark);">
+                Reset your progress (Coming Soon)
+            </MudListItem>
+        </MudList>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    // NFR-S4 Compliance: Cascading parameter receives ProgressData containing only progress state
+    // ProgressData schema contains NO PII:
+    // - version (int): Schema version
+    // - currentLesson (int): Current lesson number
+    // - completedLessons (List<int>): Completed lesson IDs
+    // - quizResults (Dictionary<int, QuizResult>): Quiz scores and pass/fail
+    // - assessments (Dictionary<string, Assessment>): Final test results
+    // - fluent (bool): Certification status
+    // - lastUpdated (DateTime): Timestamp
+    // NO user names, emails, IP addresses, or identifying information
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    // Cascading parameter for progress updates (propagates to App.razor)
+    [CascadingParameter]
+    public EventCallback<ProgressData> OnProgressChanged { get; set; }
+
+    // Local state for bookmark export functionality
+    private string _bookmarkCode = string.Empty;
+    private bool _codeGenerated = false;
+    private bool _isGenerating = false;
+
+    // Local state for bookmark import functionality
+    private string _importCode = string.Empty;
+    private bool _isImporting = false;
+
+    /// <summary>
+    /// Generates a Base64-encoded bookmark code from current ProgressData.
+    /// Validates that progress exists before generating code.
+    /// NFR-S4: BookmarkService.ExportBookmark contains only ProgressData (no PII).
+    /// Deterministic: Same ProgressData always produces same Base64 string.
+    /// </summary>
+    private void GenerateBookmarkCode()
+    {
+        try
+        {
+            _isGenerating = true;
+            StateHasChanged();
+
+            // Validate progress exists (user must have completed at least one action)
+            if (Progress == null || (Progress.CurrentLesson == 1 && Progress.CompletedLessons.Count == 0))
+            {
+                Snackbar.Add("No progress to export. Complete at least one lesson first.", Severity.Warning);
+                _isGenerating = false;
+                return;
+            }
+
+            // Generate deterministic Base64-encoded bookmark code
+            // BookmarkService.ExportBookmark serializes ProgressData to JSON, then encodes to Base64
+            // Same ProgressData will always produce the same code (deterministic requirement)
+            _bookmarkCode = BookmarkService.ExportBookmark(Progress);
+
+            if (string.IsNullOrEmpty(_bookmarkCode))
+            {
+                throw new InvalidOperationException("Failed to generate bookmark code - service returned empty result");
+            }
+
+            _codeGenerated = true;
+
+            _isGenerating = false;
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to generate bookmark code: {ex.Message}", Severity.Error);
+            _isGenerating = false;
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>
+    /// Copies the generated bookmark code to the clipboard using JavaScript interop.
+    /// Uses modern Clipboard API with fallback for older browsers (implemented in clipboard.js).
+    /// Displays success/error message via MudSnackbar.
+    /// </summary>
+    private async Task CopyToClipboard()
+    {
+        try
+        {
+            // JavaScript interop to clipboard.js
+            // Modern browsers: navigator.clipboard.writeText()
+            // Older browsers: fallback using document.execCommand('copy')
+            await JSRuntime.InvokeVoidAsync("copyToClipboard", _bookmarkCode);
+
+            // Success notification (4-second duration per Story 7.2 pattern)
+            Snackbar.Add(
+                "Bookmark code copied! Save this code to restore your progress.",
+                Severity.Success,
+                config => config.VisibleStateDuration = 4000
+            );
+        }
+        catch (Exception)
+        {
+            // Error notification with actionable guidance
+            Snackbar.Add(
+                "Failed to copy to clipboard. Please manually select and copy the code.",
+                Severity.Error
+            );
+        }
+    }
+
+    /// <summary>
+    /// Imports bookmark code and restores progress.
+    /// Validates input, calls BookmarkService, updates progress, saves to LocalStorage, navigates to restored lesson.
+    /// NFR-S4: Imported bookmark codes contain only ProgressData (no PII).
+    /// </summary>
+    private async Task ImportBookmarkCode()
+    {
+        try
+        {
+            _isImporting = true;
+            StateHasChanged();
+
+            // Validate input
+            if (string.IsNullOrWhiteSpace(_importCode))
+            {
+                Snackbar.Add("Please enter a bookmark code.", Severity.Warning);
+                _isImporting = false;
+                return;
+            }
+
+            // Call BookmarkService to import and deserialize
+            // Returns tuple: (bool success, ProgressData? data, ErrorInfo? error)
+            var (success, data, error) = BookmarkService.ImportBookmark(_importCode);
+
+            if (!success || data == null)
+            {
+                // Display error message from BookmarkService
+                // Severity based on ErrorType: Critical → Error, otherwise Warning
+                var severity = error?.Type == ErrorType.Critical ? Severity.Error : Severity.Warning;
+                Snackbar.Add(
+                    error?.Message ?? "Failed to import bookmark. Please try again.",
+                    severity,
+                    config => config.VisibleStateDuration = 6000  // 6 seconds for error messages
+                );
+                _isImporting = false;
+                return;
+            }
+
+            // Import successful - update progress through cascading callback
+            // This propagates to App.razor and updates global _progress state
+            // AutoSaveService will automatically monitor the restored progress
+
+            Console.WriteLine($"=== IMPORT: Restored progress - CurrentLesson: {data.CurrentLesson}, CompletedLessons: {string.Join(",", data.CompletedLessons)}");
+
+            if (OnProgressChanged.HasDelegate)
+            {
+                await OnProgressChanged.InvokeAsync(data);
+                Console.WriteLine("=== IMPORT: OnProgressChanged callback invoked");
+            }
+            else
+            {
+                Console.WriteLine("=== IMPORT: WARNING - OnProgressChanged callback not available!");
+            }
+
+            // Note: HandleProgressChanged in App.razor already saves to LocalStorage
+            // No need to save twice - just wait for cascade to complete
+
+            // Wait for cascade to complete and state to propagate
+            // This ensures all components receive the updated Progress parameter before navigation
+            await Task.Delay(250);
+
+            // Display success message (4-second duration per Story 7.2 pattern)
+            Snackbar.Add(
+                "Progress restored successfully! Welcome back.",
+                Severity.Success,
+                config => config.VisibleStateDuration = 4000
+            );
+
+            // Clear input field for clean state
+            _importCode = string.Empty;
+
+            // Navigate to curriculum overview so user can see all unlocked lessons
+            Console.WriteLine($"=== IMPORT: Navigating to lessons overview");
+            Navigation.NavigateTo("/lessons");
+        }
+        catch (Exception ex)
+        {
+            // Handle unexpected exceptions
+            Snackbar.Add("An unexpected error occurred. Please try again.", Severity.Error);
+            Console.Error.WriteLine($"Import error: {ex.Message}");
+            _isImporting = false;
+        }
+    }
+}

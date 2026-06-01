@@ -1,0 +1,98 @@
+.vocabulary-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-normal) ease, box-shadow var(--transition-normal) ease;
+    background: var(--surface-elevated) !important;
+    border: 1px solid var(--divider);
+}
+
+.vocabulary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-purple);
+    border-color: var(--gold-500);
+}
+
+/* Card header */
+::deep .vocabulary-card .mud-card-header {
+    background: rgba(107, 70, 193, 0.2) !important;
+    border-bottom: 1px solid var(--divider);
+    padding: 12px 16px;
+}
+
+/* Premortal word - gold */
+::deep .vocabulary-card h6 {
+    color: var(--gold-400) !important;
+    font-family: 'EB Garamond', serif;
+}
+
+/* All text - light on dark */
+::deep .vocabulary-card .mud-typography-caption,
+::deep .vocabulary-card .mud-typography-body2 {
+    color: var(--text-on-dark) !important;
+}
+
+/* Meaning chips - light text on dark surface */
+::deep .meanings-container .mud-chip,
+::deep .mud-card-content .mud-chip {
+    background: var(--surface-variant) !important;
+    color: var(--text-on-dark) !important;
+}
+
+.meanings-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Example sentences */
+.example-sentence {
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold-500);
+}
+
+::deep .example-sentence .mud-typography {
+    color: var(--text-on-dark) !important;
+}
+
+::deep .example-sentence .mud-typography:first-child {
+    color: var(--gold-400) !important;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+}
+
+::deep .example-sentence .mud-typography:last-child {
+    font-size: 0.875rem;
+}
+
+/* Section headers in expanded content */
+::deep .vocabulary-card .mud-typography-caption {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Lesson info */
+::deep .vocabulary-card .mud-typography-caption:last-child {
+    color: var(--text-disabled) !important;
+}
+
+/* Dividers */
+::deep .vocabulary-card .mud-divider {
+    border-color: var(--divider);
+}
+
+/* Expand button */
+::deep .vocabulary-card .mud-icon-button {
+    color: var(--gold-500);
+}
+
+::deep .vocabulary-card .mud-icon-button:hover {
+    background-color: rgba(236, 201, 75, 0.1);
+}
+
+/* Card content */
+::deep .mud-card-content {
+    padding: 16px;
+    flex-grow: 1;
+}

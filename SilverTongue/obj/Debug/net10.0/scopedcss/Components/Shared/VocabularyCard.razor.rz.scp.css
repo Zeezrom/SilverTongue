@@ -1,0 +1,98 @@
+.vocabulary-card[b-cm6yz8u0kl] {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-normal) ease, box-shadow var(--transition-normal) ease;
+    background: var(--surface-elevated) !important;
+    border: 1px solid var(--divider);
+}
+
+.vocabulary-card:hover[b-cm6yz8u0kl] {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-purple);
+    border-color: var(--gold-500);
+}
+
+/* Card header */
+[b-cm6yz8u0kl] .vocabulary-card .mud-card-header {
+    background: rgba(107, 70, 193, 0.2) !important;
+    border-bottom: 1px solid var(--divider);
+    padding: 12px 16px;
+}
+
+/* Premortal word - gold */
+[b-cm6yz8u0kl] .vocabulary-card h6 {
+    color: var(--gold-400) !important;
+    font-family: 'EB Garamond', serif;
+}
+
+/* All text - light on dark */
+[b-cm6yz8u0kl] .vocabulary-card .mud-typography-caption,
+[b-cm6yz8u0kl] .vocabulary-card .mud-typography-body2 {
+    color: var(--text-on-dark) !important;
+}
+
+/* Meaning chips - light text on dark surface */
+[b-cm6yz8u0kl] .meanings-container .mud-chip,
+[b-cm6yz8u0kl] .mud-card-content .mud-chip {
+    background: var(--surface-variant) !important;
+    color: var(--text-on-dark) !important;
+}
+
+.meanings-container[b-cm6yz8u0kl] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Example sentences */
+.example-sentence[b-cm6yz8u0kl] {
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold-500);
+}
+
+[b-cm6yz8u0kl] .example-sentence .mud-typography {
+    color: var(--text-on-dark) !important;
+}
+
+[b-cm6yz8u0kl] .example-sentence .mud-typography:first-child {
+    color: var(--gold-400) !important;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+}
+
+[b-cm6yz8u0kl] .example-sentence .mud-typography:last-child {
+    font-size: 0.875rem;
+}
+
+/* Section headers in expanded content */
+[b-cm6yz8u0kl] .vocabulary-card .mud-typography-caption {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Lesson info */
+[b-cm6yz8u0kl] .vocabulary-card .mud-typography-caption:last-child {
+    color: var(--text-disabled) !important;
+}
+
+/* Dividers */
+[b-cm6yz8u0kl] .vocabulary-card .mud-divider {
+    border-color: var(--divider);
+}
+
+/* Expand button */
+[b-cm6yz8u0kl] .vocabulary-card .mud-icon-button {
+    color: var(--gold-500);
+}
+
+[b-cm6yz8u0kl] .vocabulary-card .mud-icon-button:hover {
+    background-color: rgba(236, 201, 75, 0.1);
+}
+
+/* Card content */
+[b-cm6yz8u0kl] .mud-card-content {
+    padding: 16px;
+    flex-grow: 1;
+}

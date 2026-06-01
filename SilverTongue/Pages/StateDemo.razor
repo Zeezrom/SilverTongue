@@ -1,0 +1,62 @@
+@page "/state-demo"
+@using SilverTongue.Components.Examples
+
+<PageTitle>State Management Demo</PageTitle>
+
+<div class="state-demo-page">
+    <h1>Cascading Parameters State Management Demo</h1>
+
+    <div class="demo-description">
+        <p>
+            This page demonstrates the cascading parameters state management pattern implemented in Story 1.9.
+            The components below share the same <code>ProgressData</code> state through cascading parameters.
+        </p>
+        <p>
+            <strong>ProgressDisplay</strong> (below) receives state as read-only and displays current progress.
+            <strong>ProgressUpdater</strong> (below) can modify state through the <code>EventCallback</code> pattern.
+        </p>
+        <p>
+            Try clicking "Complete Current Lesson & Advance" and watch how ProgressDisplay automatically updates!
+        </p>
+    </div>
+
+    <div class="demo-grid">
+        <div class="demo-column">
+            <h2>Read-Only State Display</h2>
+            <p class="column-description">
+                This component receives <code>ProgressData</code> via <code>[CascadingParameter]</code>
+                and displays it without modification.
+            </p>
+            <ProgressDisplay />
+        </div>
+
+        <div class="demo-column">
+            <h2>State Update Controls</h2>
+            <p class="column-description">
+                This component receives both <code>ProgressData</code> and
+                <code>EventCallback&lt;ProgressData&gt;</code> via <code>[CascadingParameter]</code>.
+                It demonstrates the correct pattern: clone → modify → invoke callback.
+            </p>
+            <ProgressUpdater />
+        </div>
+    </div>
+
+    <div class="implementation-notes">
+        <h3>Implementation Notes</h3>
+        <ul>
+            <li><strong>State Owner:</strong> App.razor maintains <code>_progress</code> as component state</li>
+            <li><strong>State Distribution:</strong> <code>&lt;CascadingValue&gt;</code> provides state to all child components</li>
+            <li><strong>State Updates:</strong> Children invoke <code>EventCallback</code> to request state changes</li>
+            <li><strong>Persistence:</strong> App.razor automatically saves to LocalStorage on every update</li>
+            <li><strong>Re-rendering:</strong> All components re-render automatically when state changes</li>
+        </ul>
+        <p class="note">
+            <strong>Note:</strong> All state changes persist to LocalStorage. Refresh the page to verify persistence!
+        </p>
+    </div>
+</div>
+
+@code {
+    // This page has no code - it simply composes the example components
+    // State is managed entirely by App.razor and flows down via cascading parameters
+}

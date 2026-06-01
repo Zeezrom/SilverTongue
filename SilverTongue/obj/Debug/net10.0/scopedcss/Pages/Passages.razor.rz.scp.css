@@ -1,0 +1,66 @@
+/* Filter panel - dark surface */
+[b-ttw3a8fyrl] .mud-paper {
+    background: var(--surface-elevated) !important;
+    color: var(--text-on-dark);
+    border: 1px solid var(--divider);
+}
+
+/* Passage cards - dark theme */
+.passage-card[b-ttw3a8fyrl] {
+    cursor: pointer;
+    transition: transform var(--transition-normal) ease, box-shadow var(--transition-normal) ease;
+    background: var(--surface-elevated) !important;
+    border: 1px solid var(--divider);
+}
+
+.passage-card:hover[b-ttw3a8fyrl] {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-purple);
+    border-color: var(--gold-500);
+}
+
+/* Card header styling */
+[b-ttw3a8fyrl] .passage-card .mud-card-header {
+    background: rgba(107, 70, 193, 0.2) !important;
+    border-bottom: 1px solid var(--divider);
+    padding: var(--spacing-4);
+}
+
+/* Passage title - gold color */
+[b-ttw3a8fyrl] .passage-card .mud-card-header h6 {
+    color: var(--gold-400) !important;
+}
+
+/* Context text - readable on dark */
+[b-ttw3a8fyrl] .passage-card .mud-card-content .mud-typography {
+    color: var(--text-on-dark) !important;
+}
+
+/* Chip styling - let difficulty color through */
+[b-ttw3a8fyrl] .mud-chip {
+    color: var(--text-on-dark);
+}
+
+/* Override only for non-colored chips (Book, Type) */
+[b-ttw3a8fyrl] .passage-card .mud-chip:not([class*="mud-chip-color"]) {
+    background: var(--surface-variant);
+}
+
+/* No results state */
+[b-ttw3a8fyrl] .text-center .mud-icon-root {
+    color: var(--text-disabled);
+}
+
+[b-ttw3a8fyrl] .text-center h6 {
+    color: var(--text-on-dark) !important;
+}
+
+[b-ttw3a8fyrl] .text-center .mud-typography-body2 {
+    color: var(--text-disabled) !important;
+}
+
+/* Form elements */
+[b-ttw3a8fyrl] .mud-input-label,
+[b-ttw3a8fyrl] .mud-select .mud-input-slot {
+    color: var(--text-on-dark) !important;
+}

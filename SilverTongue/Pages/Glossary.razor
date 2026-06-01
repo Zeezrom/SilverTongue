@@ -1,0 +1,199 @@
+@page "/glossary"
+@using SilverTongue.Data
+@using SilverTongue.Models
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <MudText Typo="Typo.h3" Class="mb-2" Style="color: var(--gold-500);">
+        Premortal Glossary
+    </MudText>
+    <MudText Typo="Typo.body1" Class="mb-4" Style="color: var(--text-on-dark);">
+        Browse and search all @_filteredVocabulary.Count vocabulary words
+    </MudText>
+
+    @* Search and Filter Section *@
+    <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+        <MudGrid>
+            <MudItem xs="12" md="6">
+                <MudTextField @bind-Value="_searchQuery"
+                              Label="Search vocabulary"
+                              Placeholder="Search by Premortal word or English meaning..."
+                              Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Filled.Search"
+                              AdornmentColor="Color.Warning"
+                              Immediate="true"
+                              OnDebounceIntervalElapsed="@(async () => await FilterVocabulary())"
+                              DebounceInterval="300"
+                              Clearable="true"
+                              OnClearButtonClick="@(async () => await ClearSearch())" />
+            </MudItem>
+            <MudItem xs="12" md="3">
+                <MudSelect @bind-Value="_selectedCategory"
+                           Label="Filter by category"
+                           T="ThematicCategory?"
+                           Clearable="true"
+                           AdornmentIcon="@Icons.Material.Filled.Category"
+                           Adornment="Adornment.Start"
+                           AdornmentColor="Color.Warning">
+                    <MudSelectItem Value="@((ThematicCategory?)null)">All Categories</MudSelectItem>
+                    @foreach (var category in Enum.GetValues<ThematicCategory>())
+                    {
+                        <MudSelectItem Value="@((ThematicCategory?)category)">@GetCategoryDisplayName(category)</MudSelectItem>
+                    }
+                </MudSelect>
+            </MudItem>
+            <MudItem xs="12" md="3">
+                <MudSelect @bind-Value="_sortOrder"
+                           Label="Sort by"
+                           T="string"
+                           AdornmentIcon="@Icons.Material.Filled.Sort"
+                           Adornment="Adornment.Start"
+                           AdornmentColor="Color.Warning">
+                    <MudSelectItem Value="@("alphabetical")">Alphabetical</MudSelectItem>
+                    <MudSelectItem Value="@("category")">Category</MudSelectItem>
+                    <MudSelectItem Value="@("lesson")">Lesson Order</MudSelectItem>
+                </MudSelect>
+            </MudItem>
+        </MudGrid>
+    </MudPaper>
+
+    @* Results Count *@
+    @if (!string.IsNullOrWhiteSpace(_searchQuery) || _selectedCategory.HasValue)
+    {
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+            Showing @_filteredVocabulary.Count of @_allVocabulary.Count words
+        </MudText>
+    }
+
+    @* Vocabulary Grid *@
+    @if (_filteredVocabulary.Any())
+    {
+        <MudGrid>
+            @foreach (var entry in _filteredVocabulary)
+            {
+                <MudItem xs="12" sm="6" md="4" lg="3">
+                    <VocabularyCard Entry="@entry" />
+                </MudItem>
+            }
+        </MudGrid>
+    }
+    else
+    {
+        <MudPaper Elevation="0" Class="pa-8 text-center" Style="background: transparent;">
+            <MudIcon Icon="@Icons.Material.Filled.SearchOff" Size="Size.Large" Style="color: var(--text-disabled);" />
+            <MudText Typo="Typo.h6" Class="mt-2" Style="color: var(--text-on-dark);">
+                No vocabulary found
+            </MudText>
+            <MudText Typo="Typo.body2" Style="color: var(--text-disabled);">
+                Try adjusting your search or filters
+            </MudText>
+        </MudPaper>
+    }
+</MudContainer>
+
+@code {
+    [Inject]
+    private NavigationManager NavigationManager { get; set; } = null!;
+
+    private List<VocabularyEntry> _allVocabulary = new();
+    private List<VocabularyEntry> _filteredVocabulary = new();
+    private string _searchQuery = string.Empty;
+    private ThematicCategory? _selectedCategory = null;
+    private string _sortOrder = "alphabetical";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _allVocabulary = VocabularyData.GetAllVocabulary();
+        _filteredVocabulary = _allVocabulary.ToList();
+
+        // Check for search query parameter
+        var uri = new Uri(NavigationManager.Uri);
+        var query = System.Web.HttpUtility.ParseQueryString(uri.Query);
+        var searchParam = query["search"];
+
+        if (!string.IsNullOrWhiteSpace(searchParam))
+        {
+            _searchQuery = searchParam;
+        }
+
+        ApplySorting();
+
+        if (!string.IsNullOrWhiteSpace(_searchQuery))
+        {
+            await FilterVocabulary();
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await FilterVocabulary();
+    }
+
+    private async Task FilterVocabulary()
+    {
+        await Task.Run(() =>
+        {
+            _filteredVocabulary = _allVocabulary;
+
+            // Apply search filter
+            if (!string.IsNullOrWhiteSpace(_searchQuery))
+            {
+                var query = _searchQuery.Trim().ToLowerInvariant();
+                _filteredVocabulary = _filteredVocabulary.Where(v =>
+                    v.PremortalWord.ToLowerInvariant().Contains(query) ||
+                    v.Meanings.Any(m => m.ToLowerInvariant().Contains(query)) ||
+                    v.Pronunciation.ToLowerInvariant().Contains(query)
+                ).ToList();
+            }
+
+            // Apply category filter
+            if (_selectedCategory.HasValue)
+            {
+                _filteredVocabulary = _filteredVocabulary
+                    .Where(v => v.ThematicCategory == _selectedCategory.Value)
+                    .ToList();
+            }
+
+            ApplySorting();
+        });
+
+        StateHasChanged();
+    }
+
+    private void ApplySorting()
+    {
+        _filteredVocabulary = _sortOrder switch
+        {
+            "alphabetical" => _filteredVocabulary.OrderBy(v => v.PremortalWord).ToList(),
+            "category" => _filteredVocabulary
+                .OrderBy(v => v.ThematicCategory)
+                .ThenBy(v => v.PremortalWord)
+                .ToList(),
+            "lesson" => _filteredVocabulary
+                .OrderBy(v => v.IntroducedInLesson ?? int.MaxValue)
+                .ThenBy(v => v.PremortalWord)
+                .ToList(),
+            _ => _filteredVocabulary.OrderBy(v => v.PremortalWord).ToList()
+        };
+    }
+
+    private async Task ClearSearch()
+    {
+        _searchQuery = string.Empty;
+        await FilterVocabulary();
+    }
+
+    private string GetCategoryDisplayName(ThematicCategory category)
+    {
+        return category switch
+        {
+            ThematicCategory.PeopleAndBeings => "People & Beings",
+            ThematicCategory.NatureAndElements => "Nature & Elements",
+            ThematicCategory.EmotionsAndMind => "Emotions & Mind",
+            ThematicCategory.ObjectsAndTools => "Objects & Tools",
+            ThematicCategory.SocietyAndCulture => "Society & Culture",
+            ThematicCategory.QualitiesAndDescriptions => "Qualities & Descriptions",
+            ThematicCategory.NumbersAndQuantities => "Numbers & Quantities",
+            _ => category.ToString()
+        };
+    }
+}

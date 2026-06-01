@@ -1,0 +1,205 @@
+╔════════════════════════════════════════════════════════════════╗
+║  COVER DESIGN SPECIFICATIONS - 5×8 BOOK                        ║
+╚════════════════════════════════════════════════════════════════╝
+
+Your textbook in Word format needs to be checked for final page count.
+Here's how to calculate your cover dimensions:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1: GET YOUR PAGE COUNT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After formatting your Word doc to 5×8:
+
+1. Open: Premortal_Language_Textbook.docx
+2. Go to: File → Info
+3. Look at: Pages: [X pages]
+4. Note this number!
+
+ESTIMATED: 250-350 pages (based on 300 words and exercises)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2: CALCULATE SPINE WIDTH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Formula: (Page Count ÷ 2) × 0.002252 = Spine Width in inches
+
+Examples:
+- 250 pages = (250 ÷ 2) × 0.002252 = 0.28" spine
+- 300 pages = (300 ÷ 2) × 0.002252 = 0.34" spine
+- 350 pages = (350 ÷ 2) × 0.002252 = 0.39" spine
+- 400 pages = (400 ÷ 2) × 0.002252 = 0.45" spine
+
+Your spine width: ____________ inches (fill in after calculating)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3: FULL COVER DIMENSIONS (with bleed)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BLEED: 0.125" on all sides (print extends beyond trim line)
+
+Front Cover (with bleed):
+   Width:  5" + 0.25" (bleed both sides) = 5.25"
+   Height: 8" + 0.25" (bleed both sides) = 8.25"
+
+Spine:
+   Width:  [Your spine width from Step 2]
+   Height: 8.25" (matches cover height)
+
+Back Cover (with bleed):
+   Width:  5.25" (same as front)
+   Height: 8.25" (same as front)
+
+TOTAL COVER WIDTH:
+   5.25" (front) + [spine width] + 5.25" (back) = _______"
+
+Examples:
+- 300 pages: 5.25 + 0.34 + 5.25 = 10.84" total width
+- 350 pages: 5.25 + 0.39 + 5.25 = 10.89" total width
+
+TOTAL COVER HEIGHT: 8.25" (always the same)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COVER TEMPLATE DIMENSIONS (Your Design Canvas)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Create your cover at:
+
+Width:  10.84" to 10.89" (depends on page count)
+Height: 8.25"
+DPI:    300 (high quality for print)
+Color:  CMYK (for printing) or RGB (for digital)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SAFE ZONES (Where to Place Important Elements)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────────────────────┐
+│ BLEED 0.125"                                                │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │ TRIM LINE (5×8)                                       │  │
+│  │  ┌─────────────────────────────────────────────────┐  │  │
+│  │  │ SAFE ZONE (0.25" from trim)                     │  │  │
+│  │  │                                                  │  │  │
+│  │  │  • Place text here                              │  │  │
+│  │  │  • Important graphics here                      │  │  │
+│  │  │  • Title, author name here                      │  │  │
+│  │  │                                                  │  │  │
+│  │  └─────────────────────────────────────────────────┘  │  │
+│  └───────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+
+Front Cover Safe Zone: 4.5" × 7.5" (centered)
+Spine Safe Zone: Keep text 0.0625" from spine edges
+Back Cover Safe Zone: 4.5" × 7.5" (with barcode area bottom right)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BARCODE PLACEMENT (if needed)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Back cover, bottom right corner:
+- Reserve area: 2" wide × 1.2" tall
+- Distance from trim: 0.25" from edges
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COVER DESIGN TIPS FOR FANTASY TEXTBOOK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Front Cover Must-Haves:
+✓ Title: "PREMORTAL LANGUAGE" (large, bold)
+✓ Subtitle: "A Comprehensive Textbook"
+✓ Tagline: "The Language of the Heavens"
+✓ Author: "Matt Taylor"
+✓ Fantasy imagery (elements, celestial bodies, mystical symbols)
+✓ Premortal word or phrase (e.g., "Le'et lue set")
+
+Spine Must-Haves (if spine > 0.3"):
+✓ Title (readable when on shelf)
+✓ Author name
+✓ Top-to-bottom orientation (standard)
+
+Back Cover Must-Haves:
+✓ Book description (150-200 words)
+✓ Key features (300 words, 12 chapters, etc.)
+✓ Testimonial or quote (optional)
+✓ Barcode area (if selling)
+✓ Author info (optional)
+✓ Publisher/website (optional)
+
+Color Palette Suggestions for Fantasy:
+• Deep blues (celestial/magical)
+• Gold/bronze (ancient/sacred)
+• Deep purple (mystical)
+• Black/dark gray (sophistication)
+• Cream/aged paper (ancient text feel)
+
+Typography:
+• Serif fonts (Garamond, Trajan, Cinzel) for elegant feel
+• Or fantasy fonts (but keep readable!)
+• Metallic effects (gold foil look)
+
+Imagery Ideas:
+• Six elemental symbols in circle
+• Celestial sky with stars/moons
+• Ancient ruins or pillars
+• Glowing runes/glyphs
+• Mystical light rays
+• Sacred geometry
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DESIGN TOOLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Recommended:
+• Canva Pro - Book cover templates, easy to use
+• Adobe InDesign - Professional, precise control
+• Affinity Publisher - One-time purchase alternative
+• BookBrush - Designed specifically for book covers
+
+Free Options:
+• Canva Free - Limited but functional
+• GIMP + Scribus - Open source combo
+
+Stock Images:
+• Unsplash.com (free, high quality)
+• Pexels.com (free)
+• Adobe Stock (paid, professional)
+• MidJourney/DALL-E (AI-generated fantasy art)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EXPORT SPECIFICATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For Print-on-Demand (KDP, IngramSpark):
+• File type: PDF
+• Resolution: 300 DPI minimum
+• Color mode: CMYK (preferred) or RGB
+• Bleed: 0.125" all sides
+• No crop marks (they add them)
+
+For Professional Printer:
+• File type: PDF or TIFF
+• Resolution: 300 DPI
+• Color mode: CMYK + Pantone (if special colors)
+• Bleed: 0.125" (or their spec)
+• Ask for their template!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Book Size: 5" × 8"
+Cover Size: ~10.85" × 8.25" (exact width depends on page count)
+Front/Back: 5.25" × 8.25" each
+Spine: Calculate using page count
+Bleed: 0.125" all sides
+Safe Zone: 0.25" from trim
+Resolution: 300 DPI
+Color Mode: CMYK for print, RGB for digital
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Your fantasy textbook deserves a stunning cover!
+Make it mystical, make it professional, make it shine! ✨
+
+Le'et lue set! (Light be with you!)

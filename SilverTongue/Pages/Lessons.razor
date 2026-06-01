@@ -1,0 +1,145 @@
+@page "/lessons"
+@using SilverTongue.Models
+@using SilverTongue.Data
+@using SilverTongue.Services
+@inject ProgressService ProgressService
+@inject ISnackbar Snackbar
+@inject IJSRuntime JSRuntime
+@inject NavigationManager Navigation
+
+<MudContainer MaxWidth="MaxWidth.Large">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <MudText Typo="Typo.h3" Style="color: var(--gold-500);">
+            Curriculum Overview
+        </MudText>
+        <MudButton OnClick="@ConfirmResetProgress"
+                   Color="Color.Error"
+                   Variant="Variant.Outlined"
+                   StartIcon="@Icons.Material.Filled.RestartAlt"
+                   Size="Size.Small">
+            Reset Progress
+        </MudButton>
+    </div>
+
+    <!-- Progress Visualization -->
+    <div class="progress-sticky-header">
+        <ProgressVisualization />
+    </div>
+
+    <!-- Lesson Cards -->
+    <div class="lessons-scrollable-container">
+    @foreach (var lesson in _lessons)
+    {
+        var isCompleted = Progress.CompletedLessons.Contains(lesson.Id);
+        var isCurrent = Progress.CurrentLesson == lesson.Id;
+        var isLocked = lesson.Id > Progress.CurrentLesson;
+
+        <MudCard Class="mb-4"
+                 Style="background: rgba(45, 33, 64, 0.8);
+                        color: var(--text-on-dark);
+                        border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudCardHeader>
+                <CardHeaderContent>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        @if (isCompleted)
+                        {
+                            <span @onclick="@(() => NavigateToLesson(lesson.Id))" style="cursor: pointer; display: flex; align-items: center;">
+                                <MudIcon Icon="@Icons.Material.Filled.CheckCircle"
+                                         Color="Color.Success"
+                                         Size="Size.Medium" />
+                            </span>
+                        }
+                        else if (isCurrent)
+                        {
+                            <span @onclick="@(() => NavigateToLesson(lesson.Id))" style="cursor: pointer; display: flex; align-items: center;">
+                                <MudIcon Icon="@Icons.Material.Filled.PlayArrow"
+                                         Style="color: var(--gold-500);"
+                                         Size="Size.Medium" />
+                            </span>
+                        }
+                        else if (isLocked)
+                        {
+                            <MudIcon Icon="@Icons.Material.Filled.Lock"
+                                     Style="color: var(--neutral-gray);"
+                                     Size="Size.Medium" />
+                        }
+                        <MudText Typo="Typo.h6" Style="color: var(--text-on-dark);">
+                            Lesson @lesson.Id: @lesson.Title
+                        </MudText>
+                    </div>
+                </CardHeaderContent>
+            </MudCardHeader>
+            <MudCardActions>
+                @if (!isLocked)
+                {
+                    <MudButton Href="@($"/lessons/{lesson.Id}")"
+                               Color="Color.Primary"
+                               Variant="Variant.Filled">
+                        @(isCurrent ? "Continue Lesson" : "View Lesson")
+                    </MudButton>
+                }
+                else
+                {
+                    <MudText Typo="Typo.body2" Style="color: var(--neutral-gray); font-style: italic;">
+                        Complete previous lesson to unlock
+                    </MudText>
+                }
+            </MudCardActions>
+        </MudCard>
+    }
+    </div>
+</MudContainer>
+
+@code {
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    private IReadOnlyList<Lesson> _lessons = new List<Lesson>();
+
+    protected override void OnInitialized()
+    {
+        _lessons = LessonData.GetAllLessons();
+    }
+
+    private void NavigateToLesson(int lessonId)
+    {
+        Navigation.NavigateTo($"/lessons/{lessonId}");
+    }
+
+    private async Task ConfirmResetProgress()
+    {
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm",
+            "⚠️ Reset All Progress?\n\nThis will permanently delete all lesson progress, quiz scores, and achievements. This action cannot be undone.\n\nAre you sure you want to reset everything?");
+
+        if (confirmed)
+        {
+            await ResetProgress();
+        }
+    }
+
+    private async Task ResetProgress()
+    {
+        // Reset all progress data
+        Progress.CurrentLesson = 1;
+        Progress.CompletedLessons.Clear();
+        Progress.QuizResults.Clear();
+        Progress.UnlockedAchievements.Clear();
+        Progress.LastUpdated = DateTime.UtcNow;
+        Progress.FirstAccessDate = DateTime.UtcNow;
+        Progress.TotalMinutesSpent = 0;
+        Progress.PassagesRead.Clear();
+
+        // Save the reset progress
+        var (success, error) = await ProgressService.SaveProgressAsync(Progress);
+
+        if (success)
+        {
+            Snackbar.Add("Progress has been reset successfully.", Severity.Success);
+            StateHasChanged();
+        }
+        else
+        {
+            Snackbar.Add($"Failed to reset progress: {error}", Severity.Error);
+        }
+    }
+}

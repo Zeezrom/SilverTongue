@@ -1,0 +1,163 @@
+/* Exercise Base Component Styles
+   ========================================================================== */
+
+/* Button Group Layout */
+.button-group[b-m0937nqig3] {
+    display: flex;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-4);
+}
+
+/* Feedback Animation */
+[b-m0937nqig3] .mud-alert {
+    animation: slideDown-b-m0937nqig3 var(--transition-fast) var(--ease-smooth);
+}
+
+@keyframes slideDown-b-m0937nqig3 {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    [b-m0937nqig3] .mud-alert {
+        animation: none;
+    }
+}
+
+/* Input Field Styling - Aggressive overrides for MudBlazor TextField */
+[b-m0937nqig3] .exercise-input {
+    background: rgba(45, 33, 64, 0.4) !important;
+}
+
+/* Grammar Dropdown (MudSelect) Styling */
+[b-m0937nqig3] .grammar-select {
+    background: rgba(45, 33, 64, 0.4) !important;
+}
+
+[b-m0937nqig3] .grammar-select .mud-input-root input,
+[b-m0937nqig3] .grammar-select .mud-input-root .mud-input {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+[b-m0937nqig3] .grammar-select label,
+[b-m0937nqig3] .grammar-select .mud-input-label {
+    color: #ecc94b !important;
+}
+
+/* Dropdown menu items (popover) */
+[b-m0937nqig3] .mud-popover .mud-list {
+    background: rgba(45, 33, 64, 0.95) !important;
+    border: 1px solid rgba(236, 201, 75, 0.3);
+}
+
+[b-m0937nqig3] .mud-popover .mud-list-item {
+    color: #f5f5f5 !important;
+}
+
+[b-m0937nqig3] .mud-popover .mud-list-item:hover {
+    background: rgba(236, 201, 75, 0.2) !important;
+}
+
+[b-m0937nqig3] .mud-popover .mud-list-item.mud-selected {
+    background: rgba(236, 201, 75, 0.3) !important;
+    color: #ecc94b !important;
+}
+
+/* Target all possible input element paths - AGGRESSIVE */
+[b-m0937nqig3] .exercise-input input,
+[b-m0937nqig3] .exercise-input .mud-input,
+[b-m0937nqig3] .exercise-input .mud-input-root input,
+[b-m0937nqig3] .exercise-input .mud-input-slot input,
+[b-m0937nqig3] .exercise-input .mud-input-root .mud-input,
+[b-m0937nqig3] .exercise-input input[type="text"],
+[b-m0937nqig3] .exercise-input textarea,
+[b-m0937nqig3] .mud-input-root-text input {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+/* Additional fallback for any input inside the card */
+[b-m0937nqig3] .mud-card input {
+    color: #f5f5f5 !important;
+    -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+[b-m0937nqig3] .exercise-input label,
+[b-m0937nqig3] .exercise-input .mud-input-label,
+[b-m0937nqig3] .exercise-input .mud-input-label-text {
+    color: #ecc94b !important;
+}
+
+[b-m0937nqig3] .exercise-input fieldset,
+[b-m0937nqig3] .exercise-input .mud-input-outlined-border {
+    border-color: rgba(236, 201, 75, 0.3) !important;
+}
+
+[b-m0937nqig3] .exercise-input:hover fieldset,
+[b-m0937nqig3] .exercise-input:hover .mud-input-outlined-border {
+    border-color: rgba(236, 201, 75, 0.5) !important;
+}
+
+[b-m0937nqig3] .exercise-input.mud-input-focused fieldset,
+[b-m0937nqig3] .exercise-input.mud-input-focused .mud-input-outlined-border {
+    border-color: #ecc94b !important;
+}
+
+/* Submit Button - Visible even when disabled */
+[b-m0937nqig3] .submit-button {
+    background-color: rgba(236, 201, 75, 0.9) !important;
+    color: rgba(45, 33, 64, 1) !important;
+}
+
+/* Disabled state - still visible but slightly dimmed */
+[b-m0937nqig3] .submit-button:disabled,
+[b-m0937nqig3] .submit-button.mud-disabled {
+    background-color: rgba(236, 201, 75, 0.5) !important;
+    color: rgba(45, 33, 64, 0.7) !important;
+    opacity: 1 !important;
+}
+
+/* Enabled/hover state - brighter */
+[b-m0937nqig3] .submit-button:not(:disabled):hover {
+    background-color: rgba(236, 201, 75, 1) !important;
+    color: rgba(45, 33, 64, 1) !important;
+}
+
+/* Tablet: Wider exercises with margins */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .exercise-container[b-m0937nqig3],
+    [b-m0937nqig3] .mud-card {
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Desktop: Comfortable exercise width, centered */
+@media (min-width: 1024px) {
+    .exercise-container[b-m0937nqig3],
+    [b-m0937nqig3] .mud-card {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .button-group[b-m0937nqig3] {
+        flex-direction: column;
+    }
+
+    .button-group > *[b-m0937nqig3] {
+        width: 100%;
+    }
+}

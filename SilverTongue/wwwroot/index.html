@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn the Premortal language with interactive lessons, exercises, and quizzes. Master ~200 vocabulary words and achieve fluency certification." />
+    <meta name="theme-color" content="#9333EA" />
+
+    <!-- Open Graph meta tags for social sharing -->
+    <meta property="og:title" content="SilverTongue - Learn the Premortal Language" />
+    <meta property="og:description" content="Interactive language learning platform with exercises, quizzes, and certification." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icon-192.png" />
+
+    <title>SilverTongue - Learn the Premortal Language</title>
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+
+    <!-- Google Fonts preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- MudBlazor CSS (load first for overrides) -->
+    <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts: Cinzel (headings), Inter (UI/body), EB Garamond (Premortal) -->
+    <!-- font-display=swap enables immediate text rendering with fallback fonts (Story 9.3) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Critical CSS inlined for FCP optimization (Story 9.3) -->
+    <style>
+        /* Loading Progress - Critical above-the-fold styles */
+        .loading-progress {
+            position: absolute;
+            display: block;
+            width: 8rem;
+            height: 8rem;
+            inset: 20vh 0 auto 0;
+            margin: 0 auto 0 auto;
+        }
+        .loading-progress circle {
+            fill: none;
+            stroke: #e0e0e0;
+            stroke-width: 0.6rem;
+            transform-origin: 50% 50%;
+            transform: rotate(-90deg);
+        }
+        .loading-progress circle:last-child {
+            stroke: #1b6ec2;
+            stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+            transition: stroke-dasharray 0.05s ease-in-out;
+        }
+        .loading-progress-text {
+            position: absolute;
+            text-align: center;
+            font-weight: bold;
+            inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+        }
+        .loading-progress-text:after {
+            content: var(--blazor-load-percentage-text, "Loading");
+        }
+    </style>
+
+    <!-- Custom app CSS (after MudBlazor) -->
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="SilverTongue.styles.css" rel="stylesheet" />
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+
+    <!-- Blazor WASM bootstrap (load first) -->
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+
+    <!-- MudBlazor JS (load after Blazor runtime) -->
+    <script src="_content/MudBlazor/MudBlazor.min.js"></script>
+
+    <!-- SilverTongue lifecycle hooks (auto-save on page close) -->
+    <script src="js/lifecycle.js"></script>
+
+    <!-- Clipboard utility for bookmark code export -->
+    <script src="js/clipboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+@using SilverTongue.Models
+
+<div class="progress-updater">
+    <h3>Lesson Progress Control</h3>
+    <div class="current-lesson-info">
+        <p><strong>Current Lesson:</strong> @Progress.CurrentLesson</p>
+        <p><strong>Completed:</strong> @Progress.CompletedLessons.Count lessons</p>
+    </div>
+
+    <div class="actions">
+        <button class="btn-primary" @onclick="AdvanceLesson" disabled="@_isUpdating">
+            @if (_isUpdating)
+            {
+                <span>Advancing...</span>
+            }
+            else
+            {
+                <span>Complete Current Lesson & Advance</span>
+            }
+        </button>
+
+        <button class="btn-secondary" @onclick="ResetProgress" disabled="@_isUpdating">
+            Reset to Lesson 1
+        </button>
+
+        <button class="btn-secondary" @onclick="MarkFluent" disabled="@(_isUpdating || Progress.Fluent)">
+            @if (Progress.Fluent)
+            {
+                <span>✓ Already Fluent!</span>
+            }
+            else
+            {
+                <span>Mark as Fluent</span>
+            }
+        </button>
+    </div>
+
+    @if (_lastAction != null)
+    {
+        <div class="action-feedback">
+            <p>✓ @_lastAction</p>
+        </div>
+    }
+</div>
+
+@code {
+    /// <summary>
+    /// Receives progress data from parent component via cascading parameter.
+    /// This is read-only access - we do NOT mutate this object directly.
+    /// </summary>
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    /// <summary>
+    /// Receives the callback to request state updates from parent component.
+    /// This is the CORRECT way to update cascading state.
+    /// </summary>
+    [CascadingParameter]
+    public EventCallback<ProgressData> OnProgressChanged { get; set; }
+
+    private bool _isUpdating = false;
+    private string? _lastAction;
+
+    /// <summary>
+    /// Advances to the next lesson by:
+    /// 1. Cloning the current ProgressData
+    /// 2. Adding current lesson to CompletedLessons
+    /// 3. Incrementing CurrentLesson
+    /// 4. Invoking the parent callback to update state
+    /// </summary>
+    private async Task AdvanceLesson()
+    {
+        _isUpdating = true;
+        _lastAction = null;
+        StateHasChanged();
+
+        try
+        {
+            // CRITICAL: Clone the progress object (do not mutate directly)
+            var updatedProgress = CloneProgress(Progress);
+
+            // Add current lesson to completed list if not already present
+            if (!updatedProgress.CompletedLessons.Contains(Progress.CurrentLesson))
+            {
+                updatedProgress.CompletedLessons.Add(Progress.CurrentLesson);
+            }
+
+            // Increment to next lesson
+            updatedProgress.CurrentLesson++;
+            updatedProgress.LastUpdated = DateTime.UtcNow;
+
+            // Invoke the callback to update state in parent
+            await OnProgressChanged.InvokeAsync(updatedProgress);
+
+            _lastAction = $"Advanced to Lesson {updatedProgress.CurrentLesson}";
+        }
+        finally
+        {
+            _isUpdating = false;
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>
+    /// Resets progress back to lesson 1 by cloning and updating state.
+    /// </summary>
+    private async Task ResetProgress()
+    {
+        _isUpdating = true;
+        _lastAction = null;
+        StateHasChanged();
+
+        try
+        {
+            var updatedProgress = CloneProgress(Progress);
+            updatedProgress.CurrentLesson = 1;
+            updatedProgress.CompletedLessons.Clear();
+            updatedProgress.Fluent = false;
+            updatedProgress.LastUpdated = DateTime.UtcNow;
+
+            await OnProgressChanged.InvokeAsync(updatedProgress);
+
+            _lastAction = "Progress reset to Lesson 1";
+        }
+        finally
+        {
+            _isUpdating = false;
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>
+    /// Marks the user as fluent by cloning and updating state.
+    /// </summary>
+    private async Task MarkFluent()
+    {
+        _isUpdating = true;
+        _lastAction = null;
+        StateHasChanged();
+
+        try
+        {
+            var updatedProgress = CloneProgress(Progress);
+            updatedProgress.Fluent = true;
+            updatedProgress.LastUpdated = DateTime.UtcNow;
+
+            await OnProgressChanged.InvokeAsync(updatedProgress);
+
+            _lastAction = "Marked as fluent!";
+        }
+        finally
+        {
+            _isUpdating = false;
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>
+    /// Creates a deep clone of ProgressData to avoid mutating the cascading parameter.
+    /// This is CRITICAL for proper state management with cascading parameters.
+    /// </summary>
+    private ProgressData CloneProgress(ProgressData source)
+    {
+        return new ProgressData
+        {
+            Version = source.Version,
+            CurrentLesson = source.CurrentLesson,
+            CompletedLessons = new List<int>(source.CompletedLessons),
+            QuizResults = new Dictionary<int, QuizResult>(source.QuizResults),
+            Assessments = new Dictionary<string, Assessment>(source.Assessments),
+            Fluent = source.Fluent,
+            LastUpdated = source.LastUpdated
+        };
+    }
+}

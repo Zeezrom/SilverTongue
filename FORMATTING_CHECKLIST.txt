@@ -1,0 +1,283 @@
+╔════════════════════════════════════════════════════════════════╗
+║  PROFESSIONAL FORMATTING CHECKLIST - 5×8 TEXTBOOK             ║
+║  Print this and check off as you complete each step!          ║
+╚════════════════════════════════════════════════════════════════╝
+
+Date Started: _______________  Target Completion: _______________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 1: PAGE SETUP (30 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Set page size to 5" × 8"
+  Layout → Size → More Paper Sizes
+
+☐ Set mirror margins
+  Top: 0.75", Bottom: 0.75"
+  Inside: 1.0", Outside: 0.625", Gutter: 0.125"
+
+☐ Select "Mirror margins" in Multiple Pages dropdown
+
+☐ Verify entire document is now 5×8 format
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 2: TYPOGRAPHY (45 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Set body text font: Garamond, 10pt
+  Select all (Ctrl+A) → Home tab
+
+☐ Set line spacing to 1.15
+
+☐ Set alignment to Justified
+
+☐ Modify Heading 1 style (Chapter Titles)
+  Font: Garamond, 18pt, Bold, Dark Blue
+  Page break before: ✓ ON
+
+☐ Modify Heading 2 style (Major Sections)
+  Font: Garamond, 14pt, Bold, Medium Blue
+
+☐ Modify Heading 3 style (Subsections)
+  Font: Garamond, 12pt, Bold Italic, Dark Gray
+
+☐ Create "Premortal Example" style
+  Font: Consolas, 9pt, Light gray background
+
+☐ Create "Exercise" style
+  Font: Garamond, 10pt, Light yellow/blue background
+
+☐ Apply styles throughout document
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 3: SECTION BREAKS (15 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Insert section break before Chapter 1
+  Layout → Breaks → Next Page
+
+☐ Insert section break before Appendices
+
+☐ Verify chapters already break to new pages
+  (Should be automatic from Heading 1 style)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 4: PAGE NUMBERS (30 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Front matter: Roman numerals (i, ii, iii)
+  Double-click footer → Insert Page Number → Format
+
+☐ Main content: Arabic numerals (1, 2, 3)
+  Uncheck "Link to Previous" → Restart at 1
+
+☐ Verify page numbers on all pages
+
+☐ Check first page of chapters (should have no page number)
+  Different First Page option
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 5: HEADERS & FOOTERS (45 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Enable "Different Odd & Even Pages"
+
+☐ Left pages (even): "Page # | Premortal Language Textbook"
+  Font: 9pt italic
+
+☐ Right pages (odd): "Chapter Name | Page #"
+  Font: 9pt italic
+
+☐ First page of each chapter: No header
+  Different First Page option
+
+☐ Verify headers on all sections
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 6: TABLES (45 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Apply consistent table style to all tables
+  Grid Table 1 Light - Accent 1
+
+☐ Format vocabulary tables:
+  - Header row: Bold, light blue background
+  - Body: 9.5pt font
+  - Alternating rows: Light gray
+
+☐ AutoFit all tables to contents
+  Right-click → AutoFit → AutoFit to Contents
+
+☐ Check all tables fit within page width
+
+☐ Align tables consistently (usually center)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 7: SPECIAL ELEMENTS (30 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Format exercise boxes
+  Background: Light yellow, Border: Gold
+
+☐ Format cultural note callouts
+  Background: Light blue, Border: Dark blue, Icon: 📖
+
+☐ Format Premortal examples consistently
+  Monospace font, gray background
+
+☐ Style pronunciation guides
+  (parentheses), italic, 9pt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 8: TABLE OF CONTENTS (20 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Insert automatic Table of Contents
+  References → Table of Contents → Custom
+
+☐ Set to 3 levels deep
+
+☐ Right-align page numbers with dot leader
+
+☐ Title "Table of Contents": 16pt bold, centered
+
+☐ Put TOC on its own page
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 9: FRONT MATTER (30 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Create beautiful title page
+  Title, subtitle, author, year, centered
+
+☐ Create copyright page (page ii)
+  Copyright info, rights, ISBN area
+
+☐ Verify title page is page i (Roman numeral)
+
+☐ Add decorative elements (optional)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 10: ADVANCED POLISH (30 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Enable widow/orphan control
+  Paragraph → Line and Page Breaks tab
+
+☐ Turn on automatic hyphenation
+  Layout → Hyphenation → Automatic
+
+☐ Enable smart quotes
+  File → Options → Proofing → AutoCorrect Options
+
+☐ Add drop caps to chapter openings (optional)
+  Insert → Drop Cap
+
+☐ Add decorative lines under chapter titles (optional)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 11: QUALITY CONTROL (45 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Check page size (all pages 5×8)
+
+☐ Check margins (no text cut off)
+
+☐ Check page numbers (all present and correct)
+
+☐ Check headers/footers (correct on all pages)
+
+☐ Check table formatting (all consistent)
+
+☐ Check no orphans/widows
+
+☐ Check no extra blank pages
+
+☐ Spell check entire document (F7)
+
+☐ Manual proofread (at least front matter and Chapter 1)
+
+☐ Check all special characters display correctly
+  (apostrophes in Premortal words)
+
+☐ Print preview (Ctrl+P) - does it look good?
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 12: FINAL EXPORT (15 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Save master Word file
+  Premortal_Language_Textbook_MASTER.docx
+
+☐ Export print-ready PDF
+  File → Save As → PDF
+
+☐ Name: Premortal_Language_Textbook_PRINT_READY.pdf
+
+☐ Check PDF opens correctly
+
+☐ Check PDF page size is 5×8
+
+☐ Check fonts embedded
+
+☐ Check colors look good
+
+☐ Note final page count: _______ pages
+
+☐ Calculate spine width: _______ inches
+  (Page count ÷ 2) × 0.002252
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BONUS: COVER DESIGN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Calculate cover dimensions using spine width
+
+☐ Design front cover (fantasy imagery, title, author)
+
+☐ Design spine (title, author)
+
+☐ Design back cover (description, barcode area)
+
+☐ Include 0.125" bleed on all sides
+
+☐ Keep important elements in safe zone
+
+☐ Export cover at 300 DPI
+
+☐ Save as PDF or high-res image
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TIME TRACKING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Session 1: _____ mins (Date: _______)
+Session 2: _____ mins (Date: _______)
+Session 3: _____ mins (Date: _______)
+Session 4: _____ mins (Date: _______)
+
+Total time: _____ hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NOTES & ISSUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Write down any issues or things to remember:
+
+__________________________________________________________________
+
+__________________________________________________________________
+
+__________________________________________________________________
+
+__________________________________________________________________
+
+__________________________________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ FINAL CHECK: I'm proud of this textbook! ✨
+
+Completion Date: _______________
+
+Le'et lue set! (Light be with you!)

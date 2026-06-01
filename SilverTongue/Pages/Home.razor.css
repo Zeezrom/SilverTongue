@@ -1,0 +1,357 @@
+/* Landing Page - SilverTongue Home
+   ========================================================================== */
+
+.landing-page {
+    width: 100%;
+}
+
+/* Hero Section
+   ========================================================================== */
+
+.hero-section {
+    padding: var(--spacing-8) 0;
+    background: linear-gradient(135deg, rgba(107, 70, 193, 0.2) 0%, rgba(45, 33, 64, 0.3) 100%);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--spacing-7);
+}
+
+.hero-title {
+    color: var(--gold-500);
+    font-family: var(--font-heading);
+    letter-spacing: var(--ls-heading);
+}
+
+.hero-tagline {
+    color: var(--gold-300);
+    font-family: var(--font-heading);
+}
+
+.hero-description {
+    color: var(--gold-300);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--spacing-4);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-cta {
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+.hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-purple);
+}
+
+.hero-secondary {
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+.hero-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-gold);
+}
+
+/* Seven Elements Section
+   ========================================================================== */
+
+.elements-section {
+    padding: var(--spacing-7) 0;
+    margin-bottom: var(--spacing-7);
+}
+
+.section-title {
+    color: var(--gold-500);
+    font-family: var(--font-heading);
+}
+
+.element-card {
+    background: var(--surface-elevated);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-5);
+    text-align: center;
+    transition: all var(--transition-normal) var(--ease-smooth);
+    cursor: pointer;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-3);
+}
+
+.element-card:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.element-icon {
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+.element-name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* Element-specific colors and hover effects */
+/* Fire - Red */
+.element-fire {
+    border-color: rgba(245, 101, 101, 0.3);
+}
+
+.element-fire:hover {
+    border-color: var(--element-fire);
+    box-shadow: 0 0 20px rgba(245, 101, 101, 0.4);
+}
+
+.element-fire .element-icon {
+    color: var(--element-fire);
+}
+
+.element-fire .element-name {
+    color: var(--element-fire);
+}
+
+/* Water - Blue */
+.element-water {
+    border-color: rgba(66, 153, 225, 0.3);
+}
+
+.element-water:hover {
+    border-color: var(--element-water);
+    box-shadow: 0 0 20px rgba(66, 153, 225, 0.4);
+}
+
+.element-water .element-icon {
+    color: var(--element-water);
+}
+
+.element-water .element-name {
+    color: var(--element-water);
+}
+
+/* Nature - Green */
+.element-nature {
+    border-color: rgba(56, 161, 105, 0.3);
+}
+
+.element-nature:hover {
+    border-color: var(--element-nature);
+    box-shadow: 0 0 20px rgba(56, 161, 105, 0.4);
+}
+
+.element-nature .element-icon {
+    color: var(--element-nature);
+}
+
+.element-nature .element-name {
+    color: var(--element-nature);
+}
+
+/* Light - Yellow */
+.element-light {
+    border-color: rgba(250, 240, 137, 0.3);
+}
+
+.element-light:hover {
+    border-color: var(--element-light);
+    box-shadow: 0 0 20px rgba(250, 240, 137, 0.4);
+}
+
+.element-light .element-icon {
+    color: var(--element-light);
+}
+
+.element-light .element-name {
+    color: var(--element-light);
+}
+
+/* Darkness - Purple */
+.element-darkness {
+    border-color: rgba(159, 122, 234, 0.3);
+}
+
+.element-darkness:hover {
+    border-color: var(--purple-300);
+    box-shadow: 0 0 20px rgba(159, 122, 234, 0.4);
+}
+
+.element-darkness .element-icon {
+    color: var(--purple-300);
+}
+
+.element-darkness .element-name {
+    color: var(--purple-300);
+}
+
+/* Air - White */
+.element-air {
+    border-color: rgba(237, 242, 247, 0.3);
+}
+
+.element-air:hover {
+    border-color: var(--text-on-dark);
+    box-shadow: 0 0 20px rgba(237, 242, 247, 0.4);
+}
+
+.element-air .element-icon {
+    color: var(--text-on-dark);
+}
+
+.element-air .element-name {
+    color: var(--text-on-dark);
+}
+
+/* Language Philosophy Section
+   ========================================================================== */
+
+.philosophy-section {
+    padding: var(--spacing-7) 0;
+    margin-bottom: var(--spacing-7);
+}
+
+.philosophy-card {
+    text-align: center;
+    padding: var(--spacing-4);
+}
+
+::deep .philosophy-card .mud-typography-h6 {
+    color: var(--gold-400) !important;
+    font-family: var(--font-heading);
+}
+
+::deep .philosophy-card .mud-typography-body2 {
+    color: var(--text-on-dark) !important;
+}
+
+.sample-phrase-card {
+    background: rgba(45, 33, 64, 0.6) !important;
+    border: 1px solid var(--divider);
+    text-align: center;
+}
+
+.sample-phrase-label {
+    color: var(--text-on-dark) !important;
+}
+
+.sample-phrase-premortal {
+    color: var(--gold-500) !important;
+}
+
+.sample-phrase-translation {
+    color: var(--text-on-dark) !important;
+}
+
+/* Features Section
+   ========================================================================== */
+
+.features-section {
+    padding: var(--spacing-7) 0 var(--spacing-8) 0;
+}
+
+.feature-card {
+    background: rgba(45, 33, 64, 0.6) !important;
+    border: 1px solid var(--divider);
+    transition: all var(--transition-normal) var(--ease-smooth);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow-purple);
+    border-color: var(--gold-500);
+}
+
+.feature-icon-container {
+    text-align: center;
+    margin-bottom: var(--spacing-3);
+}
+
+::deep .feature-card .mud-typography-h6 {
+    color: var(--gold-400) !important;
+    font-family: var(--font-heading);
+}
+
+::deep .feature-card .mud-typography-body2 {
+    color: var(--text-on-dark) !important;
+}
+
+::deep .feature-card .mud-card-content {
+    flex-grow: 1;
+}
+
+/* Override any default MudBlazor gray text */
+::deep .landing-page .mud-typography {
+    color: var(--text-on-dark) !important;
+}
+
+::deep .landing-page .mud-typography-h3,
+::deep .landing-page .mud-typography-h4,
+::deep .landing-page .mud-typography-h5,
+::deep .landing-page .mud-typography-h6 {
+    color: var(--gold-400) !important;
+}
+
+/* Responsive Design
+   ========================================================================== */
+
+/* Mobile - Stack elements, reduce spacing */
+@media (max-width: 767px) {
+    .hero-section {
+        padding: var(--spacing-6) 0;
+        margin-bottom: var(--spacing-5);
+    }
+
+    .elements-section,
+    .philosophy-section,
+    .features-section {
+        padding: var(--spacing-5) 0;
+        margin-bottom: var(--spacing-5);
+    }
+
+    .element-card {
+        height: 120px;
+        padding: var(--spacing-4);
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: var(--spacing-3);
+    }
+
+    ::deep .hero-actions .mud-button {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* Tablet - Adjust grid and spacing */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hero-section {
+        padding: var(--spacing-7) 0;
+    }
+
+    .element-card {
+        height: 130px;
+    }
+}
+
+/* Desktop - Full experience */
+@media (min-width: 1024px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .element-card {
+        height: 150px;
+    }
+}

@@ -1,0 +1,381 @@
+@page "/progress"
+@using SilverTongue.Models
+@using SilverTongue.Services
+@inject ProgressService ProgressService
+@inject ProgressStatsService StatsService
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <MudText Typo="Typo.h3" Class="mb-2" Style="color: var(--gold-500);">
+        Your Progress
+    </MudText>
+    <MudText Typo="Typo.body1" Class="mb-4" Style="color: var(--text-on-dark);">
+        Track your journey to Premortal fluency
+    </MudText>
+
+    @if (_stats != null)
+    {
+        @* Overview Section *@
+        <MudGrid Class="mb-4">
+            <MudItem xs="12" sm="6" md="3">
+                <MudPaper Elevation="2" Class="pa-4 text-center" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                    <MudText Typo="Typo.h4" Style="color: var(--gold-400);">
+                        @_stats.CompletionPercentage%
+                    </MudText>
+                    <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                        Course Completion
+                    </MudText>
+                    <MudProgressLinear Value="@_stats.CompletionPercentage" Color="Color.Primary" Class="mt-2" />
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudPaper Elevation="2" Class="pa-4 text-center" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                    <MudText Typo="Typo.h4" Style="color: var(--gold-400);">
+                        @_stats.CompletedLessonsCount / @_stats.TotalLessons
+                    </MudText>
+                    <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                        Lessons Completed
+                    </MudText>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudPaper Elevation="2" Class="pa-4 text-center" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                    <MudText Typo="Typo.h4" Style="color: var(--gold-400);">
+                        @_stats.QuizzesPassed
+                    </MudText>
+                    <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                        Quizzes Passed
+                    </MudText>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudPaper Elevation="2" Class="pa-4 text-center" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                    @if (_stats.IsFluent)
+                    {
+                        <MudIcon Icon="@Icons.Material.Filled.EmojiEvents" Size="Size.Large" Style="color: var(--gold-400);" />
+                        <MudText Typo="Typo.body1" Style="color: var(--gold-400); font-weight: bold;">
+                            FLUENT!
+                        </MudText>
+                    }
+                    else
+                    {
+                        <MudText Typo="Typo.h4" Style="color: var(--gold-400);">
+                            @(_stats.TotalLessons - _stats.CompletedLessonsCount)
+                        </MudText>
+                        <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">
+                            Lessons Remaining
+                        </MudText>
+                    }
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+
+        @* Lesson Progress Grid *@
+        <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-400);">
+                Lesson Progress
+            </MudText>
+            <div class="lesson-grid">
+                @for (int i = 1; i <= _stats.TotalLessons; i++)
+                {
+                    var lessonId = i;
+                    var isCompleted = _progress!.CompletedLessons.Contains(lessonId);
+                    var isCurrent = _progress.CurrentLesson == lessonId;
+                    var isLocked = !isCompleted && !isCurrent && lessonId > _progress.CurrentLesson;
+
+                    <MudTooltip Text="@GetLessonTooltip(lessonId, isCompleted, isCurrent, isLocked)">
+                        <MudPaper Elevation="1"
+                                  Class="lesson-box"
+                                  Style="@GetLessonBoxStyle(isCompleted, isCurrent, isLocked)">
+                            <MudText Typo="Typo.caption" Style="@GetLessonTextStyle(isCompleted, isCurrent, isLocked)">
+                                @lessonId
+                            </MudText>
+                        </MudPaper>
+                    </MudTooltip>
+                }
+            </div>
+            <div class="mt-3 d-flex justify-space-between">
+                <div class="d-flex align-center">
+                    <div style="width: 16px; height: 16px; background: var(--success-main); border-radius: 2px; margin-right: 8px;"></div>
+                    <MudText Typo="Typo.caption" Style="color: var(--text-on-dark);">Completed (@_stats.LessonsCompleted)</MudText>
+                </div>
+                <div class="d-flex align-center">
+                    <div style="width: 16px; height: 16px; background: var(--primary-main); border-radius: 2px; margin-right: 8px;"></div>
+                    <MudText Typo="Typo.caption" Style="color: var(--text-on-dark);">Current (@_stats.LessonsInProgress)</MudText>
+                </div>
+                <div class="d-flex align-center">
+                    <div style="width: 16px; height: 16px; background: var(--surface-variant); border-radius: 2px; margin-right: 8px;"></div>
+                    <MudText Typo="Typo.caption" Style="color: var(--text-on-dark);">Locked (@_stats.LessonsLocked)</MudText>
+                </div>
+            </div>
+        </MudPaper>
+
+        @* Vocabulary Mastery *@
+        <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-400);">
+                Vocabulary Mastery
+            </MudText>
+            <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+                Words learned by category
+            </MudText>
+            @foreach (var category in _stats.WordsByCategory.OrderBy(kvp => kvp.Key))
+            {
+                var total = category.Value;
+                var mastered = _stats.MasteredByCategory.GetValueOrDefault(category.Key, 0);
+                var percentage = total > 0 ? (double)mastered / total * 100 : 0;
+
+                <div class="mb-3">
+                    <div class="d-flex justify-space-between align-center mb-1">
+                        <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">@GetCategoryDisplayName(category.Key)</MudText>
+                        <MudText Typo="Typo.caption" Style="color: var(--text-on-dark);">
+                            @mastered / @total words
+                        </MudText>
+                    </div>
+                    <MudProgressLinear Value="@percentage" Color="Color.Secondary" Size="Size.Small" />
+                </div>
+            }
+        </MudPaper>
+
+        @* Recent Quiz Results *@
+        @if (_stats.RecentQuizzes.Any())
+        {
+            <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-400);">
+                    Recent Quiz Results
+                </MudText>
+                <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--text-on-dark);">
+                    Average Score: @_stats.AverageQuizScore%
+                </MudText>
+                <MudSimpleTable Striped="true" Hover="true" Dense="true" Style="background: rgba(45, 33, 64, 0.4); color: var(--text-on-dark);">
+                    <thead>
+                        <tr style="background: rgba(107, 70, 193, 0.3); border-bottom: 2px solid rgba(236, 201, 75, 0.3);">
+                            <th style="color: var(--gold-400); font-weight: bold;">Lesson</th>
+                            <th style="color: var(--gold-400); font-weight: bold;">Score</th>
+                            <th style="color: var(--gold-400); font-weight: bold;">Status</th>
+                            <th style="color: var(--gold-400); font-weight: bold;">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var quiz in _stats.RecentQuizzes)
+                        {
+                            <tr style="color: var(--text-on-dark); border-bottom: 1px solid rgba(236, 201, 75, 0.1);">
+                                <td>@quiz.LessonTitle</td>
+                                <td>@quiz.Score%</td>
+                                <td>
+                                    @if (quiz.Passed)
+                                    {
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Success">Passed</MudChip>
+                                    }
+                                    else
+                                    {
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Error">Failed</MudChip>
+                                    }
+                                </td>
+                                <td>@quiz.CompletedDate.ToString("MMM d, yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </MudSimpleTable>
+            </MudPaper>
+        }
+
+        @* Final Assessments *@
+        <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-400);">
+                Final Assessments
+            </MudText>
+            <MudGrid>
+                <MudItem xs="12" md="6">
+                    <div class="assessment-card">
+                        <MudText Typo="Typo.h6" Style="color: var(--gold-400);">Vocabulary Assessment</MudText>
+                        @if (_stats.VocabularyAssessmentCompleted)
+                        {
+                            <MudText Typo="Typo.h4" Style="color: var(--success-main);">@_stats.VocabularyAssessmentScore%</MudText>
+                            <MudChip T="string" Color="Color.Success">Completed</MudChip>
+                        }
+                        else
+                        {
+                            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">Not yet completed</MudText>
+                        }
+                    </div>
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <div class="assessment-card">
+                        <MudText Typo="Typo.h6" Style="color: var(--gold-400);">Grammar Assessment</MudText>
+                        @if (_stats.GrammarAssessmentCompleted)
+                        {
+                            <MudText Typo="Typo.h4" Style="color: var(--success-main);">@_stats.GrammarAssessmentScore%</MudText>
+                            <MudChip T="string" Color="Color.Success">Completed</MudChip>
+                        }
+                        else
+                        {
+                            <MudText Typo="Typo.body2" Style="color: var(--text-on-dark);">Not yet completed</MudText>
+                        }
+                    </div>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+
+        @* Learning Statistics *@
+        <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+            <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-400);">
+                Learning Statistics
+            </MudText>
+            <MudGrid>
+                <MudItem xs="12" sm="6" md="3">
+                    <div class="stat-card">
+                        <MudText Typo="Typo.caption" Style="color: var(--gold-300);">Total Time</MudText>
+                        <MudText Typo="Typo.h6" Style="color: var(--text-on-dark);">@FormatMinutes(_stats.TotalMinutesSpent)</MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="3">
+                    <div class="stat-card">
+                        <MudText Typo="Typo.caption" Style="color: var(--gold-300);">Current Session</MudText>
+                        <MudText Typo="Typo.h6" Style="color: var(--text-on-dark);">@FormatMinutes(_stats.CurrentSessionMinutes)</MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="3">
+                    <div class="stat-card">
+                        <MudText Typo="Typo.caption" Style="color: var(--gold-300);">Days Learning</MudText>
+                        <MudText Typo="Typo.h6" Style="color: var(--text-on-dark);">@_stats.DaysSinceStart days</MudText>
+                    </div>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="3">
+                    <div class="stat-card">
+                        <MudText Typo="Typo.caption" Style="color: var(--gold-300);">Passages Read</MudText>
+                        <MudText Typo="Typo.h6" Style="color: var(--text-on-dark);">@_stats.PassagesRead / @_stats.TotalPassages</MudText>
+                    </div>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+
+        @* Achievements *@
+        @if (_stats.UnlockedAchievements.Any() || _stats.LockedAchievements.Any())
+        {
+            <MudPaper Elevation="2" Class="pa-4 mb-4" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+                <MudText Typo="Typo.h5" Class="mb-3" Style="color: var(--gold-400);">
+                    Achievements (@_stats.UnlockedAchievements.Count / @_stats.TotalAchievements)
+                </MudText>
+
+                @if (_stats.UnlockedAchievements.Any())
+                {
+                    <MudText Typo="Typo.h6" Class="mb-2" Style="color: var(--gold-400);">Unlocked</MudText>
+                    <MudGrid Class="mb-3">
+                        @foreach (var achievement in _stats.UnlockedAchievements)
+                        {
+                            <MudItem xs="12" sm="6" md="4">
+                                <div class="achievement-card unlocked">
+                                    <div class="achievement-icon">@achievement.Icon</div>
+                                    <MudText Typo="Typo.body1" Style="font-weight: bold; color: var(--text-on-dark);">@achievement.Title</MudText>
+                                    <MudText Typo="Typo.caption" Style="color: var(--text-on-dark);">@achievement.Description</MudText>
+                                </div>
+                            </MudItem>
+                        }
+                    </MudGrid>
+                }
+
+                @if (_stats.LockedAchievements.Any())
+                {
+                    <MudText Typo="Typo.h6" Class="mb-2 mt-3" Style="color: var(--gold-400);">Locked</MudText>
+                    <MudGrid>
+                        @foreach (var achievement in _stats.LockedAchievements.Take(6))
+                        {
+                            <MudItem xs="12" sm="6" md="4">
+                                <div class="achievement-card locked">
+                                    <div class="achievement-icon locked-icon">🔒</div>
+                                    <MudText Typo="Typo.body1" Style="opacity: 0.5; color: var(--text-on-dark);">@achievement.Title</MudText>
+                                    <MudText Typo="Typo.caption" Style="color: var(--text-disabled);">@achievement.Description</MudText>
+                                </div>
+                            </MudItem>
+                        }
+                    </MudGrid>
+                }
+            </MudPaper>
+        }
+    }
+    else
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    }
+</MudContainer>
+
+@code {
+    private ProgressData? _progress;
+    private ProgressStats? _stats;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var (success, data, error) = await ProgressService.LoadProgressAsync();
+
+        if (success && data != null)
+        {
+            _progress = data;
+
+            // Initialize first access date if not set
+            if (!_progress.FirstAccessDate.HasValue)
+            {
+                _progress.FirstAccessDate = DateTime.UtcNow;
+                await ProgressService.SaveProgressAsync(_progress);
+            }
+
+            // Calculate stats
+            _stats = StatsService.CalculateStats(_progress);
+
+            // Check for new achievements
+            var newAchievements = StatsService.CheckAndUnlockAchievements(_progress);
+            if (newAchievements.Any())
+            {
+                await ProgressService.SaveProgressAsync(_progress);
+                // Recalculate stats to reflect new achievements
+                _stats = StatsService.CalculateStats(_progress);
+            }
+        }
+    }
+
+    private string FormatMinutes(int minutes)
+    {
+        if (minutes < 60)
+            return $"{minutes}m";
+
+        var hours = minutes / 60;
+        var mins = minutes % 60;
+        return mins > 0 ? $"{hours}h {mins}m" : $"{hours}h";
+    }
+
+    private string GetLessonTooltip(int lessonId, bool isCompleted, bool isCurrent, bool isLocked)
+    {
+        if (isCompleted) return $"Lesson {lessonId} - Completed";
+        if (isCurrent) return $"Lesson {lessonId} - Current";
+        if (isLocked) return $"Lesson {lessonId} - Locked";
+        return $"Lesson {lessonId}";
+    }
+
+    private string GetLessonBoxStyle(bool isCompleted, bool isCurrent, bool isLocked)
+    {
+        var bg = isCompleted ? "var(--success-main)" :
+                 isCurrent ? "var(--primary-main)" :
+                 "var(--surface-variant)";
+
+        return $"background: {bg}; cursor: pointer;";
+    }
+
+    private string GetLessonTextStyle(bool isCompleted, bool isCurrent, bool isLocked)
+    {
+        var color = (isCompleted || isCurrent) ? "white" : "var(--text-secondary)";
+        return $"color: {color}; font-weight: bold;";
+    }
+
+    private string GetCategoryDisplayName(ThematicCategory category)
+    {
+        return category switch
+        {
+            ThematicCategory.PeopleAndBeings => "People & Beings",
+            ThematicCategory.NatureAndElements => "Nature & Elements",
+            ThematicCategory.EmotionsAndMind => "Emotions & Mind",
+            ThematicCategory.ObjectsAndTools => "Objects & Tools",
+            ThematicCategory.SocietyAndCulture => "Society & Culture",
+            ThematicCategory.QualitiesAndDescriptions => "Qualities & Descriptions",
+            ThematicCategory.NumbersAndQuantities => "Numbers & Quantities",
+            _ => category.ToString()
+        };
+    }
+}

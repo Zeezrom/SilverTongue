@@ -1,0 +1,110 @@
+[
+  {
+    "location": "Lesson 34, VocabularyWords line 1963",
+    "trigger_condition": "Vocabulary word 'Khen' appears in lesson content with meaning 'think, thought, consider' but VocabularyData.cs defines 'Khen' (Id 118) with meanings 'can, is able to, is allowed to, may, is possible, to make possible, to enable, to allow, to permit'",
+    "guard_snippet": "VocabularyData entry 118: PremortalWord = \"Khen\", Meanings = [\"can\", \"is able to\", ...]; LessonData line 1963: \"Khen (kehn) - think, thought, consider\"",
+    "potential_consequence": "VOCABULARY MISMATCH: Lesson 34 defines 'Khen' as 'think, thought, consider' but VocabularyData defines it as 'can/able to/permission'. This breaks vocabulary consistency across the curriculum. Line 1945 and 1951 also reinforce the wrong definition."
+  },
+  {
+    "location": "Lesson 39, VocabularyWords line 2234",
+    "trigger_condition": "Interjection 'Aaw' is capitalized as 'Aaw' in lesson vocabulary list, but VocabularyData.cs (line 1560) defines it as lowercase 'aaw'",
+    "guard_snippet": "VocabularyData line 1560: PremortalWord = \"aaw\" (lowercase); LessonData line 2234: \"Aaw (aw) - oh!, interjection of surprise/empathy\" (capitalized)",
+    "potential_consequence": "CAPITALIZATION INCONSISTENCY: Interjection 'Aaw' uses capital A in lesson but is defined as lowercase 'aaw' in VocabularyData. This violates the consistency requirement for interjection capitalization patterns."
+  },
+  {
+    "location": "Lesson 35, Content and VocabularyWords lines 1994-2011",
+    "trigger_condition": "VocabularyWords includes 'Maa'taad (mah-tahd) - power, authority, strength' but VocabularyData.cs (line 625-630) defines 'Maa'taad' as 'death' with meanings [death], not power/authority",
+    "guard_snippet": "VocabularyData lines 625-630: PremortalWord = \"Maa'taad\", Meanings = [\"death\"]; LessonData line 2011: \"Maa'taad (mah-tahd) - power, authority, strength\"",
+    "potential_consequence": "CRITICAL VOCABULARY ERROR: Lesson 35 defines 'Maa'taad' as 'power, authority, strength' but VocabularyData defines it as 'death'. This is a semantic contradiction that could create confusion and misunderstanding of spiritual concepts."
+  },
+  {
+    "location": "Lesson 40, VocabularyWords lines 2289-2306",
+    "trigger_condition": "Lesson 40 contains 15 vocabulary words in list, exceeding the documented requirement range of 7-12 words per lesson",
+    "guard_snippet": "Lines 2289-2306 list: Hae't, Kiki, Vaar'aa, Wok, Het, Towo, Vaer, ii'ee, Rue, Naa't, Innaar, Mae, Monor'aast, Aaw, Raast (15 total)",
+    "potential_consequence": "VOCABULARY COUNT VIOLATION: Lesson 40 has 15 words exceeding the 7-12 word range. Specification allows exception for Lesson 40 with up to 15 words, but this should be explicitly documented if intentional."
+  },
+  {
+    "location": "Lesson 33, Content line 1883-1907",
+    "trigger_condition": "Content uses verbatim string (@\"...\") with escaped quotes in pronunciation guide examples. Checking for proper escaping of special characters.",
+    "guard_snippet": "Lines 1883-1907: Content includes examples like 'Set e' Raast = They are happy' and 'Hae't raast = good feelings'. No escaped quotes present in verbatim string examples.",
+    "potential_consequence": "STRING ESCAPING SAFE: Verbatim strings in Content are correctly formatted with @ prefix. No problematic unescaped quotes or special characters detected in pronunciation examples."
+  },
+  {
+    "location": "Lesson 37, GrammarRules line 2125-2130",
+    "trigger_condition": "Grammar rule 'Use 'Tel' for accompaniment (Hir Tel Mii = come with me)' uses 'Tel' but VocabularyData defines 'Tel' (Id 80) as noun/preposition with meaning 'side, hip, next to, with'",
+    "guard_snippet": "VocabularyData line 1050-1052: Tel = \"side, hip, next to, in the accompaniment of, with\"; LessonData line 2128: 'Use 'Tel' for accompaniment'",
+    "potential_consequence": "GRAMMAR RULE CONSISTENCY: Grammar rules correctly reference 'Tel' for accompaniment, matching VocabularyData definition. This is consistent."
+  },
+  {
+    "location": "Lesson 38, VocabularyWords line 2168-2169",
+    "trigger_condition": "Vocabulary word 'ii'ee' uses double apostrophe (ii'ee) in pronunciation context but VocabularyData defines as lowercase 'ii'ee' (line 1489). List shows mixed case with leading lowercase but pronunciation context varies.",
+    "guard_snippet": "VocabularyData line 1489: PremortalWord = \"ii'ee\" (lowercase); LessonData line 2169: \"ii'ee (ee-eh-eh) - listen, hear, pay attention\"",
+    "potential_consequence": "CASE CONSISTENCY SAFE: 'ii'ee' is consistently lowercase in both VocabularyData and LessonData. No capitalization issues detected."
+  },
+  {
+    "location": "Lesson 36, VocabularyWords line 2057-2068",
+    "trigger_condition": "Lesson 36 lists 9 vocabulary words. Checking if within 7-12 word requirement and all words exist in VocabularyData.",
+    "guard_snippet": "Lines 2057-2068: Wok, Het, Lik'ek, Ve, Mii, Set, Los, e', i (9 words total); All words verified in VocabularyData with matching definitions",
+    "potential_consequence": "VOCABULARY COUNT AND EXISTENCE VALID: Lesson 36 has 9 words (within 7-12 range). All words cross-reference correctly to VocabularyData."
+  },
+  {
+    "location": "Lessons 33-40, OrderIndex sequence lines 1926, 1976, 2025, 2076, 2132, 2185, 2246, 2314",
+    "trigger_condition": "OrderIndex values are sequential: 33, 34, 35, 36, 37, 38, 39, 40. Verifying no gaps or duplicates in curriculum integration.",
+    "guard_snippet": "OrderIndex values: Lesson 33=33, Lesson 34=34, Lesson 35=35, Lesson 36=36, Lesson 37=37, Lesson 38=38, Lesson 39=39, Lesson 40=40",
+    "potential_consequence": "SEQUENTIAL VALIDATION PASSED: All OrderIndex values are correctly sequential with no gaps or duplicates. Integration with Lessons 1-32 is valid (Lesson 32 would have OrderIndex=32)."
+  },
+  {
+    "location": "Lessons 33-40, ThematicCategory consistency",
+    "trigger_condition": "All 8 lessons in Story 12-5 should categorize as ThematicCategory.EmotionsAndMind based on story focus: 'Create Emotions & Actions Vocabulary Lessons 33-40'. Checking if this is enforced in model/data.",
+    "guard_snippet": "LessonData does not show explicit ThematicCategory field in Lesson model. VocabularyData uses ThematicCategory enum with EmotionsAndMind for emotions and mind-related words.",
+    "potential_consequence": "POTENTIAL DESIGN GAP: Lesson model (Lesson.cs) does not have ThematicCategory field to enforce that lessons 33-40 belong to 'EmotionsAndMind' category. This could lead to uncategorized lessons or lack of thematic grouping in UI."
+  },
+  {
+    "location": "Lesson 39, VocabularyWords line 2234",
+    "trigger_condition": "Interjection 'Aaw' GrammarRules reference uses capital 'Aaw' in line 2240 'Interjections start sentences for emphasis (Aaw! = Oh!)' but VocabularyData.cs defines lowercase 'aaw'",
+    "guard_snippet": "VocabularyData line 1560: PremortalWord = \"aaw\" (lowercase); LessonData line 2241: Grammar rule references 'Aaw!' with capital A",
+    "potential_consequence": "INTERJECTION CAPITALIZATION CONFLICT: Interjections in examples (Aaw!, Raast!) use capital letters in content and grammar rules (lines 2211, 2212, 2215, 2241, 2242), but VocabularyData defines 'aaw' as lowercase. This violates consistency rule for interjection capitalization."
+  },
+  {
+    "location": "Lesson 39, Content line 2201-2202 and VocabularyWords line 2234",
+    "trigger_condition": "Content defines 'Aaw! (aw) = Oh!' with uppercase A but immediately uses lowercase in examples. Checking pronunciation guide consistency with VocabularyData.",
+    "guard_snippet": "LessonData line 2201-2202: \"- Aaw! (aw) = Oh! (surprise, sadness, empathy)\"; VocabularyData line 1562: Pronunciation = \"aw\" (no capital); VocabularyData line 1561: Meanings list 'Well (emotional word)', 'ah', 'ha', 'uh', 'oh', 'ooh', 'aww'",
+    "potential_consequence": "PRONUNCIATION AND MEANING MISMATCH: VocabularyData lists meanings starting with lowercase (ah, ha, oh), suggesting formal entry should be lowercase 'aaw', but Lesson 39 introduces it as capitalized 'Aaw!'. The meaning list in VocabularyData also includes 'Well', not listed in Lesson 39."
+  },
+  {
+    "location": "Lesson 37, Content line 2088-2089",
+    "trigger_condition": "Grammar note states 'Movement verbs use prepositions you learned in Lessons 10-11' but should verify these lessons actually cover directional prepositions (Nii, Bor, Tel, lue, etc.)",
+    "guard_snippet": "LessonData line 2089: \"Movement verbs use prepositions you learned in Lessons 10-11.\"; Lesson 37 line 2122-2123: Uses 'Nii', 'lue', 'Tel' as prepositions",
+    "potential_consequence": "CURRICULUM REFERENCE VALIDATION NEEDED: Lessons 10-11 coverage of prepositions should be verified to ensure prerequisites are correctly documented. This is curriculum architecture concern, not a code defect."
+  },
+  {
+    "location": "Lesson 34, GrammarRules line 1969-1974",
+    "trigger_condition": "Grammar rule 'Rue used as noun (mind) or verb (to lead)' and content examples use 'Rue' correctly, but examples also mix pronunciation inconsistency: 'Rue e' raast' vs content definitions",
+    "guard_snippet": "LessonData line 1960: Vocabulary shows 'Rue (roo-eh) - head, mind, to lead, leadership'; Line 1948: Content example 'Rue e' raast = The mind is good (clear thinking)'",
+    "potential_consequence": "VOCABULARY DEFINITION EXPANSION SAFE: 'Rue' correctly includes both noun and verb meanings. VocabularyData (line 498) defines 'Rue' with verb meanings 'to lead, to control, to rule, to steer' and noun 'head, mind'. Definitions are consistent."
+  },
+  {
+    "location": "Lesson 40, Content line 2260-2276",
+    "trigger_condition": "Complex emotional sentences use vocabulary from Lessons 33-39. Verifying all example words appear in lesson vocabulary lists or are properly repeated reference words.",
+    "guard_snippet": "Line 2260: 'Mii e' Wok Tel Kiki' uses Wok (Lesson 36), Kiki (Lesson 33); Line 2273: 'Raa'maa e' Ve' uses Raa'maa (not in Lessons 33-40), Ve (Lesson 36)",
+    "potential_consequence": "VOCABULARY REFERENCE VIOLATION: Example sentences in Lesson 40 use 'Raa'maa' (parent from Lesson 17, not in 33-40 scope) and other words from previous lessons. While this is pedagogically valid for practice review, it's not formally introduced in Story 12-5 vocabulary."
+  },
+  {
+    "location": "Lesson 35, Content lines 1992-2000",
+    "trigger_condition": "Story context mentions 'Power vocabulary connects to the elemental magick system from Lessons 25-31' - should verify Elem (Id 34) appears in both VocabularyData and Lesson 35",
+    "guard_snippet": "VocabularyData line 463-467: Elem (eh-lehm) = 'magic, mystic, mystical, mysterious', ThematicCategory = NatureAndElements; LessonData line 1993: 'Elem (eh-lehm) = magic, mystical power (elemental magick)'",
+    "potential_consequence": "CURRICULUM INTEGRATION MISMATCH: Lesson 35 defines 'Elem' as 'magic, mystical power (elemental magick)' but it's categorized as NatureAndElements in VocabularyData, not EmotionsAndMind. This lesson borrows from Category 2 (NatureAndElements), creating cross-category dependency."
+  },
+  {
+    "location": "Lesson 33-40, VocabularyWords lists across all lessons",
+    "trigger_condition": "Verify all vocabulary words in Story 12-5 lessons are capitalized correctly matching VocabularyData. Check for inconsistencies in word representation (Hae't vs hae't, etc.)",
+    "guard_snippet": "VocabularyData entries use mixed case based on pronunciation and meaning (Hae't, Kiki, Vaar'aa, Raast, Maal, Innaar, etc.). LessonData lessons 33-40 use matching case in VocabularyWords lists.",
+    "potential_consequence": "CAPITALIZATION CONSISTENCY VERIFIED: Most vocabulary words in lessons 33-40 match VocabularyData capitalization. Exception noted: 'Aaw' vs 'aaw' (see finding #2 and #9)."
+  },
+  {
+    "location": "Lesson 40, GrammarRules line 2307-2312",
+    "trigger_condition": "Grammar rule mentions 'Use Vek for purpose/dedication' and example 'Vek Le'et = For the Light'. Verify VocabularyData correctly defines 'Vek' as particle with purpose/context meaning.",
+    "guard_snippet": "VocabularyData line 1269: PremortalWord = \"Vek\", Meanings = [\"separator used between adverb or phrase of context and sentence\"]; LessonData line 2311: 'Use Vek for purpose/dedication (Vek Le'et = For the Light)'",
+    "potential_consequence": "GRAMMAR RULE PRECISION VARIANCE: VocabularyData describes 'Vek' as contextual separator, but Lesson 40 specifically uses it for 'purpose/dedication'. The nuance is correct but emphasizes a specific application. This is not an error but a teaching focus."
+  }
+]

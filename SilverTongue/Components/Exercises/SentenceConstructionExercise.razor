@@ -1,0 +1,377 @@
+@using SilverTongue.Models
+
+<MudCard Elevation="2"
+         Style="background: rgba(45, 33, 64, 0.8);
+                color: var(--text-on-dark);
+                border: 1px solid rgba(236, 201, 75, 0.2);"
+         Class="pa-4 mb-4">
+
+    <!-- Exercise Type Badge -->
+    <MudChip T="string"
+             Color="Color.Secondary"
+             Size="Size.Small"
+             Class="mb-3"
+             Style="color: var(--text-on-dark) !important; background-color: rgba(236, 201, 75, 0.2);">
+        @Exercise.Type.ToString()
+    </MudChip>
+
+    <!-- Exercise Prompt -->
+    <MudText Typo="Typo.h5"
+             Class="mb-3"
+             Style="color: var(--gold-500);">
+        @Exercise.Prompt
+    </MudText>
+
+    <!-- Construction Area - Shows selected words -->
+    @if (_selectedWords.Any())
+    {
+        <MudPaper Elevation="1"
+                  Class="pa-3 mb-3"
+                  Style="background: rgba(107, 70, 193, 0.2);
+                         border: 2px dashed rgba(236, 201, 75, 0.5);
+                         min-height: 60px;">
+            <MudText Typo="Typo.body2" Class="mb-2" Style="color: var(--gold-500);">
+                Your sentence:
+            </MudText>
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var word in _selectedWords)
+                {
+                    <MudChip T="string"
+                             Color="Color.Primary"
+                             OnClose="@(() => RemoveWord(word))"
+                             Style="font-family: 'EB Garamond', serif;
+                                    font-size: 1.1rem;
+                                    color: #f5f5f5 !important;">
+                        @word
+                    </MudChip>
+                }
+            </div>
+        </MudPaper>
+    }
+    else if (!_isSubmitted)
+    {
+        <MudPaper Elevation="1"
+                  Class="pa-3 mb-3"
+                  Style="background: rgba(107, 70, 193, 0.1);
+                         border: 2px dashed rgba(236, 201, 75, 0.3);
+                         min-height: 60px;">
+            <MudText Typo="Typo.body2" Align="Align.Center" Style="color: var(--text-secondary);">
+                Click words below to build your sentence
+            </MudText>
+        </MudPaper>
+    }
+
+    <!-- Word Bank - Available words to select -->
+    @if (!_isSubmitted)
+    {
+        <MudText Typo="Typo.body2" Class="mb-2" Style="color: var(--gold-500);">
+            Word Bank:
+        </MudText>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            @foreach (var word in _availableWords)
+            {
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Secondary"
+                           OnClick="@(() => SelectWord(word))"
+                           Disabled="@_isUpdating"
+                           Style="font-family: 'EB Garamond', serif;
+                                  font-size: 1.1rem;
+                                  min-width: 60px;
+                                  min-height: 44px;
+                                  color: #2d3748 !important;
+                                  background-color: #ecc94b !important;">
+                    @word
+                </MudButton>
+            }
+        </div>
+    }
+
+    <!-- Feedback Alert -->
+    @if (_feedbackMessage != null)
+    {
+        <MudAlert Severity="@_feedbackSeverity"
+                  Class="mb-3">
+            <MudText Typo="Typo.body1">@_feedbackMessage</MudText>
+            @if (_explanation != null)
+            {
+                <MudText Typo="Typo.body2" Class="mt-2" Style="white-space: pre-line;">
+                    @_explanation
+                </MudText>
+            }
+        </MudAlert>
+    }
+
+    <!-- Hints Display -->
+    @if (_hintsUsed.Any())
+    {
+        <MudPaper Elevation="1"
+                  Class="pa-3 mb-3"
+                  Style="background: rgba(236, 201, 75, 0.1);
+                         border-left: 4px solid var(--gold-500);">
+            <MudText Typo="Typo.h6"
+                     Style="color: var(--gold-500);"
+                     Class="mb-2">
+                Hints
+            </MudText>
+            @foreach (var hintIndex in _hintsUsed)
+            {
+                <MudText Typo="Typo.body2" Class="mb-1" Style="color: var(--text-on-dark);">
+                    • @_hints[hintIndex]
+                </MudText>
+            }
+        </MudPaper>
+    }
+
+    <!-- Button Group -->
+    <div class="d-flex gap-2 flex-wrap">
+        @if (!_isSubmitted)
+        {
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       OnClick="@SubmitAnswer"
+                       Disabled="@(!_selectedWords.Any() || _isUpdating)"
+                       StartIcon="@Icons.Material.Filled.Check">
+                Submit Answer
+            </MudButton>
+
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Secondary"
+                       OnClick="@ClearSelection"
+                       Disabled="@(!_selectedWords.Any() || _isUpdating)"
+                       StartIcon="@Icons.Material.Filled.Clear"
+                       Style="border-color: rgba(236, 201, 75, 0.5); color: var(--text-on-dark);">
+                Clear
+            </MudButton>
+
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Secondary"
+                       OnClick="@RequestHint"
+                       Disabled="@(_hintsUsed.Count >= _hints.Count || _isUpdating)"
+                       StartIcon="@Icons.Material.Filled.Lightbulb"
+                       Style="border-color: rgba(236, 201, 75, 0.5); color: var(--text-on-dark);">
+                Get Hint (@(_hints.Count - _hintsUsed.Count) left)
+            </MudButton>
+
+            <MudButton Variant="Variant.Text"
+                       Color="Color.Default"
+                       OnClick="@Skip"
+                       StartIcon="@Icons.Material.Filled.SkipNext"
+                       Style="color: var(--text-on-dark) !important;">
+                Skip
+            </MudButton>
+        }
+        else
+        {
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       OnClick="@Retry"
+                       StartIcon="@Icons.Material.Filled.Refresh">
+                Try Again
+            </MudButton>
+        }
+    </div>
+</MudCard>
+
+@code {
+    [Parameter]
+    public Exercise Exercise { get; set; } = null!;
+
+    [Parameter]
+    public EventCallback<ExerciseSubmission> OnExerciseSubmitted { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnHintRequested { get; set; }
+
+    [Parameter]
+    public EventCallback OnExerciseSkipped { get; set; }
+
+    private List<string> _availableWords = new();
+    private List<string> _selectedWords = new();
+    private List<string> _hints = new();
+    private List<int> _hintsUsed = new();
+    private bool _isSubmitted = false;
+    private bool _isUpdating = false;
+    private string? _feedbackMessage;
+    private string? _explanation;
+    private Severity _feedbackSeverity = Severity.Normal;
+    private int _attemptCount = 0;
+    private int _previousExerciseId = -1;
+
+    protected override void OnInitialized()
+    {
+        _hints = new List<string>(Exercise.Hints ?? new());
+        _explanation = Exercise.Explanation;
+        _previousExerciseId = Exercise.Id;
+        InitializeWordBank();
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_previousExerciseId != Exercise.Id)
+        {
+            Reset();
+            _previousExerciseId = Exercise.Id;
+        }
+    }
+
+    private void InitializeWordBank()
+    {
+        // Split correct answer into words and shuffle for word bank
+        var words = Exercise.CorrectAnswer.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        _availableWords = words.OrderBy(_ => Random.Shared.Next()).ToList();
+    }
+
+    private void SelectWord(string word)
+    {
+        if (!_isUpdating && !_isSubmitted)
+        {
+            _selectedWords.Add(word);
+            StateHasChanged();
+        }
+    }
+
+    private void RemoveWord(string word)
+    {
+        if (!_isUpdating && !_isSubmitted)
+        {
+            // Remove the last occurrence of the word
+            var index = _selectedWords.LastIndexOf(word);
+            if (index >= 0)
+            {
+                _selectedWords.RemoveAt(index);
+                StateHasChanged();
+            }
+        }
+    }
+
+    private void ClearSelection()
+    {
+        _selectedWords.Clear();
+        StateHasChanged();
+    }
+
+    private bool CheckAnswer()
+    {
+        var userAnswer = string.Join(" ", _selectedWords);
+        var normalized = NormalizeAnswer(userAnswer);
+        var expected = NormalizeAnswer(Exercise.CorrectAnswer);
+
+        if (normalized == expected)
+            return true;
+
+        // Check variations if available
+        if (Exercise.Variations != null && Exercise.Variations.Any())
+        {
+            return Exercise.Variations.Any(v =>
+                NormalizeAnswer(v) == normalized);
+        }
+
+        return false;
+    }
+
+    private string NormalizeAnswer(string answer)
+    {
+        var normalized = answer
+            .Trim()
+            .Replace("'", "'")  // Normalize apostrophes
+            .Replace("  ", " ")   // Collapse multiple spaces
+            .ToLower();
+
+        // Strip common filler words/phrases at the beginning
+        var fillers = new[] { "it is ", "it's ", "the ", "a ", "an ", "to ", "this is ", "that is ", "these are ", "those are " };
+        foreach (var filler in fillers)
+        {
+            if (normalized.StartsWith(filler))
+            {
+                normalized = normalized.Substring(filler.Length).Trim();
+                break; // Only strip the first occurrence
+            }
+        }
+
+        return normalized;
+    }
+
+    private async Task SubmitAnswer()
+    {
+        _isUpdating = true;
+        _attemptCount++;
+
+        var isCorrect = CheckAnswer();
+
+        _isSubmitted = true;
+        _feedbackSeverity = isCorrect ? Severity.Success : Severity.Error;
+
+        if (isCorrect)
+        {
+            // Premortal celebration for sentence construction
+            var celebrations = new[] {
+                "Raast!",           // Good!
+                "Raast raast!",     // Very good!
+                "Raast rey!"        // Great!
+            };
+            _feedbackMessage = celebrations[new Random().Next(celebrations.Length)];
+            _explanation = Exercise.Explanation;
+        }
+        else
+        {
+            var userOrder = string.Join(" → ", _selectedWords);
+            var correctOrder = string.Join(" → ", Exercise.CorrectAnswer.Split(' '));
+
+            _feedbackMessage = "That's not the right word order.";
+            _explanation = $"Your order: {userOrder}\n\nCorrect order: {correctOrder}\n\n{Exercise.Explanation}";
+        }
+
+        _isUpdating = false;
+        StateHasChanged();
+
+        var submission = new ExerciseSubmission
+        {
+            ExerciseId = Exercise.Id,
+            UserAnswer = string.Join(" ", _selectedWords),
+            IsCorrect = isCorrect,
+            AttemptNumber = _attemptCount,
+            SubmittedAt = DateTime.Now,
+            HintsUsed = _hintsUsed.Select(i => _hints[i]).ToList()
+        };
+
+        await OnExerciseSubmitted.InvokeAsync(submission);
+    }
+
+    private async Task RequestHint()
+    {
+        if (_hintsUsed.Count < _hints.Count && !_isSubmitted)
+        {
+            var hintIndex = _hintsUsed.Count;
+            _hintsUsed.Add(hintIndex);
+            await OnHintRequested.InvokeAsync(hintIndex);
+            StateHasChanged();
+        }
+    }
+
+    private async Task Skip()
+    {
+        await OnExerciseSkipped.InvokeAsync();
+        Reset();
+    }
+
+    private void Reset()
+    {
+        _selectedWords.Clear();
+        _hintsUsed.Clear();
+        _isSubmitted = false;
+        _feedbackMessage = null;
+        _explanation = null;
+        _attemptCount = 0;
+        InitializeWordBank();
+        StateHasChanged();
+    }
+
+    private void Retry()
+    {
+        _selectedWords.Clear();
+        _isSubmitted = false;
+        _feedbackMessage = null;
+        InitializeWordBank(); // Re-shuffle word bank
+        StateHasChanged();
+    }
+}

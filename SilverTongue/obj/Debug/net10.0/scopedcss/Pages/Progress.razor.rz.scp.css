@@ -1,0 +1,82 @@
+.lesson-grid[b-nlx5opbvgr] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.lesson-box[b-nlx5opbvgr] {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 4px;
+}
+
+.lesson-box:hover[b-nlx5opbvgr] {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card[b-nlx5opbvgr] {
+    text-align: center;
+    padding: 1rem;
+}
+
+.assessment-card[b-nlx5opbvgr] {
+    text-align: center;
+    padding: 1.5rem;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+}
+
+.achievement-card[b-nlx5opbvgr] {
+    text-align: center;
+    padding: 1.5rem;
+    border: 2px solid var(--divider);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.achievement-card.unlocked[b-nlx5opbvgr] {
+    border-color: var(--success-main);
+    background: linear-gradient(135deg, rgba(var(--success-rgb), 0.1) 0%, transparent 100%);
+}
+
+.achievement-card.locked[b-nlx5opbvgr] {
+    opacity: 0.6;
+}
+
+.achievement-card:hover[b-nlx5opbvgr] {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.achievement-icon[b-nlx5opbvgr] {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.locked-icon[b-nlx5opbvgr] {
+    filter: grayscale(100%);
+    opacity: 0.4;
+}
+
+@media (max-width: 960px) {
+    .lesson-grid[b-nlx5opbvgr] {
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    .lesson-grid[b-nlx5opbvgr] {
+        grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+        gap: 4px;
+    }
+
+    .achievement-icon[b-nlx5opbvgr] {
+        font-size: 2rem;
+    }
+}

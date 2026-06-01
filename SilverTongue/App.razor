@@ -1,0 +1,516 @@
+@using SilverTongue.Models
+@using SilverTongue.Services
+@using SilverTongue.Data
+@using MudBlazor
+@using Microsoft.JSInterop
+
+@inject ProgressService ProgressService
+@inject LocalStorageService LocalStorageService
+@inject AutoSaveService AutoSaveService
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+@implements IAsyncDisposable
+
+<!-- MudBlazor Theme Providers -->
+<MudThemeProvider Theme="@_customTheme" />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<CascadingValue Value="@_progress">
+    <CascadingValue Value="@HandleProgressChanged">
+        <CascadingValue Value="@_lastSavedStatus">
+            <Router AppAssembly="@typeof(App).Assembly">
+            <Found Context="routeData">
+                <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+                <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+            </Found>
+            <NotFound>
+                <PageTitle>Not found</PageTitle>
+                <LayoutView Layout="@typeof(MainLayout)">
+                    <p role="alert">Sorry, there's nothing at this address.</p>
+                </LayoutView>
+            </NotFound>
+            </Router>
+        </CascadingValue>
+    </CascadingValue>
+</CascadingValue>
+
+@if (_error != null)
+{
+    <div class="error-banner @GetErrorClass(_error.Type)" role="alert" aria-live="assertive" aria-atomic="true">
+        <p><strong>@GetErrorTitle(_error.Type)</strong></p>
+        <p>@_error.Message</p>
+        @if (_error.ActionText != null)
+        {
+            <button @onclick="HandleErrorAction">@_error.ActionText</button>
+        }
+    </div>
+}
+
+@code {
+    // In-memory progress storage - provides graceful degradation when LocalStorage unavailable
+    // When LocalStorage works: Progress persists across sessions via LocalStorageService
+    // When LocalStorage fails: Progress maintained in-memory for current session only
+    // Closing browser tab loses progress (expected behavior when storage unavailable)
+    private ProgressData _progress = new();
+    private ErrorInfo? _error;
+    private string _lastSavedStatus = "Never saved";
+    private Timer? _statusUpdateTimer;
+    private DotNetObjectReference<App>? _dotNetReference;
+    private bool _lifecycleInitialized = false;
+
+    // Custom MudBlazor theme with mystical purple/gold palette
+    // Typography handled via CSS custom properties for better control
+    private MudTheme _customTheme = new MudTheme
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#9F7AEA",           // Purple 500 - Primary brand purple
+            Secondary = "#ECC94B",         // Gold 500 - Warm gold for highlights
+            Tertiary = "#4299E1",          // Water (blue) for tertiary actions
+            Success = "#48BB78",           // Earth (green) for success states
+            Info = "#4299E1",              // Water (blue) for info messages
+            Warning = "#ECC94B",           // Gold 500 for warnings
+            Error = "#F56565",             // Fire (red) for errors
+            Dark = "#2D3748",              // Charcoal for dark surfaces
+            TextPrimary = "#2D3748",       // Charcoal for main text
+            TextSecondary = "#718096",     // Medium Gray for secondary text
+            Background = "#EDF2F7",        // Light Gray for page background
+            Surface = "#FFFFFF",           // White for cards/surfaces
+            AppbarBackground = "#6B46C1",  // Purple 900 for header/appbar
+            AppbarText = "#FFFFFF",        // White text on dark purple
+            DrawerBackground = "#2D3748",  // Charcoal for side drawer
+            DrawerText = "#EDF2F7"         // Light Gray text on dark drawer
+        }
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Load initial state from LocalStorage via ProgressService
+        // Graceful degradation: If LocalStorage unavailable, initializes new progress
+        // and displays error banner to inform user (progress in-memory only for session)
+        var (success, data, error) = await ProgressService.LoadProgressAsync();
+
+        bool isReturningUser = false;
+
+        if (success && data != null)
+        {
+            _progress = data;
+
+            // Detect returning user: has completed lessons OR is beyond first lesson
+            isReturningUser = _progress.CurrentLesson > 1 || _progress.CompletedLessons.Count > 0;
+        }
+        else
+        {
+            // Initialize new progress for first-time user or when LocalStorage fails
+            // App continues functioning with in-memory storage only
+            _progress = InitializeNewProgress();
+
+            // Display error banner if load failed (not just empty storage)
+            if (!success && error != null)
+            {
+                _error = error;
+            }
+        }
+
+        // Start auto-save service
+        try
+        {
+            AutoSaveService.OnCriticalSaveError += HandleCriticalSaveError;
+            AutoSaveService.StartAutoSave(_progress);
+            _lastSavedStatus = "Last saved: moments ago";
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Failed to start auto-save: {ex.Message}");
+        }
+
+        // Session restoration for returning users
+        if (isReturningUser)
+        {
+            await RestoreSessionAsync(_progress);
+        }
+
+        // Start status update timer (update every 60 seconds)
+        _statusUpdateTimer = new Timer(
+            callback: _ => UpdateLastSavedStatus(),
+            state: null,
+            dueTime: TimeSpan.FromSeconds(60),
+            period: TimeSpan.FromSeconds(60)
+        );
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_lifecycleInitialized)
+        {
+            try
+            {
+                // Create .NET object reference for JavaScript callbacks
+                _dotNetReference = DotNetObjectReference.Create(this);
+
+                // Initialize JavaScript lifecycle hooks
+                await JSRuntime.InvokeVoidAsync("silverTongueLifecycle.initialize", _dotNetReference);
+
+                _lifecycleInitialized = true;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Failed to initialize lifecycle hooks: {ex.Message}");
+            }
+        }
+    }
+
+    private ProgressData InitializeNewProgress()
+    {
+        return new ProgressData
+        {
+            Version = 1,
+            CurrentLesson = 1,
+            CompletedLessons = new List<int>(),
+            QuizResults = new Dictionary<int, QuizResult>(),
+            Assessments = new Dictionary<string, Assessment>
+            {
+                { "vocabulary", new Assessment { Completed = false, Score = null } },
+                { "grammar", new Assessment { Completed = false, Score = null } }
+            },
+            Fluent = false,
+            LastUpdated = DateTime.UtcNow
+        };
+    }
+
+    private async Task HandleProgressChanged(ProgressData updatedProgress)
+    {
+        if (updatedProgress == null)
+        {
+            throw new ArgumentNullException(nameof(updatedProgress), "Progress data cannot be null");
+        }
+
+        Console.WriteLine($"=== APP: HandleProgressChanged called - CurrentLesson: {updatedProgress.CurrentLesson}, CompletedLessons: {string.Join(",", updatedProgress.CompletedLessons)}");
+
+        // Update in-memory state
+        _progress = updatedProgress;
+
+        // Persist to LocalStorage
+        var (success, error) = await LocalStorageService.SaveProgressAsync(_progress);
+
+        Console.WriteLine($"=== APP: LocalStorage save result: {success}");
+
+        if (!success)
+        {
+            _error = error;
+            Console.Error.WriteLine($"=== APP: Save error: {error?.Message}");
+        }
+        else
+        {
+            _error = null;
+        }
+
+        // Restart AutoSaveService with updated progress object
+        // This ensures AutoSaveService monitors the new ProgressData instance (e.g., after bookmark import)
+        try
+        {
+            AutoSaveService.StartAutoSave(_progress);
+            Console.WriteLine("=== APP: AutoSaveService restarted with updated progress");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Failed to restart auto-save after progress update: {ex.Message}");
+        }
+
+        // Trigger re-render of all components
+        StateHasChanged();
+        Console.WriteLine("=== APP: StateHasChanged called, cascade should propagate");
+    }
+
+    private string GetErrorClass(ErrorType type) => type switch
+    {
+        ErrorType.Warning => "error-warning",
+        ErrorType.Error => "error-error",
+        ErrorType.Critical => "error-critical",
+        _ => "error-info"
+    };
+
+    private string GetErrorTitle(ErrorType type) => type switch
+    {
+        ErrorType.Warning => "Warning",
+        ErrorType.Error => "Error",
+        ErrorType.Critical => "Critical Error",
+        _ => "Notice"
+    };
+
+    private void HandleErrorAction()
+    {
+        // Handle specific action buttons
+        if (_error?.ActionText == "Export Bookmark")
+        {
+            // Navigate to Settings page for bookmark export
+            try
+            {
+                Navigation.NavigateTo("/settings");
+                _error = null;  // Clear error only after successful navigation
+                StateHasChanged();
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Navigation to settings failed: {ex.Message}");
+                // Keep error visible if navigation fails
+            }
+        }
+        else if (_error?.ActionText == "Import Bookmark")
+        {
+            // Navigate to Settings page for bookmark import
+            try
+            {
+                Navigation.NavigateTo("/settings");
+                _error = null;
+                StateHasChanged();
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Navigation to settings failed: {ex.Message}");
+            }
+        }
+        else if (_error?.ActionText == "Start Fresh")
+        {
+            // Clear error and let user start fresh with in-memory progress
+            _error = null;
+            StateHasChanged();
+        }
+        else
+        {
+            // Unknown action or no action - just dismiss
+            if (_error?.ActionText != null)
+            {
+                Console.WriteLine($"Warning: Unhandled error ActionText: {_error.ActionText}");
+            }
+            _error = null;
+            StateHasChanged();
+        }
+    }
+
+    private void UpdateLastSavedStatus()
+    {
+        var lastSaveTime = AutoSaveService.LastSaveTime;
+
+        if (lastSaveTime == DateTime.MinValue)
+        {
+            _lastSavedStatus = "Never saved";
+        }
+        else
+        {
+            var elapsed = DateTime.UtcNow - lastSaveTime;
+
+            if (elapsed.TotalSeconds < 60)
+            {
+                _lastSavedStatus = "Last saved: moments ago";
+            }
+            else if (elapsed.TotalMinutes < 60)
+            {
+                var minutes = (int)elapsed.TotalMinutes;
+                _lastSavedStatus = $"Last saved: {minutes} {(minutes == 1 ? "minute" : "minutes")} ago";
+            }
+            else if (elapsed.TotalHours < 24)
+            {
+                var hours = (int)elapsed.TotalHours;
+                _lastSavedStatus = $"Last saved: {hours} {(hours == 1 ? "hour" : "hours")} ago";
+            }
+            else
+            {
+                var days = (int)elapsed.TotalDays;
+                _lastSavedStatus = $"Last saved: {days} {(days == 1 ? "day" : "days")} ago";
+            }
+        }
+
+        StateHasChanged();
+    }
+
+    private void HandleCriticalSaveError(string message)
+    {
+        // Display persistent snackbar notification with action button
+        // Note: Action button click handler will be implemented in Story 7.3 (bookmark export)
+        Snackbar.Add(message, Severity.Error, config =>
+        {
+            config.Action = "Export Bookmark";
+            config.ActionColor = MudBlazor.Color.Error;
+            config.VisibleStateDuration = int.MaxValue;  // Persistent notification
+        });
+    }
+
+    /// <summary>
+    /// Restores user session by displaying welcome message and navigating to current lesson.
+    /// Called when returning user is detected (CurrentLesson > 1 or CompletedLessons.Count > 0).
+    /// Only redirects if user is on home page - allows direct navigation to specific routes.
+    /// </summary>
+    private async Task RestoreSessionAsync(ProgressData progress)
+    {
+        try
+        {
+            // Calculate elapsed time since last session
+            var elapsed = DateTime.UtcNow - progress.LastUpdated;
+            string elapsedTimeText = FormatElapsedTime(elapsed);
+
+            // Get lesson name from LessonData
+            var lesson = LessonData.GetLesson(progress.CurrentLesson);
+            string lessonName = lesson?.Title ?? $"Lesson {progress.CurrentLesson}";
+
+            // Build welcome message
+            string welcomeMessage = $"Welcome back! Continuing from {lessonName}. Last session: {elapsedTimeText}.";
+
+            // Display welcome message using MudBlazor Snackbar
+            Snackbar.Add(welcomeMessage, Severity.Info, config =>
+            {
+                config.VisibleStateDuration = 3000;  // 3 seconds
+                config.ShowCloseIcon = true;
+                config.CloseAfterNavigation = false;
+            });
+
+            // Only redirect if user is on home page (/) - respect direct navigation to specific routes
+            var currentUri = new Uri(Navigation.Uri);
+            var currentPath = currentUri.AbsolutePath;
+
+            if (currentPath == "/" || currentPath == "")
+            {
+                // Navigate to current lesson
+                // Validate CurrentLesson is within valid range
+                var maxLessonId = LessonData.GetLessonCount();
+                if (progress.CurrentLesson > 0 && progress.CurrentLesson <= maxLessonId)
+                {
+                    Navigation.NavigateTo($"/lessons/{progress.CurrentLesson}");
+                }
+                else if (progress.CurrentLesson > maxLessonId)
+                {
+                    // User has completed all lessons - navigate to curriculum overview
+                    Console.WriteLine($"All lessons completed (CurrentLesson: {progress.CurrentLesson}, Max: {maxLessonId}). Navigating to curriculum overview.");
+                    Navigation.NavigateTo("/lessons");
+                }
+                else
+                {
+                    // Invalid CurrentLesson (< 1) - navigate to first lesson
+                    Console.Error.WriteLine($"Invalid CurrentLesson: {progress.CurrentLesson}. Navigating to Lesson 1.");
+                    Navigation.NavigateTo("/lessons/1");
+                }
+            }
+            else
+            {
+                // User navigated directly to specific route - don't redirect
+                Console.WriteLine($"User navigated directly to {currentPath} - skipping session restoration redirect.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during session restoration: {ex.Message}");
+            // Gracefully degrade - don't prevent app from loading
+        }
+    }
+
+    /// <summary>
+    /// Formats elapsed time into human-readable text.
+    /// Examples: "moments ago", "5 minutes ago", "2 hours ago", "3 days ago"
+    /// </summary>
+    private string FormatElapsedTime(TimeSpan elapsed)
+    {
+        // Clamp negative values (future timestamps due to clock skew)
+        if (elapsed.TotalSeconds < 0)
+        {
+            return "moments ago";
+        }
+
+        if (elapsed.TotalSeconds < 60)
+        {
+            return "moments ago";
+        }
+        else if (elapsed.TotalMinutes < 60)
+        {
+            var minutes = (int)elapsed.TotalMinutes;
+            return $"{minutes} {(minutes == 1 ? "minute" : "minutes")} ago";
+        }
+        else if (elapsed.TotalHours < 24)
+        {
+            var hours = (int)elapsed.TotalHours;
+            return $"{hours} {(hours == 1 ? "hour" : "hours")} ago";
+        }
+        else
+        {
+            var days = (int)elapsed.TotalDays;
+            return $"{days} {(days == 1 ? "day" : "days")} ago";
+        }
+    }
+
+    /// <summary>
+    /// JSInvokable method called by JavaScript when page is about to unload.
+    /// Performs a final save attempt to preserve any unsaved progress.
+    /// </summary>
+    [JSInvokable]
+    public async Task PerformFinalSaveAsync()
+    {
+        try
+        {
+            await AutoSaveService.PerformFinalSaveAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during final save from JavaScript: {ex.Message}");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        // Unsubscribe from event FIRST to prevent any final callbacks during disposal
+        try
+        {
+            if (AutoSaveService != null)
+            {
+                AutoSaveService.OnCriticalSaveError -= HandleCriticalSaveError;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error unsubscribing from auto-save events: {ex.Message}");
+        }
+
+        // Cleanup JavaScript lifecycle hooks
+        if (_lifecycleInitialized)
+        {
+            try
+            {
+                await JSRuntime.InvokeVoidAsync("silverTongueLifecycle.dispose");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error disposing lifecycle hooks: {ex.Message}");
+            }
+        }
+
+        // Dispose .NET object reference
+        _dotNetReference?.Dispose();
+
+        // Dispose auto-save service (event already unsubscribed above)
+        if (AutoSaveService != null)
+        {
+            try
+            {
+                await AutoSaveService.DisposeAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error disposing auto-save service: {ex.Message}");
+            }
+        }
+
+        // Dispose status update timer
+        if (_statusUpdateTimer != null)
+        {
+            try
+            {
+                await _statusUpdateTimer.DisposeAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error disposing status timer: {ex.Message}");
+            }
+        }
+    }
+}

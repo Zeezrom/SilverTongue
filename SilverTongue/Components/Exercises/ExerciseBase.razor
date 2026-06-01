@@ -1,0 +1,552 @@
+@*
+    ExerciseBase Component
+    ======================
+    Foundational base exercise component that provides consistent UI and behavior for all exercise types.
+    Handles user input, answer validation, feedback display, hint management, and parent communication.
+
+    Features:
+    - Multiple exercise type support (Translation, Writing, SentenceConstruction, Grammar)
+    - Answer validation with normalization (trim, case-insensitive, apostrophe handling)
+    - Hint management with progressive display
+    - <100ms feedback response time (NFR-P5)
+    - EventCallback communication pattern for parent-child interaction
+    - State reset on exercise change
+*@
+
+@using SilverTongue.Models
+@using SilverTongue.Data
+
+<MudCard Elevation="2"
+         Style="background: rgba(45, 33, 64, 0.8);
+                color: var(--text-on-dark);
+                border: 1px solid rgba(236, 201, 75, 0.2);"
+         Class="pa-4 mb-4">
+
+    <!-- Exercise Type Badge -->
+    <MudChip T="string"
+             Color="Color.Secondary"
+             Size="Size.Small"
+             Class="mb-3"
+             Style="color: var(--text-on-dark) !important; background-color: rgba(236, 201, 75, 0.2);">
+        @Exercise.Type.ToString()
+    </MudChip>
+
+    <!-- Exercise Prompt -->
+    @if (Exercise.Prompt.Contains("'"))
+    {
+        <!-- Premortal prompt (contains glottal stops) - use EB Garamond -->
+        <MudText Typo="Typo.h5"
+                 Class="mb-3 premortal-text"
+                 Style="color: var(--gold-500);">
+            @Exercise.Prompt
+        </MudText>
+    }
+    else
+    {
+        <!-- English prompt - use standard styling -->
+        <MudText Typo="Typo.h5"
+                 Class="mb-3"
+                 Style="color: var(--gold-500);">
+            @Exercise.Prompt
+        </MudText>
+    }
+
+    <!-- Answer Input -->
+    @if (!_isSubmitted)
+    {
+        @if (Exercise.Type == ExerciseType.Grammar)
+        {
+            <!-- Dropdown selection for grammar exercises -->
+            <div class="input-wrapper">
+                <MudSelect T="string"
+                           Label="Select grammar element"
+                           @bind-Value="_userAnswer"
+                           Variant="Variant.Outlined"
+                           FullWidth="true"
+                           Class="mb-3 grammar-select"
+                           Disabled="@_isUpdating"
+                           Style="border-color: rgba(236, 201, 75, 0.5); color: var(--text-on-dark);">
+                    @foreach (var option in _shuffledGrammarOptions)
+                    {
+                        <MudSelectItem T="string" Value="@option">@option</MudSelectItem>
+                    }
+                </MudSelect>
+            </div>
+        }
+        else if (Exercise.Type == ExerciseType.Writing)
+        {
+            <!-- Multiline textarea for writing exercises -->
+            <div class="input-wrapper">
+                <MudTextField T="string"
+                              Label="Your Answer (in Premortal)"
+                              @bind-Value="_userAnswer"
+                              Variant="Variant.Outlined"
+                              FullWidth="true"
+                              Lines="5"
+                              Class="mb-3 exercise-input premortal-text"
+                              Disabled="@_isUpdating"
+                              Style="color: var(--text-on-dark);" />
+            </div>
+        }
+        else
+        {
+            <!-- Single-line input for translation exercises -->
+            <div class="input-wrapper">
+                <MudTextField T="string"
+                              Label="Your Answer"
+                              @bind-Value="_userAnswer"
+                              Variant="Variant.Outlined"
+                              FullWidth="true"
+                              Class="mb-3 exercise-input"
+                              Disabled="@_isUpdating"
+                              Style="color: var(--text-on-dark);" />
+            </div>
+        }
+    }
+
+    <!-- Exercise Feedback Component -->
+    <ExerciseFeedback IsCorrect="@_isCorrect"
+                      FeedbackMessage="@_feedbackMessage"
+                      Explanation="@_explanation"
+                      CorrectAnswer="@(_attemptCount >= 3 ? Exercise.CorrectAnswer : null)"
+                      ShowRetryButton="@_isSubmitted"
+                      OnRetry="@Retry" />
+
+    <!-- Hints Display -->
+    @if (_hintsUsed.Any())
+    {
+        <MudPaper Elevation="1"
+                  Class="pa-3 mb-3"
+                  Style="background: rgba(236, 201, 75, 0.1);
+                         border-left: 4px solid var(--gold-500);">
+            <MudText Typo="Typo.h6"
+                     Style="color: var(--gold-500);"
+                     Class="mb-2">
+                Hints
+            </MudText>
+            @foreach (var hintIndex in _hintsUsed)
+            {
+                <MudText Typo="Typo.body2" Class="mb-1" Style="color: var(--text-on-dark);">
+                    • @_hints[hintIndex]
+                </MudText>
+            }
+        </MudPaper>
+    }
+
+    <!-- Button Group -->
+    <div class="button-group">
+        @if (!_isSubmitted)
+        {
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       OnClick="@SubmitAnswer"
+                       Disabled="@(string.IsNullOrWhiteSpace(_userAnswer) || _isUpdating)"
+                       StartIcon="@Icons.Material.Filled.Check"
+                       Class="submit-button">
+                Submit Answer
+            </MudButton>
+
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Secondary"
+                       OnClick="@RequestHint"
+                       Disabled="@(_hintsUsed.Count >= _hints.Count || _isUpdating)"
+                       StartIcon="@Icons.Material.Filled.Lightbulb"
+                       Style="border-color: rgba(236, 201, 75, 0.5); color: var(--text-on-dark);">
+                Get Hint (@(_hints.Count - _hintsUsed.Count) left)
+            </MudButton>
+
+            <MudButton Variant="Variant.Text"
+                       Color="Color.Default"
+                       OnClick="@Skip"
+                       StartIcon="@Icons.Material.Filled.SkipNext"
+                       Style="color: var(--text-on-dark) !important;">
+                Skip
+            </MudButton>
+        }
+    </div>
+</MudCard>
+
+@code {
+    // ============================================================
+    // COMPONENT PARAMETERS
+    // ============================================================
+
+    [Parameter]
+    public Exercise Exercise { get; set; } = null!;
+
+    [Parameter]
+    public EventCallback<ExerciseSubmission> OnExerciseSubmitted { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnHintRequested { get; set; }
+
+    [Parameter]
+    public EventCallback OnExerciseSkipped { get; set; }
+
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    // ============================================================
+    // COMPONENT STATE FIELDS
+    // ============================================================
+
+    private string _userAnswer = string.Empty;
+    private List<string> _hints = new();
+    private List<int> _hintsUsed = new();
+    private bool _isSubmitted = false;
+    private bool _isUpdating = false;
+    private string? _feedbackMessage;
+    private string? _explanation;
+    private bool _isCorrect = false;
+    private int _attemptCount = 0;
+    private int _retryCount = 0;
+    private DateTime _startTime;
+    private int _previousExerciseId = -1;
+    private int _currentVariationIndex = 0;
+    private string _originalPrompt = string.Empty;
+    private string _originalCorrectAnswer = string.Empty;
+    private List<string> _shuffledGrammarOptions = new();
+    private Random _random = new Random();
+
+    // ============================================================
+    // LIFECYCLE METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Initializes component state when first rendered.
+    /// Loads hints, explanation, and tracks start time.
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        _hints = new List<string>(Exercise.Hints ?? new());
+        _explanation = Exercise.Explanation;
+        _startTime = DateTime.Now;
+        _previousExerciseId = Exercise.Id;
+        _originalPrompt = Exercise.Prompt;
+        _originalCorrectAnswer = Exercise.CorrectAnswer;
+        _currentVariationIndex = 0;
+        ShuffleGrammarOptions();
+    }
+
+    /// <summary>
+    /// Detects exercise changes and resets component state.
+    /// Enables component reuse across different exercises.
+    /// </summary>
+    protected override void OnParametersSet()
+    {
+        if (_previousExerciseId != Exercise.Id)
+        {
+            // Reload hints, explanation, and original values from new exercise
+            _hints = new List<string>(Exercise.Hints ?? new());
+            _explanation = Exercise.Explanation;
+            _originalPrompt = Exercise.Prompt;
+            _originalCorrectAnswer = Exercise.CorrectAnswer;
+            _currentVariationIndex = 0;
+            ShuffleGrammarOptions();
+
+            Reset();
+            _previousExerciseId = Exercise.Id;
+        }
+    }
+
+    // ============================================================
+    // GRAMMAR OPTIONS SHUFFLING
+    // ============================================================
+
+    /// <summary>
+    /// Shuffles grammar options to randomize answer position.
+    /// Prevents users from always selecting the first option.
+    /// </summary>
+    private void ShuffleGrammarOptions()
+    {
+        if (Exercise.GrammarOptions == null || !Exercise.GrammarOptions.Any())
+        {
+            _shuffledGrammarOptions = new List<string>();
+            return;
+        }
+
+        // Create a copy of the options list
+        _shuffledGrammarOptions = new List<string>(Exercise.GrammarOptions);
+
+        // Fisher-Yates shuffle algorithm
+        int n = _shuffledGrammarOptions.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = _random.Next(n + 1);
+            var temp = _shuffledGrammarOptions[k];
+            _shuffledGrammarOptions[k] = _shuffledGrammarOptions[n];
+            _shuffledGrammarOptions[n] = temp;
+        }
+    }
+
+    // ============================================================
+    // ANSWER VALIDATION
+    // ============================================================
+
+    /// <summary>
+    /// Validates user answer against correct answer and variations.
+    /// Uses normalized comparison for consistency.
+    /// </summary>
+    private bool CheckAnswer(string userAnswer)
+    {
+        var normalized = NormalizeAnswer(userAnswer);
+        var expected = NormalizeAnswer(Exercise.CorrectAnswer);
+
+        // Check exact match
+        if (normalized == expected)
+            return true;
+
+        // Check variations if available
+        if (Exercise.Variations != null && Exercise.Variations.Any())
+        {
+            return Exercise.Variations.Any(v =>
+                NormalizeAnswer(v) == normalized);
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Normalizes answer for consistent comparison.
+    /// Handles trim, case, apostrophes, spaces, and common filler words.
+    /// </summary>
+    private string NormalizeAnswer(string answer)
+    {
+        if (string.IsNullOrWhiteSpace(answer))
+            return string.Empty;
+
+        var normalized = answer
+            .Trim()  // Remove leading/trailing whitespace (spaces, tabs, newlines, etc.)
+            .Replace("'", "'")  // Normalize apostrophes for glottal stops
+            .Replace("  ", " ")   // Normalize multiple spaces to single space
+            .Replace("\t", " ")   // Replace tabs with spaces
+            .Replace("\n", " ")   // Replace newlines with spaces
+            .Replace("\r", " ")   // Replace carriage returns with spaces
+            .ToLower();           // Case-insensitive
+
+        // Collapse multiple spaces that might remain after replacements
+        while (normalized.Contains("  "))
+        {
+            normalized = normalized.Replace("  ", " ");
+        }
+
+        // Final trim to catch any edge cases
+        normalized = normalized.Trim();
+
+        // Strip common filler words/phrases at the beginning
+        var fillers = new[] { "it is ", "it's ", "the ", "a ", "an ", "to ", "this is ", "that is ", "these are ", "those are " };
+        foreach (var filler in fillers)
+        {
+            if (normalized.StartsWith(filler))
+            {
+                normalized = normalized.Substring(filler.Length).Trim();
+                break; // Only strip the first occurrence
+            }
+        }
+
+        return normalized;
+    }
+
+    // ============================================================
+    // SUBMIT ANSWER LOGIC
+    // ============================================================
+
+    /// <summary>
+    /// Handles answer submission with fast feedback (<100ms requirement).
+    /// Validates answer, displays immediate feedback, and emits submission event.
+    /// </summary>
+    private async Task SubmitAnswer()
+    {
+        _isUpdating = true;
+        _attemptCount++;
+
+        // Fast validation (synchronous, <1ms)
+        _isCorrect = CheckAnswer(_userAnswer);
+
+        // Immediate UI feedback (<100ms requirement)
+        _isSubmitted = true;
+
+        if (_isCorrect)
+        {
+            // Determine message based on exercise type and language
+            if (Exercise.Type == ExerciseType.Translation && Exercise.Prompt.Contains("'"))
+            {
+                // English celebration for Premortal → English
+                var englishCelebrations = new[] {
+                    "Great job!",
+                    "Excellent!",
+                    "Well done!",
+                    "Perfect!"
+                };
+                _feedbackMessage = englishCelebrations[new Random().Next(englishCelebrations.Length)];
+            }
+            else if (Exercise.Type == ExerciseType.Translation || Exercise.Type == ExerciseType.Writing || Exercise.Type == ExerciseType.Grammar)
+            {
+                // Premortal celebration for English → Premortal, Writing, and Grammar exercises
+                var celebrations = new[] {
+                    "Raast!",           // Good!
+                    "Raast raast!",     // Very good! (repetition for emphasis)
+                    "Raast rey!"        // Great! (good big)
+                };
+                _feedbackMessage = celebrations[new Random().Next(celebrations.Length)];
+            }
+            else
+            {
+                _feedbackMessage = "Correct! Well done.";
+            }
+            _explanation = Exercise.Explanation;
+        }
+        else
+        {
+            _feedbackMessage = "Not quite right. Try again or get a hint.";
+
+            // Show correct answer after 3 attempts
+            if (_attemptCount >= 3)
+            {
+                _explanation = $"The correct answer is: {Exercise.CorrectAnswer}";
+            }
+        }
+
+        _isUpdating = false;
+        StateHasChanged();  // Trigger UI update
+
+        // Background: Emit submission event
+        var submission = new ExerciseSubmission
+        {
+            ExerciseId = Exercise.Id,
+            UserAnswer = _userAnswer,
+            IsCorrect = _isCorrect,
+            AttemptNumber = _attemptCount,
+            RetryCount = _retryCount,
+            SubmittedAt = DateTime.Now,
+            HintsUsed = _hintsUsed.Select(i => _hints[i]).ToList()
+        };
+
+        await OnExerciseSubmitted.InvokeAsync(submission);
+    }
+
+    // ============================================================
+    // HINT MANAGEMENT
+    // ============================================================
+
+    /// <summary>
+    /// Displays next available hint to user.
+    /// Tracks hint usage and emits hint requested event.
+    /// </summary>
+    private async Task RequestHint()
+    {
+        if (_hintsUsed.Count < _hints.Count && !_isSubmitted)
+        {
+            var hintIndex = _hintsUsed.Count;
+            _hintsUsed.Add(hintIndex);
+            await OnHintRequested.InvokeAsync(hintIndex);
+            StateHasChanged();
+        }
+    }
+
+    // ============================================================
+    // SKIP AND RESET METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Skips current exercise and resets component state.
+    /// Emits skip event to parent for tracking.
+    /// </summary>
+    private async Task Skip()
+    {
+        await OnExerciseSkipped.InvokeAsync();
+        Reset();
+    }
+
+    /// <summary>
+    /// Resets all component state to initial values.
+    /// Used when new exercise loads or user skips.
+    /// </summary>
+    private void Reset()
+    {
+        _userAnswer = string.Empty;
+        _hintsUsed.Clear();
+        _isSubmitted = false;
+        _feedbackMessage = null;
+        _explanation = null;
+        _isCorrect = false;
+        _attemptCount = 0;
+        _retryCount = 0;
+        _currentVariationIndex = 0;
+        _startTime = DateTime.Now;
+
+        // Restore original exercise content
+        Exercise.Prompt = _originalPrompt;
+        Exercise.CorrectAnswer = _originalCorrectAnswer;
+
+        // Reshuffle grammar options for fresh start
+        ShuffleGrammarOptions();
+
+        StateHasChanged();
+    }
+
+    // ============================================================
+    // RETRY LOGIC
+    // ============================================================
+
+    /// <summary>
+    /// Applies the next variation from Exercise.Variations.
+    /// Cycles through variations using modulo for unlimited retries.
+    /// </summary>
+    private void ApplyNextVariation()
+    {
+        // Check if variations are available
+        if (Exercise.Variations == null || !Exercise.Variations.Any())
+        {
+            // No variations - keep original exercise
+            return;
+        }
+
+        // Calculate next variation index (cycles with modulo)
+        int index = _currentVariationIndex % Exercise.Variations.Count;
+        string variation = Exercise.Variations[index];
+
+        // Parse format: "prompt|answer"
+        var parts = variation.Split('|');
+        if (parts.Length == 2)
+        {
+            Exercise.Prompt = parts[0].Trim();
+            Exercise.CorrectAnswer = parts[1].Trim();
+            _currentVariationIndex++;
+        }
+        else
+        {
+            // Malformed variation - log error and keep current exercise
+            Console.WriteLine($"[ExerciseBase] Invalid variation format: {variation}");
+        }
+    }
+
+    /// <summary>
+    /// Allows user to retry after submission.
+    /// Clears input and feedback while preserving hints.
+    /// Applies next variation for practice variety.
+    /// </summary>
+    private void Retry()
+    {
+        // Apply next variation before clearing state
+        ApplyNextVariation();
+
+        // Reshuffle grammar options for new attempt
+        ShuffleGrammarOptions();
+
+        // Increment retry counter for analytics
+        _retryCount++;
+
+        // Clear user input and feedback
+        _userAnswer = string.Empty;
+        _isSubmitted = false;
+        _feedbackMessage = null;
+        _isCorrect = false;
+
+        // Keep _attemptCount (cumulative)
+        // Keep _hintsUsed (progressive hints remain)
+
+        StateHasChanged();
+    }
+}

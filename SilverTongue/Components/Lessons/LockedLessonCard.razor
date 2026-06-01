@@ -1,0 +1,74 @@
+@using SilverTongue.Models
+@using SilverTongue.Data
+
+<MudCard Class="mb-4 locked-lesson-card"
+         role="region"
+         aria-label="@($"Locked lesson {Lesson.Id}. {UnlockMessage}")"
+         Style="background: rgba(45, 33, 64, 0.8);
+                color: var(--text-on-dark);
+                border: 1px solid rgba(236, 201, 75, 0.2);">
+    <MudCardHeader>
+        <CardHeaderContent>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <MudIcon Icon="@Icons.Material.Filled.Lock"
+                         Style="color: var(--neutral-gray);"
+                         Size="Size.Medium" />
+                <div class="locked-content" aria-hidden="true">
+                    <MudText Typo="Typo.h6" Style="color: var(--text-on-dark);">
+                        Lesson @Lesson.Id: @Lesson.Title
+                    </MudText>
+                </div>
+            </div>
+        </CardHeaderContent>
+    </MudCardHeader>
+    <MudCardActions>
+        <MudText Typo="Typo.body2"
+                 Style="color: var(--neutral-gray); font-style: italic;">
+            <MudIcon Icon="@Icons.Material.Filled.Info"
+                     Size="Size.Small"
+                     Style="color: var(--neutral-gray);" />
+            @UnlockMessage
+        </MudText>
+    </MudCardActions>
+</MudCard>
+
+@code {
+    /// <summary>
+    /// The locked lesson to display.
+    /// </summary>
+    [Parameter]
+    public Lesson Lesson { get; set; } = null!;
+
+    /// <summary>
+    /// Optional previous lesson for unlock messaging.
+    /// If not provided, will be computed automatically.
+    /// </summary>
+    [Parameter]
+    public Lesson? PreviousLesson { get; set; }
+
+    /// <summary>
+    /// User progress data received via cascading parameter.
+    /// </summary>
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    private Lesson? _computedPreviousLesson;
+
+    /// <summary>
+    /// Message shown to user explaining how to unlock this lesson.
+    /// </summary>
+    private string UnlockMessage => _computedPreviousLesson != null
+        ? $"Complete \"{_computedPreviousLesson.Title}\" to unlock"
+        : "Complete previous lesson to unlock";
+
+    protected override void OnParametersSet()
+    {
+        // Use provided PreviousLesson or compute it
+        _computedPreviousLesson = PreviousLesson;
+
+        if (_computedPreviousLesson == null && Lesson.Id > 1)
+        {
+            _computedPreviousLesson = LessonData.GetLesson(Lesson.Id - 1);
+        }
+    }
+}

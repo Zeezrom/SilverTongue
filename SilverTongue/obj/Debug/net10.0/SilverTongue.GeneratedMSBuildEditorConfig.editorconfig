@@ -1,0 +1,208 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.VerifyReferenceTrimCompatibility = 
+build_property.VerifyReferenceAotCompatibility = 
+build_property.MudDebugAnalyzer = 
+build_property.MudAllowedAttributePattern = 
+build_property.MudAllowedAttributeList = 
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = SilverTongue
+build_property.RootNamespace = SilverTongue
+build_property.ProjectDir = C:\src\repos\github\SilverTongue\SilverTongue\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\src\repos\github\SilverTongue\SilverTongue
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Assessments/Quiz.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBc3Nlc3NtZW50c1xRdWl6LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Exercises/ExerciseFeedback.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xFeGVyY2lzZXNcRXhlcmNpc2VGZWVkYmFjay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Exercises/SentenceConstructionExercise.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xFeGVyY2lzZXNcU2VudGVuY2VDb25zdHJ1Y3Rpb25FeGVyY2lzZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/AnimationTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQW5pbWF0aW9uVGVzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Certification.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2VydGlmaWNhdGlvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Counter.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291bnRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/ExerciseFeedbackTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXhlcmNpc2VGZWVkYmFja1Rlc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/ExerciseTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXhlcmNpc2VUZXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/FlashcardTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRmxhc2hjYXJkVGVzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/GrammarExerciseTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR3JhbW1hckV4ZXJjaXNlVGVzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/GrammarTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR3JhbW1hclRlc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/MudBlazorTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXVkQmxhem9yVGVzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/NotFound.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTm90Rm91bmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/PremortalTextDisplayTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJlbW9ydGFsVGV4dERpc3BsYXlUZXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/PremortalToEnglishExerciseTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJlbW9ydGFsVG9FbmdsaXNoRXhlcmNpc2VUZXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/QuizPage.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUXVpelBhZ2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/QuizTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUXVpelRlc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/SentenceConstructionTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VudGVuY2VDb25zdHJ1Y3Rpb25UZXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Settings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2V0dGluZ3MucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/TranslationExerciseTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVHJhbnNsYXRpb25FeGVyY2lzZVRlc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/VocabularyTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVm9jYWJ1bGFyeVRlc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Weather.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2VhdGhlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/WritingExerciseTest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV3JpdGluZ0V4ZXJjaXNlVGVzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/src/repos/github/SilverTongue/SilverTongue/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-bgmdys7u4s
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Animations/UnlockAnimation.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBbmltYXRpb25zXFVubG9ja0FuaW1hdGlvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-ck1at9bai3
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Assessments/Flashcard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBc3Nlc3NtZW50c1xGbGFzaGNhcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-uovjy5j8mp
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Examples/ProgressDisplay.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xFeGFtcGxlc1xQcm9ncmVzc0Rpc3BsYXkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-aohsvkdmz8
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Examples/ProgressUpdater.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xFeGFtcGxlc1xQcm9ncmVzc1VwZGF0ZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-isy13pt5se
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Exercises/ExerciseBase.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xFeGVyY2lzZXNcRXhlcmNpc2VCYXNlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-m0937nqig3
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Lessons/LockedLessonCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMZXNzb25zXExvY2tlZExlc3NvbkNhcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-hxpwzj34j9
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Progress/ProgressVisualization.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQcm9ncmVzc1xQcm9ncmVzc1Zpc3VhbGl6YXRpb24ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-cabq3b51zz
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Shared/PassageReader.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcUGFzc2FnZVJlYWRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-uifwz9ql99
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Shared/VocabularyCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcVm9jYWJ1bGFyeUNhcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-cm6yz8u0kl
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Components/Text/PremortalTextDisplay.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xUZXh0XFByZW1vcnRhbFRleHREaXNwbGF5LnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-sbw0odax41
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-4r2edpnzmk
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-dzmxtbj2vg
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Glossary.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR2xvc3NhcnkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-gu7943mt7o
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-e9qffrb1ir
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/LessonDetail.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTGVzc29uRGV0YWlsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-y75svj72qs
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Lessons.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTGVzc29ucy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-qzjki0fjqb
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Passages.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFzc2FnZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-ttw3a8fyrl
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/Progress.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZ3Jlc3MucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-nlx5opbvgr
+
+[C:/src/repos/github/SilverTongue/SilverTongue/Pages/StateDemo.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RhdGVEZW1vLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-gz44j9yal8

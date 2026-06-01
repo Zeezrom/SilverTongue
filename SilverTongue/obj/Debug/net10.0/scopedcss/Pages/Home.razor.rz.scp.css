@@ -1,0 +1,357 @@
+/* Landing Page - SilverTongue Home
+   ========================================================================== */
+
+.landing-page[b-e9qffrb1ir] {
+    width: 100%;
+}
+
+/* Hero Section
+   ========================================================================== */
+
+.hero-section[b-e9qffrb1ir] {
+    padding: var(--spacing-8) 0;
+    background: linear-gradient(135deg, rgba(107, 70, 193, 0.2) 0%, rgba(45, 33, 64, 0.3) 100%);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--spacing-7);
+}
+
+.hero-title[b-e9qffrb1ir] {
+    color: var(--gold-500);
+    font-family: var(--font-heading);
+    letter-spacing: var(--ls-heading);
+}
+
+.hero-tagline[b-e9qffrb1ir] {
+    color: var(--gold-300);
+    font-family: var(--font-heading);
+}
+
+.hero-description[b-e9qffrb1ir] {
+    color: var(--gold-300);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions[b-e9qffrb1ir] {
+    display: flex;
+    gap: var(--spacing-4);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-cta[b-e9qffrb1ir] {
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+.hero-cta:hover[b-e9qffrb1ir] {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-purple);
+}
+
+.hero-secondary[b-e9qffrb1ir] {
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+.hero-secondary:hover[b-e9qffrb1ir] {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-gold);
+}
+
+/* Seven Elements Section
+   ========================================================================== */
+
+.elements-section[b-e9qffrb1ir] {
+    padding: var(--spacing-7) 0;
+    margin-bottom: var(--spacing-7);
+}
+
+.section-title[b-e9qffrb1ir] {
+    color: var(--gold-500);
+    font-family: var(--font-heading);
+}
+
+.element-card[b-e9qffrb1ir] {
+    background: var(--surface-elevated);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-5);
+    text-align: center;
+    transition: all var(--transition-normal) var(--ease-smooth);
+    cursor: pointer;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-3);
+}
+
+.element-card:hover[b-e9qffrb1ir] {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.element-icon[b-e9qffrb1ir] {
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+.element-name[b-e9qffrb1ir] {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* Element-specific colors and hover effects */
+/* Fire - Red */
+.element-fire[b-e9qffrb1ir] {
+    border-color: rgba(245, 101, 101, 0.3);
+}
+
+.element-fire:hover[b-e9qffrb1ir] {
+    border-color: var(--element-fire);
+    box-shadow: 0 0 20px rgba(245, 101, 101, 0.4);
+}
+
+.element-fire .element-icon[b-e9qffrb1ir] {
+    color: var(--element-fire);
+}
+
+.element-fire .element-name[b-e9qffrb1ir] {
+    color: var(--element-fire);
+}
+
+/* Water - Blue */
+.element-water[b-e9qffrb1ir] {
+    border-color: rgba(66, 153, 225, 0.3);
+}
+
+.element-water:hover[b-e9qffrb1ir] {
+    border-color: var(--element-water);
+    box-shadow: 0 0 20px rgba(66, 153, 225, 0.4);
+}
+
+.element-water .element-icon[b-e9qffrb1ir] {
+    color: var(--element-water);
+}
+
+.element-water .element-name[b-e9qffrb1ir] {
+    color: var(--element-water);
+}
+
+/* Nature - Green */
+.element-nature[b-e9qffrb1ir] {
+    border-color: rgba(56, 161, 105, 0.3);
+}
+
+.element-nature:hover[b-e9qffrb1ir] {
+    border-color: var(--element-nature);
+    box-shadow: 0 0 20px rgba(56, 161, 105, 0.4);
+}
+
+.element-nature .element-icon[b-e9qffrb1ir] {
+    color: var(--element-nature);
+}
+
+.element-nature .element-name[b-e9qffrb1ir] {
+    color: var(--element-nature);
+}
+
+/* Light - Yellow */
+.element-light[b-e9qffrb1ir] {
+    border-color: rgba(250, 240, 137, 0.3);
+}
+
+.element-light:hover[b-e9qffrb1ir] {
+    border-color: var(--element-light);
+    box-shadow: 0 0 20px rgba(250, 240, 137, 0.4);
+}
+
+.element-light .element-icon[b-e9qffrb1ir] {
+    color: var(--element-light);
+}
+
+.element-light .element-name[b-e9qffrb1ir] {
+    color: var(--element-light);
+}
+
+/* Darkness - Purple */
+.element-darkness[b-e9qffrb1ir] {
+    border-color: rgba(159, 122, 234, 0.3);
+}
+
+.element-darkness:hover[b-e9qffrb1ir] {
+    border-color: var(--purple-300);
+    box-shadow: 0 0 20px rgba(159, 122, 234, 0.4);
+}
+
+.element-darkness .element-icon[b-e9qffrb1ir] {
+    color: var(--purple-300);
+}
+
+.element-darkness .element-name[b-e9qffrb1ir] {
+    color: var(--purple-300);
+}
+
+/* Air - White */
+.element-air[b-e9qffrb1ir] {
+    border-color: rgba(237, 242, 247, 0.3);
+}
+
+.element-air:hover[b-e9qffrb1ir] {
+    border-color: var(--text-on-dark);
+    box-shadow: 0 0 20px rgba(237, 242, 247, 0.4);
+}
+
+.element-air .element-icon[b-e9qffrb1ir] {
+    color: var(--text-on-dark);
+}
+
+.element-air .element-name[b-e9qffrb1ir] {
+    color: var(--text-on-dark);
+}
+
+/* Language Philosophy Section
+   ========================================================================== */
+
+.philosophy-section[b-e9qffrb1ir] {
+    padding: var(--spacing-7) 0;
+    margin-bottom: var(--spacing-7);
+}
+
+.philosophy-card[b-e9qffrb1ir] {
+    text-align: center;
+    padding: var(--spacing-4);
+}
+
+[b-e9qffrb1ir] .philosophy-card .mud-typography-h6 {
+    color: var(--gold-400) !important;
+    font-family: var(--font-heading);
+}
+
+[b-e9qffrb1ir] .philosophy-card .mud-typography-body2 {
+    color: var(--text-on-dark) !important;
+}
+
+.sample-phrase-card[b-e9qffrb1ir] {
+    background: rgba(45, 33, 64, 0.6) !important;
+    border: 1px solid var(--divider);
+    text-align: center;
+}
+
+.sample-phrase-label[b-e9qffrb1ir] {
+    color: var(--text-on-dark) !important;
+}
+
+.sample-phrase-premortal[b-e9qffrb1ir] {
+    color: var(--gold-500) !important;
+}
+
+.sample-phrase-translation[b-e9qffrb1ir] {
+    color: var(--text-on-dark) !important;
+}
+
+/* Features Section
+   ========================================================================== */
+
+.features-section[b-e9qffrb1ir] {
+    padding: var(--spacing-7) 0 var(--spacing-8) 0;
+}
+
+.feature-card[b-e9qffrb1ir] {
+    background: rgba(45, 33, 64, 0.6) !important;
+    border: 1px solid var(--divider);
+    transition: all var(--transition-normal) var(--ease-smooth);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover[b-e9qffrb1ir] {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow-purple);
+    border-color: var(--gold-500);
+}
+
+.feature-icon-container[b-e9qffrb1ir] {
+    text-align: center;
+    margin-bottom: var(--spacing-3);
+}
+
+[b-e9qffrb1ir] .feature-card .mud-typography-h6 {
+    color: var(--gold-400) !important;
+    font-family: var(--font-heading);
+}
+
+[b-e9qffrb1ir] .feature-card .mud-typography-body2 {
+    color: var(--text-on-dark) !important;
+}
+
+[b-e9qffrb1ir] .feature-card .mud-card-content {
+    flex-grow: 1;
+}
+
+/* Override any default MudBlazor gray text */
+[b-e9qffrb1ir] .landing-page .mud-typography {
+    color: var(--text-on-dark) !important;
+}
+
+[b-e9qffrb1ir] .landing-page .mud-typography-h3,
+[b-e9qffrb1ir] .landing-page .mud-typography-h4,
+[b-e9qffrb1ir] .landing-page .mud-typography-h5,
+[b-e9qffrb1ir] .landing-page .mud-typography-h6 {
+    color: var(--gold-400) !important;
+}
+
+/* Responsive Design
+   ========================================================================== */
+
+/* Mobile - Stack elements, reduce spacing */
+@media (max-width: 767px) {
+    .hero-section[b-e9qffrb1ir] {
+        padding: var(--spacing-6) 0;
+        margin-bottom: var(--spacing-5);
+    }
+
+    .elements-section[b-e9qffrb1ir],
+    .philosophy-section[b-e9qffrb1ir],
+    .features-section[b-e9qffrb1ir] {
+        padding: var(--spacing-5) 0;
+        margin-bottom: var(--spacing-5);
+    }
+
+    .element-card[b-e9qffrb1ir] {
+        height: 120px;
+        padding: var(--spacing-4);
+    }
+
+    .hero-actions[b-e9qffrb1ir] {
+        flex-direction: column;
+        gap: var(--spacing-3);
+    }
+
+    [b-e9qffrb1ir] .hero-actions .mud-button {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* Tablet - Adjust grid and spacing */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hero-section[b-e9qffrb1ir] {
+        padding: var(--spacing-7) 0;
+    }
+
+    .element-card[b-e9qffrb1ir] {
+        height: 130px;
+    }
+}
+
+/* Desktop - Full experience */
+@media (min-width: 1024px) {
+    .hero-title[b-e9qffrb1ir] {
+        font-size: 3rem;
+    }
+
+    .element-card[b-e9qffrb1ir] {
+        height: 150px;
+    }
+}

@@ -1,0 +1,149 @@
+@using SilverTongue.Models
+
+<MudCard Elevation="2" Class="vocabulary-card" Style="background: rgba(45, 33, 64, 0.6) !important; border: 1px solid rgba(236, 201, 75, 0.2);">
+    <MudCardHeader Style="background: rgba(107, 70, 193, 0.2) !important; border-bottom: 1px solid rgba(236, 201, 75, 0.2);">
+        <CardHeaderContent>
+            <MudText Typo="Typo.h6" Style="color: var(--gold-400); font-family: 'EB Garamond', serif;">
+                @Entry.PremortalWord
+            </MudText>
+            <MudText Typo="Typo.caption" Style="color: var(--text-on-dark);">
+                @Entry.Pronunciation
+            </MudText>
+        </CardHeaderContent>
+        <CardHeaderActions>
+            <MudIconButton Icon="@(IsExpanded ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore)"
+                           Color="Color.Warning"
+                           OnClick="ToggleExpanded"
+                           aria-label="@(IsExpanded ? "Collapse" : "Expand")" />
+        </CardHeaderActions>
+    </MudCardHeader>
+    <MudCardContent>
+        @* Primary Meanings *@
+        <div class="meanings-container">
+            @foreach (var meaning in Entry.Meanings.Take(3))
+            {
+                <MudChip T="string" Size="Size.Small" Style="background: var(--surface-variant); color: var(--text-on-dark);">
+                    @meaning
+                </MudChip>
+            }
+            @if (Entry.Meanings.Count > 3 && !IsExpanded)
+            {
+                <MudChip T="string" Size="Size.Small" Style="background: var(--surface-variant); color: var(--text-on-dark);">
+                    +@(Entry.Meanings.Count - 3) more
+                </MudChip>
+            }
+            @if (Entry.Meanings.Count > 3 && IsExpanded)
+            {
+                @foreach (var meaning in Entry.Meanings.Skip(3))
+                {
+                    <MudChip T="string" Size="Size.Small" Style="background: var(--surface-variant); color: var(--text-on-dark);">
+                        @meaning
+                    </MudChip>
+                }
+            }
+        </div>
+
+        @* Part of Speech and Category Badge *@
+        <div class="mt-2">
+            <MudChip T="string" Size="Size.Small" Icon="@Icons.Material.Filled.Category" Color="Color.Info" Style="color: var(--text-on-dark);">
+                @Entry.PartOfSpeech
+            </MudChip>
+            <MudChip T="string" Size="Size.Small" Icon="@Icons.Material.Filled.Bookmarks" Color="Color.Warning" Style="color: var(--text-on-dark);">
+                @GetCategoryShortName(Entry.ThematicCategory)
+            </MudChip>
+        </div>
+
+        @* Expanded Content *@
+        @if (IsExpanded)
+        {
+            <MudDivider Class="my-3" />
+
+            <div class="mb-3">
+                <MudText Typo="Typo.caption" Style="color: var(--gold-300); text-transform: uppercase; letter-spacing: 0.5px;">
+                    Usage
+                </MudText>
+                <MudText Typo="Typo.body2" Class="mt-1" Style="color: var(--text-on-dark);">
+                    @(string.IsNullOrWhiteSpace(Entry.UsageNotes) ? $"Used as {Entry.PartOfSpeech.ToLower()}. See examples below for common usage patterns." : Entry.UsageNotes)
+                </MudText>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Entry.CulturalNotes))
+            {
+                <div class="mb-3">
+                    <MudText Typo="Typo.caption" Style="color: var(--gold-300); text-transform: uppercase; letter-spacing: 0.5px;">
+                        Cultural Context
+                    </MudText>
+                    <MudText Typo="Typo.body2" Class="mt-1" Style="color: var(--text-on-dark);">
+                        @Entry.CulturalNotes
+                    </MudText>
+                </div>
+            }
+
+            @if (Entry.ExampleSentences != null && Entry.ExampleSentences.Any())
+            {
+                <div>
+                    <MudText Typo="Typo.caption" Style="color: var(--gold-300); text-transform: uppercase; letter-spacing: 0.5px;">
+                        Examples
+                    </MudText>
+                    @foreach (var example in Entry.ExampleSentences.Select((sentence, index) => new { sentence, index }))
+                    {
+                        <div class="example-sentence mt-2">
+                            <MudText Typo="Typo.body2" Style="color: var(--gold-300); font-family: 'EB Garamond', serif; font-style: italic;">
+                                @example.sentence
+                            </MudText>
+                            @if (Entry.ExampleTranslations != null && example.index < Entry.ExampleTranslations.Count)
+                            {
+                                <MudText Typo="Typo.body2" Class="mt-1" Style="color: var(--text-on-dark); font-size: 0.875rem;">
+                                    @Entry.ExampleTranslations[example.index]
+                                </MudText>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (Entry.IntroducedInLesson.HasValue)
+            {
+                <MudDivider Class="my-3" Style="border-color: rgba(236, 201, 75, 0.2);" />
+                <MudText Typo="Typo.caption" Style="color: var(--text-disabled);">
+                    Introduced in Lesson @Entry.IntroducedInLesson
+                </MudText>
+            }
+        }
+    </MudCardContent>
+</MudCard>
+
+@code {
+    [Parameter, EditorRequired]
+    public VocabularyEntry Entry { get; set; } = null!;
+
+    [Parameter]
+    public bool InitiallyExpanded { get; set; } = false;
+
+    private bool IsExpanded { get; set; }
+
+    protected override void OnInitialized()
+    {
+        IsExpanded = InitiallyExpanded;
+    }
+
+    private void ToggleExpanded()
+    {
+        IsExpanded = !IsExpanded;
+    }
+
+    private string GetCategoryShortName(ThematicCategory category)
+    {
+        return category switch
+        {
+            ThematicCategory.PeopleAndBeings => "People",
+            ThematicCategory.NatureAndElements => "Nature",
+            ThematicCategory.EmotionsAndMind => "Emotions",
+            ThematicCategory.ObjectsAndTools => "Objects",
+            ThematicCategory.SocietyAndCulture => "Society",
+            ThematicCategory.QualitiesAndDescriptions => "Qualities",
+            ThematicCategory.NumbersAndQuantities => "Numbers",
+            _ => category.ToString()
+        };
+    }
+}

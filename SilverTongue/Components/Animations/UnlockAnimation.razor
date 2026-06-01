@@ -1,0 +1,85 @@
+@*
+    Unlock Animation Component
+    Displays a magical celebration animation with particle effects when a user unlocks a new lesson.
+    Includes gold/purple particle burst, "Lesson Unlocked!" message, and respects reduced motion preferences.
+*@
+
+@using SilverTongue.Models
+@implements IDisposable
+
+@if (_isAnimating)
+{
+    <div class="unlock-animation-overlay">
+        <div class="unlock-animation-container">
+            <div class="particles">
+                @for (int i = 0; i < 16; i++)
+                {
+                    <div class="particle particle-@i"></div>
+                }
+            </div>
+
+            <div class="unlock-message">
+                <MudIcon Icon="@Icons.Material.Filled.LockOpen"
+                         Size="Size.Large"
+                         Class="unlock-icon"
+                         Style="color: var(--gold-500) !important;" />
+                <MudText Typo="Typo.h3" Class="unlock-title">
+                    Lesson Unlocked!
+                </MudText>
+                @if (!string.IsNullOrEmpty(UnlockedLessonTitle))
+                {
+                    <MudText Typo="Typo.h6" Class="unlock-subtitle">
+                        @UnlockedLessonTitle
+                    </MudText>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public bool Show { get; set; } = false;
+
+    [Parameter]
+    public EventCallback OnAnimationComplete { get; set; }
+
+    [Parameter]
+    public int Duration { get; set; } = 3000; // milliseconds
+
+    [Parameter]
+    public string UnlockedLessonTitle { get; set; } = "";
+
+    private bool _isAnimating = false;
+    private bool _hasAnimated = false;
+    private System.Threading.Timer? _animationTimer;
+
+    protected override void OnParametersSet()
+    {
+        if (Show && !_hasAnimated)
+        {
+            _isAnimating = true;
+            _hasAnimated = true;
+            StartAnimationTimer();
+        }
+    }
+
+    private void StartAnimationTimer()
+    {
+        _animationTimer = new System.Threading.Timer(async _ =>
+        {
+            _isAnimating = false;
+            await InvokeAsync(async () =>
+            {
+                await OnAnimationComplete.InvokeAsync();
+                StateHasChanged();
+            });
+            _animationTimer?.Dispose();
+        }, null, Duration, Timeout.Infinite);
+    }
+
+    public void Dispose()
+    {
+        _animationTimer?.Dispose();
+    }
+}

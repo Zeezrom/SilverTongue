@@ -1,0 +1,136 @@
+/* Progress Visualization Component Styles
+   ========================================================================== */
+
+/* Timeline container - horizontal layout with wrapping and vertical scroll */
+.lesson-timeline[b-cabq3b51zz] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4) 0;
+    margin-top: var(--spacing-4);
+    border-top: 1px solid rgba(236, 201, 75, 0.2);
+    max-width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    scroll-behavior: smooth;
+
+    /* Custom dark theme scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-500) rgba(45, 33, 64, 0.3);
+}
+
+/* Webkit scrollbar styling (Chrome/Edge) */
+.lesson-timeline[b-cabq3b51zz]::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lesson-timeline[b-cabq3b51zz]::-webkit-scrollbar-track {
+    background: rgba(45, 33, 64, 0.3);
+    border-radius: var(--radius-sm);
+}
+
+.lesson-timeline[b-cabq3b51zz]::-webkit-scrollbar-thumb {
+    background: var(--gold-500);
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast) var(--ease-smooth);
+}
+
+.lesson-timeline[b-cabq3b51zz]::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-600);
+}
+
+/* Individual timeline item */
+.timeline-item[b-cabq3b51zz] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+    flex-shrink: 0;
+}
+
+/* Icon container with glow effect for current lesson */
+.timeline-icon[b-cabq3b51zz] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: rgba(45, 33, 64, 0.6);
+    border: 2px solid rgba(236, 201, 75, 0.3);
+    transition: all var(--transition-normal) var(--ease-smooth);
+}
+
+/* Clickable icon styling */
+.timeline-icon.clickable[b-cabq3b51zz] {
+    cursor: pointer;
+}
+
+.timeline-icon.clickable:hover[b-cabq3b51zz] {
+    transform: scale(1.15);
+    box-shadow: var(--shadow-glow-gold);
+    border-color: var(--gold-500);
+}
+
+/* Glow effect for current lesson icon */
+.timeline-item:has(.mud-icon[style*="gold"]) .timeline-icon[b-cabq3b51zz] {
+    box-shadow: var(--shadow-glow-gold);
+    border-color: var(--gold-500);
+    background: rgba(236, 201, 75, 0.1);
+}
+
+/* Hover effect for timeline items */
+.timeline-item:hover .timeline-icon[b-cabq3b51zz] {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-glow-purple);
+}
+
+/* Progress bar customization */
+[b-cabq3b51zz] .mud-progress-linear {
+    height: 12px;
+    border-radius: var(--radius-md);
+    background: rgba(45, 33, 64, 0.4);
+}
+
+[b-cabq3b51zz] .mud-progress-linear .mud-progress-linear-bar {
+    background: linear-gradient(90deg,
+        var(--purple-500) 0%,
+        var(--purple-300) 50%,
+        var(--gold-500) 100%);
+    box-shadow: var(--shadow-glow-purple);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .timeline-icon[b-cabq3b51zz] {
+        transition: none;
+    }
+
+    .timeline-item:hover .timeline-icon[b-cabq3b51zz] {
+        transform: none;
+    }
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .lesson-timeline[b-cabq3b51zz] {
+        gap: var(--spacing-2);
+        max-height: 250px;
+    }
+
+    .timeline-item[b-cabq3b51zz] {
+        min-width: 60px;
+    }
+
+    .timeline-icon[b-cabq3b51zz] {
+        width: 40px;
+        height: 40px;
+    }
+}

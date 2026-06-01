@@ -1,0 +1,120 @@
+@*
+    ExerciseFeedback Component
+    ==========================
+    Displays immediate feedback for exercise submissions with success/error messaging,
+    explanations, and retry functionality. Extracted from ExerciseBase for reusability.
+
+    Features:
+    - Success feedback with Premortal celebrations and gold checkmark icon
+    - Error feedback with educational explanations
+    - Correct answer display after multiple attempts
+    - Retry button with EventCallback integration
+    - <100ms render time requirement (NFR-P5)
+    - Mystical dark theme styling consistent with design system
+*@
+
+@using SilverTongue.Models
+
+@if (FeedbackMessage != null)
+{
+    <MudAlert Severity="@(IsCorrect ? Severity.Success : Severity.Error)"
+              Class="mb-3"
+              Style="background: rgba(45, 33, 64, 0.8); border: 1px solid rgba(236, 201, 75, 0.2);"
+              role="alert"
+              aria-live="assertive"
+              aria-atomic="true">
+
+        <!-- Success Feedback -->
+        @if (IsCorrect)
+        {
+            <div class="d-flex align-center">
+                <MudIcon Icon="@Icons.Material.Filled.CheckCircle"
+                         Style="color: var(--gold-500);"
+                         Class="mr-2"
+                         aria-hidden="true" />
+                <MudText Typo="Typo.body1" Class="premortal-text">
+                    @FeedbackMessage
+                </MudText>
+            </div>
+        }
+        else
+        {
+            <!-- Error Feedback -->
+            <MudText Typo="Typo.body1">@FeedbackMessage</MudText>
+        }
+
+        <!-- Explanation (shown for both correct and incorrect) -->
+        @if (Explanation != null)
+        {
+            <MudText Typo="Typo.body2" Class="mt-2">
+                @Explanation
+            </MudText>
+        }
+
+        <!-- Correct Answer (shown only after multiple incorrect attempts) -->
+        @if (!IsCorrect && CorrectAnswer != null)
+        {
+            <MudText Typo="Typo.body2" Class="mt-2" Style="color: var(--gold-500);">
+                The correct answer is: <strong>@CorrectAnswer</strong>
+            </MudText>
+        }
+
+        <!-- Retry Button -->
+        @if (ShowRetryButton && !IsCorrect)
+        {
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       OnClick="@(() => OnRetry.InvokeAsync())"
+                       StartIcon="@Icons.Material.Filled.Refresh"
+                       Class="mt-3">
+                Try Again
+            </MudButton>
+        }
+    </MudAlert>
+}
+
+@code {
+    // ============================================================
+    // COMPONENT PARAMETERS
+    // ============================================================
+
+    /// <summary>
+    /// Indicates whether the user's answer was correct.
+    /// </summary>
+    [Parameter]
+    public bool IsCorrect { get; set; }
+
+    /// <summary>
+    /// The feedback message to display (success or error message).
+    /// </summary>
+    [Parameter]
+    public string? FeedbackMessage { get; set; }
+
+    /// <summary>
+    /// Optional explanation providing educational context for the answer.
+    /// Shown for both correct and incorrect answers when provided.
+    /// </summary>
+    [Parameter]
+    public string? Explanation { get; set; }
+
+    /// <summary>
+    /// The correct answer to display after multiple incorrect attempts.
+    /// Only shown when IsCorrect is false and this property is not null.
+    /// </summary>
+    [Parameter]
+    public string? CorrectAnswer { get; set; }
+
+    /// <summary>
+    /// Controls whether the retry button is displayed.
+    /// Only shown for incorrect answers when true.
+    /// </summary>
+    [Parameter]
+    public bool ShowRetryButton { get; set; } = false;
+
+    /// <summary>
+    /// Event callback invoked when the user clicks the retry button.
+    /// Parent component should handle resetting state for a new attempt.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnRetry { get; set; }
+}

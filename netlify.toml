@@ -1,0 +1,52 @@
+# Netlify Configuration for SilverTongue Blazor WebAssembly
+# Story 10.1: Configure Netlify Static Hosting
+
+[build]
+  # Install .NET 10 SDK and build the application
+  command = """
+    curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --version 10.0 --install-dir ./dotnet
+    export DOTNET_ROOT=$(pwd)/dotnet
+    export PATH=$PATH:$(pwd)/dotnet
+    dotnet --version
+    cd SilverTongue
+    dotnet publish -c Release
+  """
+
+  # Publish directory containing the built static files
+  publish = "SilverTongue/bin/Release/net10.0/publish/wwwroot"
+
+# SPA Routing: Redirect all routes to index.html for Blazor client-side routing
+# Status 200 = rewrite (server-side, maintains original URL in browser)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers (Story 10.4: Enable Wix iframe embedding)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Enable gzip/brotli compression (Netlify handles this automatically, but explicit is good)
+    X-Content-Type-Options = "nosniff"
+    # X-Frame-Options = "DENY" - Removed for iframe embedding (Story 10.4)
+    # Replaced with Content-Security-Policy frame-ancestors (modern approach)
+    Content-Security-Policy = "frame-ancestors 'self' https://*.wixsite.com https://*.wix.com;"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets (Blazor _framework files have cache-busting hashes)
+[[headers]]
+  for = "/_framework/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache CSS and JS with shorter duration (may update more frequently)
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

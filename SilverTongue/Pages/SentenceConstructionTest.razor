@@ -1,0 +1,79 @@
+@page "/sentence-construction-test"
+@using SilverTongue.Models
+@using SilverTongue.Data
+
+<MudContainer MaxWidth="MaxWidth.Medium">
+    <MudText Typo="Typo.h4" Class="mb-4" Style="color: var(--gold-500);">
+        Sentence Construction Exercise Test
+    </MudText>
+
+    @if (_currentExercise != null)
+    {
+        <SentenceConstructionExercise Exercise="@_currentExercise"
+                                      OnExerciseSubmitted="@HandleSubmission"
+                                      OnHintRequested="@HandleHintRequest"
+                                      OnExerciseSkipped="@HandleSkip" />
+
+        <MudDivider Class="my-4" />
+
+        @if (_submissions.Any())
+        {
+            <MudPaper Elevation="2"
+                      Class="pa-4"
+                      Style="background: rgba(45, 33, 64, 0.8); color: var(--text-on-dark); border: 1px solid rgba(236, 201, 75, 0.2);">
+                <MudText Typo="Typo.h6" Style="color: var(--gold-500);" Class="mb-3">
+                    Submission Log:
+                </MudText>
+                @foreach (var sub in _submissions)
+                {
+                    <MudText Typo="Typo.body2" Class="mb-1">
+                        Attempt @sub.AttemptNumber: @sub.UserAnswer -
+                        @(sub.IsCorrect ? "✓ Correct" : "✗ Incorrect")
+                        @if (sub.HintsUsed.Any())
+                        {
+                            <span> (Hints: @sub.HintsUsed.Count)</span>
+                        }
+                    </MudText>
+                }
+            </MudPaper>
+        }
+    }
+    else
+    {
+        <MudAlert Severity="Severity.Info">
+            No sentence construction exercises found. Check ExerciseData.cs
+        </MudAlert>
+    }
+</MudContainer>
+
+@code {
+    private Exercise? _currentExercise;
+    private List<ExerciseSubmission> _submissions = new();
+
+    protected override void OnInitialized()
+    {
+        // Get first SentenceConstruction exercise (ID 400+)
+        var exercises = ExerciseData.GetAllExercises()
+            ?.Where(e => e.Type == ExerciseType.SentenceConstruction)
+            .ToList();
+
+        _currentExercise = exercises?.FirstOrDefault();
+    }
+
+    private async Task HandleSubmission(ExerciseSubmission submission)
+    {
+        _submissions.Add(submission);
+        Console.WriteLine($"Exercise {submission.ExerciseId} submitted: {submission.UserAnswer} - {(submission.IsCorrect ? "Correct" : "Incorrect")}");
+        StateHasChanged();
+    }
+
+    private async Task HandleHintRequest(int hintIndex)
+    {
+        Console.WriteLine($"Hint {hintIndex} requested");
+    }
+
+    private async Task HandleSkip()
+    {
+        Console.WriteLine("Exercise skipped");
+    }
+}

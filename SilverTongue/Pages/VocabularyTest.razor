@@ -1,0 +1,481 @@
+@page "/assessment/vocabulary"
+@using SilverTongue.Components.Assessments
+@using SilverTongue.Data
+@using SilverTongue.Models
+@using SilverTongue.Services
+
+@inject ProgressService ProgressService
+
+<PageTitle>Vocabulary Test - SilverTongue</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+    @if (!_testStarted)
+    {
+        <!-- START SCREEN (Task 10) -->
+        <MudPaper Elevation="3" Class="pa-6" Style="background: rgba(45, 33, 64, 0.9); border: 2px solid rgba(236, 201, 75, 0.3);">
+            <MudText Typo="Typo.h3" Align="Align.Center" Style="color: var(--gold-500);" Class="mb-4">
+                Final Vocabulary Test
+            </MudText>
+
+            <MudText Typo="Typo.body1" Class="mt-3 mb-3" Style="color: var(--text-on-dark);" Align="Align.Center">
+                Test your mastery of all @_totalWords Premortal vocabulary words.
+                For each word, assess whether you know its English translation.
+            </MudText>
+
+            @if (_totalWords == 0)
+            {
+                <MudAlert Severity="Severity.Error" Class="mt-3">
+                    No vocabulary words found. Please contact support.
+                </MudAlert>
+            }
+            else
+            {
+                <MudText Typo="Typo.body2" Class="mt-4 mb-2" Style="color: var(--text-on-dark);">
+                    <strong>Instructions:</strong>
+                </MudText>
+                <ul style="color: var(--text-on-dark);">
+                    <li>Words will be presented in random order</li>
+                    <li>Flip each card to see the translation</li>
+                    <li>Self-assess: "I Know This" or "Need More Practice"</li>
+                    <li>You need 85% (@((int)Math.Ceiling(_totalWords * 0.85)) words) to pass</li>
+                </ul>
+
+                <div class="d-flex justify-center mt-4">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               OnClick="@StartTest"
+                               StartIcon="@Icons.Material.Filled.PlayArrow"
+                               aria-label="Start vocabulary test">
+                        Start Vocabulary Test
+                    </MudButton>
+                </div>
+            }
+        </MudPaper>
+    }
+    else if (_testStarted && !_testCompleted)
+    {
+        <!-- TEST IN PROGRESS (Tasks 3-6) -->
+
+        <!-- Progress Indicator (Task 6) -->
+        <MudText Typo="Typo.h5" Class="mb-3" Align="Align.Center" Style="color: var(--gold-500);">
+            Word @(_currentIndex + 1) of @_totalWords
+        </MudText>
+
+        <MudProgressLinear Color="Color.Primary"
+                           Value="@(((double)(_currentIndex + 1) / _totalWords) * 100)"
+                           Class="mb-4" />
+
+        <!-- Flashcard Component (Task 3) -->
+        <Flashcard Word="@CurrentWord.PremortalWord"
+                   Translation="@string.Join(", ", CurrentWord.Meanings)"
+                   CardIndex="@_currentIndex"
+                   TotalCards="@_totalWords"
+                   OnPrevious="@PreviousCard"
+                   OnNext="@NextCard" />
+
+        <!-- Self-Assessment Buttons (Task 4) -->
+        <div class="d-flex justify-space-between mt-4 gap-3">
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Success"
+                       Size="Size.Large"
+                       StartIcon="@Icons.Material.Filled.CheckCircle"
+                       OnClick="@MarkAsKnown"
+                       aria-label="Mark word as known"
+                       FullWidth="true">
+                I Know This
+            </MudButton>
+
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Warning"
+                       Size="Size.Large"
+                       StartIcon="@Icons.Material.Filled.School"
+                       OnClick="@MarkAsNeedsPractice"
+                       aria-label="Mark word as needs practice"
+                       FullWidth="true">
+                Need More Practice
+            </MudButton>
+        </div>
+
+        <!-- ARIA live region for progress announcements -->
+        <div aria-live="polite" aria-atomic="true" class="sr-only">
+            <span>Word @(_currentIndex + 1) of @_totalWords</span>
+        </div>
+    }
+    else if (_testCompleted)
+    {
+        <!-- RESULTS SCREEN (Task 8) - Full Implementation -->
+        <MudPaper Elevation="3" Class="pa-6"
+                  Style="@($"background: rgba(45, 33, 64, 0.9); border: {ResultsBorderStyle};")">
+            <MudText Typo="Typo.h4" Align="Align.Center" Style="color: var(--gold-500);" Class="mb-4">
+                Vocabulary Test Results
+            </MudText>
+
+            <MudText Typo="Typo.h5" Class="mt-3 mb-4" Style="color: var(--text-on-dark);" Align="Align.Center">
+                You knew @_knownCount out of @_totalWords words (@_finalScore%)
+            </MudText>
+
+            @if (_passed)
+            {
+                <!-- PASS SCENARIO -->
+                <MudAlert Severity="Severity.Success" Icon="@Icons.Material.Filled.CheckCircle" Class="mb-4">
+                    <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+                        Congratulations! You passed the vocabulary test!
+                    </MudText>
+                    <MudText Typo="Typo.body1" Class="mt-2">
+                        You've demonstrated vocabulary mastery. Complete the grammar test to achieve fluency certification.
+                    </MudText>
+                    <MudText Typo="Typo.body2" Class="mt-2" Style="font-style: italic;">
+                        Raast! Kira'shan sil'mora! (Well done! Honor-bound memory!)
+                    </MudText>
+                </MudAlert>
+
+                <div class="d-flex justify-center mt-4">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               Href="/assessment/grammar"
+                               StartIcon="@Icons.Material.Filled.NavigateNext">
+                        Continue to Grammar Test
+                    </MudButton>
+                </div>
+            }
+            else
+            {
+                <!-- FAIL SCENARIO - Educational Framing -->
+                <MudAlert Severity="Severity.Info" Icon="@Icons.Material.Filled.Info" Class="mb-4">
+                    <MudText Typo="Typo.h6" Style="color: var(--gold-500);">
+                        More Practice Needed
+                    </MudText>
+                    <MudText Typo="Typo.body1" Class="mt-2">
+                        @GetEncouragementMessage()
+                    </MudText>
+                </MudAlert>
+
+                <div class="d-flex justify-space-between mt-4 gap-3">
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               OnClick="@RetryTest"
+                               StartIcon="@Icons.Material.Filled.Refresh"
+                               FullWidth="true">
+                        Retry Test
+                    </MudButton>
+
+                    <MudButton Variant="Variant.Outlined"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               Href="/curriculum"
+                               StartIcon="@Icons.Material.Filled.School"
+                               FullWidth="true">
+                        Review Vocabulary
+                    </MudButton>
+                </div>
+            }
+        </MudPaper>
+    }
+</MudContainer>
+
+@code {
+    // ============================================================
+    // CASCADING PARAMETERS
+    // ============================================================
+
+    /// <summary>
+    /// Progress data from parent layout, provides access to user's learning progress.
+    /// </summary>
+    [CascadingParameter]
+    public ProgressData Progress { get; set; } = new();
+
+    // ============================================================
+    // STATE VARIABLES
+    // ============================================================
+
+    /// <summary>
+    /// Shuffled vocabulary deck for the test.
+    /// </summary>
+    private List<VocabularyEntry> _vocabularyDeck = new();
+
+    /// <summary>
+    /// Current card position in the deck (0-indexed).
+    /// </summary>
+    private int _currentIndex = 0;
+
+    /// <summary>
+    /// Count of words self-assessed as known (correct answers).
+    /// </summary>
+    private int _knownCount = 0;
+
+    /// <summary>
+    /// Flag indicating whether the test has started.
+    /// </summary>
+    private bool _testStarted = false;
+
+    /// <summary>
+    /// Flag indicating whether the test has been completed.
+    /// </summary>
+    private bool _testCompleted = false;
+
+    /// <summary>
+    /// Total number of vocabulary words in the deck.
+    /// </summary>
+    private int _totalWords = 0;
+
+    /// <summary>
+    /// Final score as a percentage (0-100).
+    /// </summary>
+    private int _finalScore = 0;
+
+    /// <summary>
+    /// Flag indicating whether the passing threshold (85%) was met.
+    /// </summary>
+    private bool _passed = false;
+
+    // ============================================================
+    // COMPUTED PROPERTIES
+    // ============================================================
+
+    /// <summary>
+    /// Gets the current vocabulary word being displayed.
+    /// </summary>
+    private VocabularyEntry CurrentWord => _vocabularyDeck[_currentIndex];
+
+    /// <summary>
+    /// Gets the border style for results card based on pass/fail status.
+    /// </summary>
+    private string ResultsBorderStyle => _passed ? "2px solid var(--gold-500)" : "2px solid rgba(236, 201, 75, 0.3)";
+
+    // ============================================================
+    // LIFECYCLE METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Initializes the component by loading all vocabulary words.
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        // Load all vocabulary from static data class
+        _vocabularyDeck = VocabularyData.GetAllVocabulary();
+        _totalWords = _vocabularyDeck.Count;
+
+        // Handle empty vocabulary gracefully
+        if (_totalWords == 0)
+        {
+            // Vocabulary will be empty - start screen will handle this
+            Console.WriteLine("Warning: No vocabulary words found in VocabularyData");
+        }
+    }
+
+    // ============================================================
+    // TEST CONTROL METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Starts the vocabulary test by shuffling the deck and resetting state.
+    /// </summary>
+    private void StartTest()
+    {
+        // Shuffle the vocabulary deck for random word order (FR23 requirement)
+        ShuffleVocabulary(_vocabularyDeck);
+
+        // Reset all test state
+        _currentIndex = 0;
+        _knownCount = 0;
+        _testCompleted = false;
+        _testStarted = true;
+
+        StateHasChanged();
+    }
+
+    /// <summary>
+    /// Shuffles the vocabulary deck using Fisher-Yates algorithm.
+    /// Ensures uniform random distribution of all word permutations.
+    /// </summary>
+    private void ShuffleVocabulary(List<VocabularyEntry> deck)
+    {
+        var rng = Random.Shared;
+        int n = deck.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = rng.Next(n + 1);
+            var temp = deck[k];
+            deck[k] = deck[n];
+            deck[n] = temp;
+        }
+    }
+
+    // ============================================================
+    // SELF-ASSESSMENT METHODS
+    // ============================================================
+
+    /// <summary>
+    /// User self-assesses the current word as known (correct).
+    /// Increments the known count and advances to the next card.
+    /// </summary>
+    private void MarkAsKnown()
+    {
+        _knownCount++;
+        AutoAdvanceToNext();
+    }
+
+    /// <summary>
+    /// User self-assesses the current word as needing more practice (incorrect).
+    /// Does NOT increment the known count, but still advances to the next card.
+    /// </summary>
+    private void MarkAsNeedsPractice()
+    {
+        // Do not increment _knownCount (self-assessed as incorrect)
+        AutoAdvanceToNext();
+    }
+
+    // ============================================================
+    // NAVIGATION METHODS
+    // ============================================================
+
+    /// <summary>
+    /// Navigates to the previous card in the deck.
+    /// </summary>
+    private Task PreviousCard()
+    {
+        if (_currentIndex > 0)
+        {
+            _currentIndex--;
+            StateHasChanged();
+        }
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Navigates to the next card in the deck.
+    /// </summary>
+    private Task NextCard()
+    {
+        if (_currentIndex < _totalWords - 1)
+        {
+            _currentIndex++;
+            StateHasChanged();
+        }
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Automatically advances to the next card or completes the test if on the last card.
+    /// Provides smooth UX by reducing required clicks for 200-card deck.
+    /// </summary>
+    private void AutoAdvanceToNext()
+    {
+        if (_currentIndex < _totalWords - 1)
+        {
+            _currentIndex++;
+            StateHasChanged();
+        }
+        else
+        {
+            // Last card reached - complete the test
+            CompleteTest();
+        }
+    }
+
+    // ============================================================
+    // TEST COMPLETION AND SCORING (Task 7)
+    // ============================================================
+
+    /// <summary>
+    /// Completes the test by calculating the score and saving the result.
+    /// </summary>
+    private void CompleteTest()
+    {
+        // Mark test as completed
+        _testCompleted = true;
+
+        // Calculate percentage score
+        if (_totalWords > 0)
+        {
+            _finalScore = (int)Math.Round((double)_knownCount / _totalWords * 100);
+        }
+        else
+        {
+            _finalScore = 0;
+        }
+
+        // Determine pass/fail (85% threshold)
+        _passed = _finalScore >= 85;
+
+        // Save test result to ProgressData
+        SaveTestResult();
+
+        StateHasChanged();
+    }
+
+    /// <summary>
+    /// Saves the test result to the Assessment model and persists to LocalStorage.
+    /// </summary>
+    private async void SaveTestResult()
+    {
+        try
+        {
+            // Store vocabulary test result in Assessment model
+            Progress.Assessments["vocabulary"] = new Assessment
+            {
+                Completed = true,
+                Score = _finalScore
+            };
+
+            // Update timestamp
+            Progress.LastUpdated = DateTime.UtcNow;
+
+            // Persist to LocalStorage
+            await ProgressService.SaveProgressAsync(Progress);
+        }
+        catch (Exception ex)
+        {
+            // Handle save failure gracefully
+            Console.Error.WriteLine($"Failed to save vocabulary test result: {ex.Message}");
+            // Test completion still succeeds - user can retry save later
+        }
+    }
+
+    // ============================================================
+    // RETRY FUNCTIONALITY (Task 9)
+    // ============================================================
+
+    /// <summary>
+    /// Retries the test with a new shuffle and reset state.
+    /// </summary>
+    private void RetryTest()
+    {
+        // Reset all state variables
+        _currentIndex = 0;
+        _knownCount = 0;
+        _testCompleted = false;
+
+        // Re-shuffle vocabulary deck for new random order
+        ShuffleVocabulary(_vocabularyDeck);
+
+        // Keep _testStarted = true
+        StateHasChanged();
+    }
+
+    // ============================================================
+    // ENCOURAGEMENT MESSAGING (Task 8)
+    // ============================================================
+
+    /// <summary>
+    /// Gets an encouraging message based on proximity to passing threshold.
+    /// </summary>
+    private string GetEncouragementMessage()
+    {
+        int passingThreshold = (int)Math.Ceiling(_totalWords * 0.85);
+        int gap = passingThreshold - _knownCount;
+
+        if (gap <= 0)
+            return ""; // Passed, no encouragement needed
+        else if (gap <= 3)
+            return $"So close! You need {passingThreshold} to pass - just {gap} more word{(gap > 1 ? "s" : "")}.";
+        else if (gap <= 10)
+            return $"Good progress! You need {gap} more words to pass.";
+        else
+            return "Keep learning! Review the vocabulary and try again.";
+    }
+}
